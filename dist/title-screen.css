@@ -28,3 +28,5 @@
 .title-light-switch{position:absolute;z-index:1499;background:transparent!important;border:0;padding:0;cursor:pointer;border-radius:40%}.title-light-switch:focus-visible{outline:1px dashed #e9c387;outline-offset:3px}
 #lampShadeOff{position:absolute;z-index:1;pointer-events:none;opacity:0;transform:rotate(-12deg);mix-blend-mode:multiply;background:radial-gradient(ellipse,#090b0bf5 8%,#10100fe0 45%,#15110b80 65%,transparent 74%)}
 #titleScreen[data-lamp-on=false] #lampShadeOff{opacity:1}
+
+.title-glow-ink{color:#d3fca2;text-shadow:0 0 2px #d3fca2b3,0 0 7px #b8f58470;filter:none;opacity:.92}
