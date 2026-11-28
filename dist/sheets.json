@@ -67931,29 +67931,41 @@
       "pieceButton": "left"
     }
   ],
-  "titleNotes": [
-    {
-      "id": "knights-eye",
-      "text": "Knight's Eye",
-      "x": 32.8,
-      "y": 24.6,
-      "width": 5.6,
-      "fontSize": 1.7,
-      "rotation": -4,
-      "ink": "#302019"
-    }
-  ],
+  "titleNotes": [],
   "titleFlash": [
     {
-      "id": "nightsky",
-      "password": "nightsky",
+      "id": "nightvision",
+      "password": "nightvision",
       "file": "art/chesshire-puzzle-a448c7381c36.jpg",
       "durationMs": 1000,
       "oncePerTitleVisit": true,
       "aliases": [
-        "nightsky",
-        "night sky"
-      ]
+        "nightvision",
+        "night vision"
+      ],
+      "requiresDark": true
+    }
+  ],
+  "titleLightControls": [
+    {
+      "id": "desk",
+      "lampX": 10.5,
+      "lampY": 24,
+      "lampWidth": 11,
+      "lampHeight": 14,
+      "shadeX": 10.9,
+      "shadeY": 30.4,
+      "shadeWidth": 9.1,
+      "shadeHeight": 6.5,
+      "candleFlameCut": 0.27,
+      "candleWickX": 0.46,
+      "ambientBoth": 0.83,
+      "ambientLamp": 0.67,
+      "ambientCandle": 0.42,
+      "ambientDark": 0.2,
+      "smokeDuration": 2800,
+      "smokeCount": 9,
+      "smokeRise": 22
     }
   ]
 }
