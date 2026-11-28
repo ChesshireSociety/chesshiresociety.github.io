@@ -67544,7 +67544,8 @@
         "Take your time becoming afraid. I have never been in a hurry."
       ],
       "moveMarker": "#f8df88",
-      "moveMarkerOutline": "#21122f"
+      "moveMarkerOutline": "#21122f",
+      "completedChance": 0.5
     }
   ],
   "checkersCredits": [
