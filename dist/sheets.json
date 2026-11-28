@@ -67916,5 +67916,19 @@
       "y": 11,
       "returnToTitle": true
     }
+  ],
+  "hatterBattleControls": [
+    {
+      "id": "hatter",
+      "scope": "entire-battle-viewport",
+      "reverseX": true,
+      "reverseY": true,
+      "touchReversed": false,
+      "cursorSize": 24,
+      "scrollLinePixels": 16,
+      "swapBoardButtons": true,
+      "annotationsButton": "left",
+      "pieceButton": "right"
+    }
   ]
 }
