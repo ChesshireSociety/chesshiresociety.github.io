@@ -1,4 +1,4 @@
-import {promoteTo,hillSquares} from './custom-rules.js';
+import {promoteTo,hillSquares,filterPromotionTypes} from './custom-rules.js';
 import {isVoid,voidMoves,applyVoid} from './void-piece.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
 import {customOffsets} from './custom-pieces.js';
@@ -29,7 +29,7 @@ export class Chesshire {
   pawnMover(p){return p&&(p.movementPart?['p','g','a','s','c'].includes(p.t):hasAnyType(p,['p','g','a','s','c']));}
   militia(p){return hasAnyType(p,['p','g','a','s','c']);}
   promotable(p){return (this.militia(p)||this.sandbox&&hasType(p,'d'))&&canPromoteFusion(p)&&!p.fusionPromoted;}
-  promotionChoices(color,type='p'){if(this.sandbox&&Array.isArray(this.customPromotionTypes))return [...this.customPromotionTypes];return ['q','r','b','n'].filter(t=>this.allowed[color].includes(t)).concat(this.hatterPromotion[color]?['h']:[]);}
+  promotionChoices(color,type='p'){if(this.sandbox&&Array.isArray(this.customPromotionTypes))return filterPromotionTypes(this.customPromotionTypes,Object.values(this.defs));return ['q','r','b','n'].filter(t=>this.allowed[color].includes(t)).concat(this.hatterPromotion[color]?['h']:[]);}
   captureSquare(m){if(m.castle!=null)return -1;const step=m.checkerPath?.[0]||m.pursuit||m;return step.checkerOver??step.ep??step.to;}
   landingSquare(m){if(m.pursuit)return m.to;const target=this.board[this.captureSquare(m)];if(hasType(target,'s')){const other=this.board.findIndex((v,i)=>i!==this.captureSquare(m)&&v?.c===target.c&&hasType(v,'s'));if(other>=0)return other;}return m.to;}
   promotes(m){if(this.hasVariant('atomic')&&this.board[this.captureSquare(m)])return false;if(this.hasVariant('alice')&&m.plane!=null&&m.plane!==this.plane){const view=this.copy();view.swapPlanes();return view.promotes(m);}const p=this.board[m.from];return !!p&&this.promotable(p)&&this.promotionChoices(p.c,p.t).length>0&&(this.landingSquare(m)>>3)===(p.c==='w'?0:7);}
