@@ -67930,5 +67930,26 @@
       "annotationsButton": "right",
       "pieceButton": "left"
     }
+  ],
+  "titleNotes": [
+    {
+      "id": "knights-eye",
+      "text": "Knight's Eye",
+      "x": 32.8,
+      "y": 24.6,
+      "width": 5.6,
+      "fontSize": 1.7,
+      "rotation": -4,
+      "ink": "#302019"
+    }
+  ],
+  "titleFlash": [
+    {
+      "id": "nightsky",
+      "password": "nightsky",
+      "file": "art/chesshire-puzzle.jpg",
+      "durationMs": 1000,
+      "oncePerTitleVisit": true
+    }
   ]
 }

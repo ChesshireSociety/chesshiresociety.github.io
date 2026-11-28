@@ -4,3 +4,5 @@
 - **Checkers Arena four-piece endgame tablebase** (2026), CC BY 4.0, https://github.com/Pixel4youcorp/checkers-endgame-tablebase . Reader indexing adapted from MIT-licensed code. Licenses and attribution are in `dist/vendor/checkers`.
 - **mittensOS**, https://github.com/mdzdmr/mittensOS . The supplied engine’s material values, piece-square tables and negamax alpha-beta were adapted for the Schrödinger challenge and multiplayer evaluation. The project owner confirmed permission for this public distribution. This is not Chess.com’s proprietary Mittens engine.
 - Music and supplied art were provided by the project owner, who confirmed permission for public distribution. Other art was created for Chesshire Society. This confirmation does not grant others a blanket remix or redistribution license.
+
+- **Caveat** handwriting font, The Caveat Project Authors. SIL Open Font License 1.1; bundled license: `dist/fonts/caveat/OFL.txt`. Source: https://github.com/google/fonts/tree/main/ofl/caveat .
