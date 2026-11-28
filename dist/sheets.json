@@ -67844,5 +67844,45 @@
       "dialogueText": "#202822",
       "gapPx": 12
     }
+  ],
+  "hatterBoardAppearance": [
+    {
+      "id": "hatter",
+      "light": "#ff9aff",
+      "dark": "#cd33ff",
+      "accentGreen": "#008d00",
+      "accentLime": "#a3ff00",
+      "accentRadius": 24,
+      "scope": "story-hatter-only",
+      "cornerRows": [
+        "LGGLGLL",
+        "GLGGLGL",
+        "LGLGGLG",
+        "LLGLGGL",
+        "GLLGLGG",
+        "LGLLGLG",
+        "GLGLLGL"
+      ],
+      "worldQuad": [
+        [
+          0.245,
+          0.066
+        ],
+        [
+          0.779,
+          0.066
+        ],
+        [
+          0.861,
+          0.414
+        ],
+        [
+          0.162,
+          0.414
+        ]
+      ],
+      "worldTextureBlend": 0.12,
+      "worldScope": "hall-after-transformation-before-hatter-defeat"
+    }
   ]
 }
