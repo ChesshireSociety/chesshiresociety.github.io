@@ -67935,11 +67935,11 @@
     {
       "id": "glowing-message",
       "text": "I see you",
-      "x": 73.6,
-      "y": 28,
+      "x": 84,
+      "y": 10,
       "width": 5.6,
       "fontSize": 1.7,
-      "rotation": 3,
+      "rotation": -8,
       "ink": "#d3fca2",
       "requiresDark": true
     }
