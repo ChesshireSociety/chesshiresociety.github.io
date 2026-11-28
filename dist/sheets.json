@@ -67949,7 +67949,11 @@
       "password": "nightsky",
       "file": "art/chesshire-puzzle.jpg",
       "durationMs": 1000,
-      "oncePerTitleVisit": true
+      "oncePerTitleVisit": true,
+      "aliases": [
+        "nightsky",
+        "night sky"
+      ]
     }
   ]
 }
