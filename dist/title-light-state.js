@@ -1,3 +1,2 @@
-export const titleIsDark=state=>!state.lamp&&!state.candle;
-export function titleAmbient(state,cfg){return state.lamp?(state.candle?cfg.ambientBoth:cfg.ambientLamp):(state.candle?cfg.ambientCandle:cfg.ambientDark);}
-export function titleSmoke(elapsed,cfg,reduced=false){if(elapsed<0||elapsed>cfg.smokeDuration)return [];return Array.from({length:cfg.smokeCount},(_,i)=>{const age=elapsed-i*85,t=age/(cfg.smokeDuration-cfg.smokeCount*85);return {x:Math.sin(t*5+i*.4)*(1+t*2),y:reduced?-3:-t*cfg.smokeRise,radius:1+t*2.1,opacity:Math.sin(Math.min(1,t)*Math.PI)*.23,visible:age>=0&&t<=1};}).filter(p=>p.visible);}
+export const titleIsDark=state=>!state.lamp;
+export const titleAmbient=(state,cfg)=>state.lamp?cfg.ambientLamp:cfg.ambientDark;

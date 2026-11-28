@@ -2132,17 +2132,6 @@
       "col": 2,
       "row": 1,
       "z": 2
-    },
-    {
-      "id": "candle",
-      "label": "Candle in brass holder",
-      "x": 7,
-      "y": 64,
-      "width": 7,
-      "height": 25,
-      "col": 3,
-      "row": 1,
-      "z": 6
     }
   ],
   "titleMusic": [
@@ -3039,19 +3028,6 @@
       "anchor": "fixed",
       "offsetX": 0,
       "offsetY": 0
-    },
-    {
-      "id": "desk-candle",
-      "room": "title",
-      "x": 34,
-      "y": 171,
-      "phase": 2.1,
-      "gain": 1,
-      "color": "255,153,55",
-      "kind": "candle",
-      "anchor": "candle",
-      "offsetX": 0,
-      "offsetY": -10.5
     }
   ],
   "titleSecrets": [
@@ -67969,15 +67945,8 @@
       "shadeY": 30.4,
       "shadeWidth": 9.1,
       "shadeHeight": 6.5,
-      "candleFlameCut": 0.27,
-      "candleWickX": 0.46,
-      "ambientBoth": 0.83,
-      "ambientLamp": 0.67,
-      "ambientCandle": 0.42,
-      "ambientDark": 0.2,
-      "smokeDuration": 2800,
-      "smokeCount": 9,
-      "smokeRise": 22
+      "ambientLamp": 0.83,
+      "ambientDark": 0.2
     }
   ]
 }
