@@ -1,4 +1,4 @@
-import {mountHatterBattleCursor,reverseHatterBattle} from './hatter-battle-cursor.js';
+import {mountHatterBattleCursor,reverseHatterScreen} from './hatter-battle-cursor.js';
 import {hatterShortcutProgress,finishedHatterShortcut} from './hatter-shortcut.js';
 import {paintHatterBoard} from './hatter-board.js';
 import {isHillSquare} from './custom-rules.js';
@@ -16,9 +16,8 @@ import {customReserve,sameCustomMove} from './custom-ai.js';
 import {createSandboxEncounter,activateSandboxAi} from './sandbox.js';
 import {mountSandboxEditor} from './sandbox-editor.js';
 import {syncHatterDisguise,apparentPieceType} from './hatter-disguise.js';
-import {mountHatterCursor} from './hatter-cursor.js';
 import {mountDoorTrial} from './door-trials.js';
-import {roomDirection,invertedRoom} from './door-trial-rules.js';
+import {roomDirection} from './door-trial-rules.js';
 import {gameGrades} from './review-grades.js';
 import {mountChessInteractions} from './chess-interactions.js';
 import {ensureHistory,recordMove,recordPass,reviewRecord} from './match-history.js';
@@ -72,8 +71,7 @@ function recordVictory(){if(match?.reward?.kind!=='hatter')return;accountRunTime
 
 const canvas=$('cabin'),ctx=canvas.getContext('2d');const sceneScale=sheets.sceneArt[0].renderScale;canvas.width=480*sceneScale;canvas.height=320*sceneScale;ctx.setTransform(sceneScale,0,0,sceneScale,0,0);ctx.imageSmoothingEnabled=false;
 if(!sheets.difficulties.some(d=>d.id===state.difficulty))state.difficulty=null;
-const sceneCursor=mountHatterCursor(canvas,()=>!dialogOpen&&!transforming&&!saveSuspended&&!!invertedRoom(state,sheets.roomControls)?.invertCursor);
-const battleCursor=mountHatterBattleCursor(()=>reverseHatterBattle(match,tableSession,dialogOpen,saveSuspended),sheets.hatterBattleControls[0]);
+const battleCursor=mountHatterBattleCursor(()=>reverseHatterScreen(state,match,tableSession,dialogOpen,saveSuspended,transforming,sheets.roomControls),sheets.hatterBattleControls[0]);
 const speechBubble=mountSpeechBubble({viewport:document.querySelector('.viewport'),dialogue:document.querySelector('.dialogue'),speech:$('speech'),seat:$('sitBtn'),config:sheets.speechBubbles[0],residentHeight:sheets.sceneArt[0].residentHeight,typer});
 const keyNames=['Knights','Bishops','Rooks','Queen','Guards','Assassins','Sorcerers','Bards'];
 const speeches=Object.fromEntries(sheets.pieceDescriptions.map(row=>[row.id,row.body]));
@@ -251,7 +249,7 @@ function walkTo(tx,ty){
   for(let i=0;i<queue.length;i++){const [x,y]=queue[i];if(x===tx&&y===ty){target=[x,y];break;}for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,key=`${a},${b}`;if(!parents.has(key)&&!blocked(a,b)){parents.set(key,[x,y]);queue.push([a,b]);}}}
   if(!target)return false;const path=[];let cur=target;while(cur){path.unshift({x:cur[0],y:cur[1]});cur=parents.get(cur.join());}motion.held.clear();motion.path=path.slice(1);return true;
 }
-canvas.onclick=e=>{if(dialogOpen)return;canvas.focus();document.querySelector('.scene-label').style.opacity='0';const click=sceneCursor.eventPoint(e),r=canvas.getBoundingClientRect(),x=Math.floor((click.clientX-r.left)/r.width*30),y=Math.floor((click.clientY-r.top)/r.height*20);const o=objects().find(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);if(o){if(o.puzzleId&&state.solvedDoors.includes(o.puzzleId)&&canOpenDoor(sheets,state,sheets.puzzles.find(q=>q.id===o.puzzleId))){walkTo(o.x,o.y+1);return;}if(o.id==='cycle-exit'&&state.hatterDefeated){walkTo(o.x,Math.min(18,o.y+o.h-1));return;}if(o.id==='exit'){walkTo(14,18);return;}if(nearest()?.id===o.id){interact(o);return;}const spots=[];for(let a=o.x-1;a<=o.x+o.w;a++)for(let b=o.y-1;b<=o.y+o.h;b++)if(!blocked(a,b)&&((a>=o.x&&a<o.x+o.w)||(b>=o.y&&b<o.y+o.h)))spots.push({x:a,y:b});spots.sort((a,b)=>distance(a,state.pos)-distance(b,state.pos));for(const s of spots)if(walkTo(s.x,s.y))break;}else walkTo(x,y);};
+canvas.onclick=e=>{if(dialogOpen)return;canvas.focus();document.querySelector('.scene-label').style.opacity='0';const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*30),y=Math.floor((e.clientY-r.top)/r.height*20);const o=objects().find(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);if(o){if(o.puzzleId&&state.solvedDoors.includes(o.puzzleId)&&canOpenDoor(sheets,state,sheets.puzzles.find(q=>q.id===o.puzzleId))){walkTo(o.x,o.y+1);return;}if(o.id==='cycle-exit'&&state.hatterDefeated){walkTo(o.x,Math.min(18,o.y+o.h-1));return;}if(o.id==='exit'){walkTo(14,18);return;}if(nearest()?.id===o.id){interact(o);return;}const spots=[];for(let a=o.x-1;a<=o.x+o.w;a++)for(let b=o.y-1;b<=o.y+o.h;b++)if(!blocked(a,b)&&((a>=o.x&&a<o.x+o.w)||(b>=o.y&&b<o.y+o.h)))spots.push({x:a,y:b});spots.sort((a,b)=>distance(a,state.pos)-distance(b,state.pos));for(const s of spots)if(walkTo(s.x,s.y))break;}else walkTo(x,y);};
 const directions={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 document.addEventListener('keydown',e=>{if(transforming){e.preventDefault();return;}
   if(dialogOpen){if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const focus=[...$('modal').querySelectorAll('button:not(:disabled),input,select,[tabindex="0"]')].filter(el=>el.offsetParent!==null);const first=focus[0],last=focus.at(-1);if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}}return;}
@@ -275,7 +273,7 @@ function candle(x,y){rect(x-3,y+5,8,2,'#302a1c');rect(x,y-2,3,8,'#d3be8b');rect(
 function plant(x,y){rect(x-4,y+7,9,8,'#725845');rect(x-3,y+14,7,2,'#453b30');rect(x,y-8,2,16,'#566546');for(let i=0;i<4;i++){rect(x-7+(i%2)*7,y-7+i*4,7,4,i%2?'#6e8551':'#4e6e44');rect(x-5+(i%2)*7,y-9+i*4,4,3,'#748756');}}
 let previousFrame=performance.now();
 function draw(now=performance.now()){
-  const dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;sceneCursor.update();battleCursor.update();if(!dialogOpen)motion.tick(dt);frame++;typer.tick(now);drawLodge(ctx,transforming&&!transformReveal?{...state,meridianDefeated:false}:state,sheets,frame,motion);
+  const dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;battleCursor.update();if(!dialogOpen)motion.tick(dt);frame++;typer.tick(now);drawLodge(ctx,transforming&&!transformReveal?{...state,meridianDefeated:false}:state,sheets,frame,motion);
 
   const ready=atTable();$('sitBtn').disabled=!ready;$('sitBtn').textContent='Play';const near=nearest(),action=actionFor(near),showPrompt=near&&!(speechBubble.isOpen&&sheets.speechBubbles[0].hideWorldPrompts);if(showPrompt){const x=near.x*16+near.w*8,y=near.y*16-8+Math.sin(frame/12);ctx.font='7px monospace';const width=Math.ceil(ctx.measureText(action).width)+10,left=Math.max(2,Math.min(478-width,x-width/2));rect(left,y-8,width,12,'#d8dcb0');text(action,left+5,y+1,'#2c402c',7);}if(showPrompt){$('interact').textContent=action;$('interact').setAttribute('aria-label',action+(near?' · '+near.name:''));$('interact').title='E · '+action;$('interact').classList.remove('hidden');}else $('interact').classList.add('hidden');requestAnimationFrame(draw);
 }

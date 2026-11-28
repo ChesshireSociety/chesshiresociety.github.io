@@ -67920,7 +67920,7 @@
   "hatterBattleControls": [
     {
       "id": "hatter",
-      "scope": "entire-battle-viewport",
+      "scope": "hatter-room-and-battle-viewport",
       "reverseX": true,
       "reverseY": true,
       "touchReversed": false,
