@@ -7,3 +7,10 @@ export function opponentSide(game){return playerSide(game)==='w'?'b':'w';}
 export function assignPlayerSide(rule,random=Math.random){return random()<rule.whiteChance?'w':'b';}
 export function boardIndices(game){return Array.from({length:64},(_,i)=>playerSide(game)==='b'?63-i:i);}
 export function withOpponentPalette(sheets,character){return character?{...character,piecePalette:sheets.opponentPalettes.find(row=>row.id===character.id)||{id:character.id,name:character.name,color:character.color,light:character.light,dark:character.dark}}:null;}
+
+export function applyHatterPiecePalette(sheets,game){
+ if(game.opponent?.id!=='hatter'||game.sandbox||game.allAi||game.localTwoPlayer)return game;
+ const palette={...sheets.hatterPiecePalettes.find(row=>row.playerSide===playerSide(game))};
+ game.sidePalettes={...game.sidePalettes,[opponentSide(game)]:palette};
+ game.opponent={...game.opponent,piecePalette:palette};return game;
+}

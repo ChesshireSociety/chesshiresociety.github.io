@@ -67884,5 +67884,25 @@
       "worldTextureBlend": 0.12,
       "worldScope": "hall-after-transformation-before-hatter-defeat"
     }
+  ],
+  "hatterPiecePalettes": [
+    {
+      "id": "white-player",
+      "playerSide": "w",
+      "name": "White",
+      "color": "#e7d8b2",
+      "light": "#fff8df",
+      "dark": "#b6a17d",
+      "edge": "#514b3e"
+    },
+    {
+      "id": "black-player",
+      "playerSide": "b",
+      "name": "Black",
+      "color": "#36433c",
+      "light": "#727c76",
+      "dark": "#1b2622",
+      "edge": "#151d1b"
+    }
   ]
 }
