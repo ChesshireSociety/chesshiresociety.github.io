@@ -2051,7 +2051,8 @@
       "passwordLabel": "Password",
       "hint": "Enter the password. Press Enter.",
       "password": "mate",
-      "freePlayPassword": "quack"
+      "freePlayPassword": "quack",
+      "hatterPassword": "vshatter"
     }
   ],
   "titleProps": [
@@ -67903,6 +67904,17 @@
       "light": "#727c76",
       "dark": "#1b2622",
       "edge": "#151d1b"
+    }
+  ],
+  "hatterShortcut": [
+    {
+      "id": "hatter-battle",
+      "saveName": "Hatter battle",
+      "defaultDifficulty": "adept",
+      "timeMode": "untimed",
+      "x": 14,
+      "y": 11,
+      "returnToTitle": true
     }
   ]
 }
