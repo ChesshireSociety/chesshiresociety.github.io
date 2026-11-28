@@ -67510,7 +67510,7 @@
   "schrodingerEncounter": [
     {
       "id": "floor-cat",
-      "returnChance": 0.5,
+      "returnChance": 0.3,
       "talkDelayMinMs": 1400,
       "talkDelayMaxMs": 2600,
       "darkSquare": "#9476b8",
