@@ -1,0 +1,5 @@
+// Separate from the ten campaign slots: deleting or replacing a save never erases its games.
+const memory=new Map();let database;
+function db(){return database??=new Promise((resolve,reject)=>{const r=indexedDB.open('chesshire-game-reviews',1);r.onupgradeneeded=()=>r.result.createObjectStore('games',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+export async function saveReview(record){memory.set(record.id,structuredClone(record));const d=await db();await new Promise((resolve,reject)=>{const tx=d.transaction('games','readwrite');tx.objectStore('games').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});return record;}
+export async function allReviews(){let rows=[];try{const d=await db();rows=await new Promise((resolve,reject)=>{const r=d.transaction('games').objectStore('games').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}catch{}const merged=new Map(rows.map(r=>[r.id,r]));for(const [id,row]of memory)merged.set(id,row);return [...merged.values()].sort((a,b)=>b.endedAt.localeCompare(a.endedAt));}

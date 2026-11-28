@@ -1,0 +1,40 @@
+// American-checkers search. The tablebase index follows Checkers Arena's
+// MIT-licensed reader; see vendor/checkers/LICENSE-CODE and ATTRIBUTION.md.
+export const darkSquare=s=>{const r=s>>2;return r*8+(s%4)*2+((r+1)%2);};
+export const checkerSquare=i=>(i>>3)*4+((i%8)>>1);
+export const checkersBoard=game=>Int8Array.from({length:32},(_,s)=>{const p=game.board[darkSquare(s)];return p?(p.c==='w'?1:-1)*(p.t==='j'?2:1):0;});
+export const checkersKey=(board,turn)=>turn+':'+Array.from(board).join(',');
+const dirs=[[1,1],[-1,1],[1,-1],[-1,-1]],step=(s,dx,dy)=>{const i=darkSquare(s),x=i%8+dx,y=(i>>3)+dy;return x>=0&&x<8&&y>=0&&y<8?y*4+(x>>1):-1;};
+export function checkersMoves(board,turn){const jumps=[],quiet=[];for(let from=0;from<32;from++){const p=board[from];if(Math.sign(p)!==turn)continue;const directions=Math.abs(p)===2?dirs:dirs.filter(d=>d[1]===(turn===1?-1:1));
+ function chain(at,path,captures){let continued=false;for(const [dx,dy]of directions){const over=step(at,dx,dy),to=step(at,dx*2,dy*2);if(over<0||to<0||!board[over]||Math.sign(board[over])===turn||board[to])continue;const victim=board[over];board[at]=0;board[over]=0;board[to]=p;const hops=[...path,to],taken=[...captures,over],crown=Math.abs(p)===1&&(to>>2)===(turn===1?0:7);if(crown||!chain(to,hops,taken))jumps.push({from,to,path:hops,captures:taken});board[to]=0;board[over]=victim;board[at]=p;continued=true;}return continued;}
+ chain(from,[],[]);for(const [dx,dy]of directions){const to=step(from,dx,dy);if(to>=0&&!board[to])quiet.push({from,to,path:[],captures:[]});}}
+ return jumps.length?jumps:quiet;
+}
+export function applyCheckers(board,move){const next=board.slice(),p=next[move.from];next[move.from]=0;for(const i of move.captures)next[i]=0;next[move.to]=Math.abs(p)===1&&(move.to>>2)===(p===1?0:7)?p*2:p;return next;}
+export function checkersGameMove(move){const from=darkSquare(move.from),to=darkSquare(move.to);if(!move.captures.length)return {from,to};let at=from;return {from,to,checkerPath:move.path.map((s,k)=>{const hop={from:at,to:darkSquare(s),checkerOver:darkSquare(move.captures[k])};at=hop.to;return hop;})};}
+const comb=Array.from({length:33},(_,n)=>Array.from({length:5},(_,k)=>{if(k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v;}));
+const blocks=new Map();let total=0;for(let rm=0;rm<=4;rm++)for(let rk=0;rk<=4-rm;rk++)for(let bm=0;bm<=4-rm-rk;bm++)for(let bk=0;bk<=4-rm-rk-bm;bk++){if(!(rm+rk)||!(bm+bk))continue;blocks.set([rm,rk,bm,bk].join(','),total);total+=comb[28][rm]*comb[32][rk]*comb[28][bm]*comb[32][bk];}
+export class CheckersTablebase{
+ constructor(bytes){if(bytes.length!==7455300)throw Error('Invalid checkers tablebase length');this.bytes=bytes;}
+ probe(board,turn){const groups=[[],[],[],[]];for(let i=0;i<32;i++){let p=board[i],sq=i;if(!p)continue;if(turn===-1){p=-p;sq=31-i;}if(p===1){if(sq<4)return null;groups[0].push(sq-4);}else if(p===2)groups[1].push(sq);else if(p===-1){if(sq>=28)return null;groups[2].push(sq);}else if(p===-2)groups[3].push(sq);else return null;}const sig=groups.map(g=>g.length);if(sig.reduce((a,b)=>a+b,0)>4)return null;const offset=blocks.get(sig.join(','));if(offset===undefined)return null;const rank=g=>g.sort((a,b)=>a-b).reduce((n,s,i)=>n+comb[s][i+1],0),r=groups.map(rank),slot=offset+((r[0]*comb[32][sig[1]]+r[1])*comb[28][sig[2]]+r[2])*comb[32][sig[3]]+r[3],v=this.bytes[slot];return !v?null:{outcome:v===1?0:v<128?1:-1,plies:v===1?0:v<128?v-2:v-128,slot};}
+}
+export async function loadCheckersTablebase(file='vendor/checkers/endgame4.bin.gz'){const response=await fetch(file);if(!response.ok)throw Error('Checkers endgame data could not load');const bytes=new Uint8Array(await response.arrayBuffer());if(bytes[0]!==31||bytes[1]!==139)return new CheckersTablebase(bytes);const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return new CheckersTablebase(new Uint8Array(await new Response(stream).arrayBuffer()));}
+export function evaluateCheckers(board,config){let score=0;for(let i=0;i<32;i++){const p=board[i];if(!p)continue;const row=i>>2,col=darkSquare(i)%8,sign=Math.sign(p),king=Math.abs(p)===2,advance=sign===1?7-row:row;let v=king?config.kingValue:config.manValue;v+=(3.5-Math.abs(col-3.5))*config.centerWeight;if(!king){v+=advance*config.advanceWeight;if(row===(sign===1?7:0))v+=config.backRankWeight;}else v+=(3.5-Math.abs(row-3.5))*config.kingCenterWeight;score+=sign*v;}return score;}
+export function chooseDelverMove(game,config,{timeMs=6500,tablebase=null,onProgress=()=>{},rootMoves=null}={}){
+ const board=checkersBoard(game),turn=game.turn==='w'?1:-1,start=performance.now(),deadline=start+Math.max(1,timeMs),stop=Symbol('deadline'),tt=new Map(),killers=[],history=new Int32Array(2048),WIN=1000000;let nodes=0,hits=0;
+ const legal=checkersMoves(board,turn),roots=legal.map(m=>({m,move:checkersGameMove(m)})).filter(r=>!rootMoves||rootMoves.some(m=>JSON.stringify(m)===JSON.stringify(r.move)));if(!roots.length)return null;
+ // Bound both CPU work and retained positions, including on memory-limited tabs.
+ const nodeBudget=Math.max(1,config.nodeBudget??200000),entryLimit=Math.min(24000,Math.max(0,config.ttEntries||0));
+ const guard=()=>{if(++nodes>=nodeBudget||((nodes&255)===0&&performance.now()>=deadline))throw stop;};
+ const order=(moves,first,ply)=>moves.sort((a,b)=>(b.from===first?.from&&b.to===first?.to?1e8:0)-(a.from===first?.from&&a.to===first?.to?1e8:0)+(b.captures.length-a.captures.length)*1e5+(history[b.from*32+b.to]-history[a.from*32+a.to])+(b.from===killers[ply]?.from&&b.to===killers[ply]?.to?10000:0)-(a.from===killers[ply]?.from&&a.to===killers[ply]?.to?10000:0));
+ const repeated=new Map(Object.entries(game.checkersRepetitions||{}));
+ function search(b,side,depth,alpha,beta,ply,quiet){guard();const key=checkersKey(b,side),past=repeated.get(key)||0;if(past>=2||quiet>=config.drawQuietPlies)return 0;const moves=checkersMoves(b,side);if(!moves.length)return -WIN+ply;const exact=tablebase?.probe(b,side);if(exact){hits++;return exact.outcome*(WIN-ply-exact.plies);}
+ const capture=moves[0].captures.length>0;if(depth<=0&&!capture)return side*evaluateCheckers(b,config);if(ply>=config.maxPly)return side*evaluateCheckers(b,config);
+ const entry=tt.get(key+'|'+quiet),alphaStart=alpha,betaStart=beta;if(past===0&&entry?.depth>=depth){if(entry.flag===0)return entry.score;if(entry.flag===1)alpha=Math.max(alpha,entry.score);else beta=Math.min(beta,entry.score);if(alpha>=beta)return entry.score;}
+ repeated.set(key,past+1);let best=-Infinity,bestMove=null;try{for(const m of order(moves,entry?.move,ply)){const child=applyCheckers(b,m),progress=m.captures.length||Math.abs(b[m.from])===1,score=-search(child,-side,depth-1,-beta,-alpha,ply+1,progress?0:quiet+1);if(score>best){best=score;bestMove=m;}alpha=Math.max(alpha,score);if(alpha>=beta){if(!m.captures.length){killers[ply]=m;history[m.from*32+m.to]+=Math.max(1,depth*depth);}break;}}}finally{if(past)repeated.set(key,past);else repeated.delete(key);}
+ if(tt.size<entryLimit&&past===0)tt.set(key+'|'+quiet,{depth,score:best,move:bestMove,flag:best<=alphaStart?2:best>=betaStart?1:0});return best;
+ }
+ let best=null,previous=null;
+ for(let depth=1;depth<=config.maxDepth;depth++){const rows=[];try{for(const root of roots.sort((a,b)=>Number(b===previous)-Number(a===previous))){if(performance.now()>=deadline)throw stop;const child=applyCheckers(board,root.m),quiet=root.m.captures.length||Math.abs(board[root.m.from])===1?0:(game.checkersQuietPly||0)+1,score=-search(child,-turn,depth-1,-WIN-1,WIN+1,1,quiet);rows.push({move:root.move,score,root});}}catch(e){if(e!==stop)throw e;break;}rows.sort((a,b)=>b.score-a.score);previous=rows[0].root;best={move:rows[0].move,score:rows[0].score,depth,nodes,tablebaseHits:hits,cacheEntries:tt.size,rootScores:rows.map(({move,score})=>({move,score})),engine:'Pavlov checkers · alpha-beta'+(hits?' + endgame tablebase':'')};onProgress(best);if(Math.abs(best.score)>WIN-1000||tablebase?.probe(board,turn))break;}
+ return best||{move:roots[0].move,depth:0,nodes,tablebaseHits:hits,cacheEntries:tt.size,engine:'Pavlov checkers · legal reserve'};
+}

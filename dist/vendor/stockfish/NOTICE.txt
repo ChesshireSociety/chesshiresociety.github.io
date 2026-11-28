@@ -1,0 +1,17 @@
+Stockfish.js 19.0.1, unmodified lite single-threaded WebAssembly build.
+Copyright Stockfish developers; browser port by Nathan Rugg / Chess.com.
+License: GNU GPL version 3; see Copying.txt in this directory.
+
+Corresponding source for this exact release, including build scripts:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+Source archive: https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.1.tar.gz
+Upstream distribution: https://registry.npmjs.org/stockfish/-/stockfish-19.0.1.tgz
+Build instructions: README.md and build.js in the source release.
+The engine runs as a separate UCI worker. Chesshire-specific rules are handled
+by Chesshire; this Stockfish binary has not been modified to implement them.
+
+Full Stockfish.js 19.0.1 single-threaded build added, unmodified.
+The full WASM is split only for static hosting; full-manifest.json records exact
+byte sizes and SHA-256 checksums. full-loader.js reassembles it through a stream.
+The loader is Chesshire's own integration; the upstream engine is unchanged.
+Corresponding upstream source remains the exact v19.0.1 release linked above.

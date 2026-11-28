@@ -1,0 +1,67 @@
+{
+  "version": "19.0.1",
+  "bytes": 99169054,
+  "sha256": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740",
+  "chunks": [
+    {
+      "file": "full-network-00.wasm",
+      "bytes": 8388608,
+      "sha256": "0ca5576dff2f395826a8f9f98169511bc572f504cc02209110778affc97abb81"
+    },
+    {
+      "file": "full-network-01.wasm",
+      "bytes": 8388608,
+      "sha256": "967ccb64e01e811792ca5222d4c9e2604578c954e6038f3af2f8c93bee14807f"
+    },
+    {
+      "file": "full-network-02.wasm",
+      "bytes": 8388608,
+      "sha256": "18c443e0998d73b7aa388f2cbeaae157c220bd951b17d04e9215dce2c514286b"
+    },
+    {
+      "file": "full-network-03.wasm",
+      "bytes": 8388608,
+      "sha256": "985a359f41649f31c65d4cba3d8c0b21cec51b2e71227e5a7b07754c86e8c321"
+    },
+    {
+      "file": "full-network-04.wasm",
+      "bytes": 8388608,
+      "sha256": "b912a2826859f7cbfb4543d7783b12d88642fb740d55fe1a89e833c7aa7ad717"
+    },
+    {
+      "file": "full-network-05.wasm",
+      "bytes": 8388608,
+      "sha256": "2d5c46620d53566ebc98511ab8dc4ba0e98c1094a3493f7931ff8582af469ea8"
+    },
+    {
+      "file": "full-network-06.wasm",
+      "bytes": 8388608,
+      "sha256": "ee34050bd762e7d519c4ab671dd4de384addeaaa3e295f075290d1f4f667289f"
+    },
+    {
+      "file": "full-network-07.wasm",
+      "bytes": 8388608,
+      "sha256": "6734a16d54f6b35c1d418008726ef6eafd6c9445fa87f2e51aaaf4fa90b108a1"
+    },
+    {
+      "file": "full-network-08.wasm",
+      "bytes": 8388608,
+      "sha256": "58860ed6e50eb18ddf0afddd7fea63ba856d11cd92fc68ada53070b10e951a26"
+    },
+    {
+      "file": "full-network-09.wasm",
+      "bytes": 8388608,
+      "sha256": "49c5861f5d2ef7813064e6c62917a50c4d96d625af692acfa05d9fa591bda4ed"
+    },
+    {
+      "file": "full-network-10.wasm",
+      "bytes": 8388608,
+      "sha256": "3db0bda64ee829f667f1013ce06202665430be4418fa8d7afd45a9efb0f028c8"
+    },
+    {
+      "file": "full-network-11.wasm",
+      "bytes": 6894366,
+      "sha256": "0fc58fb25f48aedaecec3a7ecec1dce2531c4f0dc16f5ac48ec274fb000bb7e2"
+    }
+  ]
+}

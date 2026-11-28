@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {chooseRankedCandidate} from './dist/ranked-choice.js';import {normalizeProgress,createEncounter,encounterProfile,runtimeSearchProfile} from './dist/campaign.js';
+const s=JSON.parse(fs.readFileSync('dist/sheets.json')),rows=[0,40,120,240,400].map((loss,i)=>({move:{from:i,to:i+8},score:500-loss}));
+for(const [rank,cap,expected] of [[5,Infinity,5],[4,Infinity,4],[4,200,3],[3,200,3],[2,100,2],[1,0,1]])assert.equal(chooseRankedCandidate(rows,rank,cap).rank,expected);
+assert.equal(chooseRankedCandidate(rows.slice(0,2),5).rank,2);
+for(const d of s.difficulties)for(const c of s.characters){const st=normalizeProgress({difficulty:d.id,difficultyScale:2,timeMode:'bullet',earned:['n','b','r','q','g','a','s','c'],meridianDefeated:c.id!=='meridian',solvedDoors:s.puzzles.map(q=>q.id)},s),g=createEncounter(s,st,c.id),p=runtimeSearchProfile(s,g);assert.equal(p.rankChoice,5-s.difficulties.indexOf(d));assert.equal(p.noise,0);assert.equal(p.mistakeChance,0);assert(p.timeMs<=2500);if(d.id==='novice'){g.aiLastBlunder=true;assert.equal(encounterProfile(s,g).maximumLossCp,s.analysisQuality[0].mistakeCp);}}
+console.log('PASS ranked search, quality floors and Novice blunder memory for all opponents');

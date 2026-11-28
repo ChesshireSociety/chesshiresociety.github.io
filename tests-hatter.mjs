@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Chesshire} from './dist/engine.js';
+import {chooseHatterMove,evaluatePosition} from './dist/hatter-ai.js';
+import {pieceMarkup} from './dist/piece-art.js';
+const s=JSON.parse(fs.readFileSync(new URL('./dist/sheets.json',import.meta.url)));const profiles=s.difficulties;
+let total=0;const test=(n,f)=>{f();total++;console.log('PASS '+n);};
+const originalRandom=Math.random;Math.random=()=>.5;
+const put=(g,i,t,c='w')=>g.board[i]={t,c,moved:false,marked:false,stun:-1};
+const empty=()=>{const g=new Chesshire(s.pieces,7);g.board.fill(null);return g;};
+test('Five increasingly strong profiles use meaningful search settings',()=>{assert.deepEqual(profiles.map(d=>d.name),['Beginner','Novice','Adept','Expert','Legendary']);for(let i=1;i<profiles.length;i++){assert(profiles[i].maxDepth>profiles[i-1].maxDepth);assert(profiles[i].nodeBudget>profiles[i-1].nodeBudget);assert(profiles[i].noise<profiles[i-1].noise);assert(profiles[i].targetElo>profiles[i-1].targetElo);}assert(profiles.every(d=>d.aggression>1&&d.ratingBasis==='uncalibrated-target'));});
+test('Every difficulty takes an immediate winning finish',()=>{for(const profile of profiles){const g=empty();put(g,0,'k','b');put(g,18,'k');put(g,17,'q');const {move}=chooseHatterMove(g,profile);g.play(move);assert.equal(g.result?.winner,'w');assert(['Checkmate','Surrender'].includes(g.result?.kind));}});
+test('Every difficulty takes immediate Usurpation',()=>{for(const profile of profiles){const g=empty();put(g,12,'k');put(g,63,'k','b');const {move}=chooseHatterMove(g,profile);g.play(move);assert.equal(g.result?.kind,'Usurpation');}});
+test('Legendary avoids a defended rook that loses its queen',()=>{const g=empty();put(g,4,'k','b');put(g,60,'k');put(g,27,'q','b');put(g,35,'r');put(g,44,'p');g.turn='b';const {move}=chooseHatterMove(g,profiles.find(p=>p.id==='legendary'));assert(!(move.from===27&&move.to===35));});
+test('Attack evaluation rewards pressure near the opposing king',()=>{const near=empty();put(near,4,'k','b');put(near,60,'k');put(near,20,'n');const far=near.copy();far.board[20]=null;put(far,56,'n');assert(evaluatePosition(near,'w')>evaluatePosition(far,'w'));});
+test('Search preserves the actual board, turn, and piece state',()=>{const g=new Chesshire(s.pieces,7);const before=JSON.stringify(g);const result=chooseHatterMove(g,profiles[1]);assert.equal(JSON.stringify(g),before);assert(g.moves().some(m=>m.from===result.move.from&&m.to===result.move.to));});
+test('Stronger levels explore more of a representative opening',()=>{const g=new Chesshire(s.pieces,4);g.play(g.moves().find(m=>m.from===52&&m.to===36));const results=profiles.map(p=>chooseHatterMove(g,p));for(const r of results)console.log('  '+r.profile+': depth '+r.depth+', '+r.nodes+' nodes, '+Math.round(r.elapsedMs)+' ms');for(let i=1;i<results.length;i++){assert(results[i].nodes>results[i-1].nodes);assert(results[i].depth>=results[i-1].depth);}assert(results.every(r=>r.elapsedMs<3500));});
+test('Distinct special pawn crowns are generated from piece rows',()=>{const expected={g:'cube',a:'pyramid',s:'orb'};for(const [id,shape]of Object.entries(expected)){const def=s.pieces.find(d=>d.id===id);assert.equal(def.visual,shape);assert(pieceMarkup(def).includes('data-shape="'+shape+'"'));assert(pieceMarkup(def,'b').includes('viewBox="0 0 64 80"'));}assert(pieceMarkup(s.pieces.find(p=>p.id==='s')).includes('r="19"'));});
+test('Game content and rules no longer contain the previous host',()=>{for(const file of ['dist/game.js','dist/index.html','dist/sheets.json','README.md'])assert(!/leshy/i.test(fs.readFileSync(new URL(file,import.meta.url),'utf8')));});
+Math.random=originalRandom;console.log(`${total} Hatter checks passed.`);
+

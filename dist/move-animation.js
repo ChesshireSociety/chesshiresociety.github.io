@@ -1,0 +1,32 @@
+import {pieceMarkup} from './piece-art.js';
+import {hasVariant,fogVisibility} from './trial-rules.js';
+import {playerSide,sidePalette} from './match-sides.js';
+export async function animateComputerMove(game,move,definitions,palette,config,signal){
+  const preview=game.copy();preview.play(move);const sourcePlane=move.plane??0,position=sourcePlane?game.mirror:game.board,piece=position[move.from];if(!piece)return;
+  const before=hasVariant(game,'fog')?fogVisibility(game,playerSide(game),sourcePlane):null,after=before?fogVisibility(preview,playerSide(game),preview.last?.plane??sourcePlane):null;
+  const cell=(plane,i)=>document.querySelector('.board[data-plane="'+plane+'"] .square[data-square="'+i+'"]');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,slide=reduced?config.reducedMotionMs:config.slideMs,transfer=reduced?config.reducedMotionMs:config.transferMs,ghosts=[],sources=[],animations=[];
+  const play=async(node,frames,duration)=>{if(signal.aborted)return;const animation=node.animate(frames,{duration,easing:'cubic-bezier(.25,.7,.25,1)',fill:'forwards'});animations.push(animation);try{await animation.finished;}catch{}};
+  const makeGhost=(p,rect)=>{const node=document.createElement('div');node.className='computer-move-ghost';node.innerHTML=pieceMarkup(definitions[p.t],p.c,sidePalette(game,p.c));Object.assign(node.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});document.body.append(node);ghosts.push(node);return node;};
+  const clean=()=>{for(const a of animations)a.cancel();for(const n of ghosts)n.remove();for(const n of sources)n.classList.remove('moving-piece-source');};signal.addEventListener('abort',clean,{once:true});
+  async function travel(p,from,firstTo,finalTo,finalPlane){
+    const visibleFrom=!before||before.has(from),visibleTo=!after||after.has(finalTo);if(!visibleFrom&&!visibleTo)return;
+    const start=cell(sourcePlane,from),end=cell(finalPlane,finalTo),mid=cell(sourcePlane,firstTo);if(!end||!start)return;
+    if(!visibleFrom){const node=makeGhost(p,end.getBoundingClientRect());await play(node,[{opacity:0,transform:'scale(.75)'},{opacity:1,transform:'scale(1)'}],transfer);return;}
+    start.classList.add('moving-piece-source');sources.push(start);const rect=start.getBoundingClientRect(),node=makeGhost(p,rect);
+    if(!visibleTo){await play(node,[{opacity:1},{opacity:0}],slide);return;}
+    const first=mid?.getBoundingClientRect()||end.getBoundingClientRect(),dx=first.left-rect.left,dy=first.top-rect.top;
+    const hops=move.checkerPath;if(hops?.length){let previous='translate(0,0)';for(const hop of hops){if(signal.aborted)return;const target=cell(sourcePlane,hop.to);if(!target)continue;const r=target.getBoundingClientRect(),next='translate('+(r.left-rect.left)+'px,'+(r.top-rect.top)+'px)';await play(node,[{transform:previous},{transform:next}],reduced?config.reducedMotionMs:Math.min(slide,config.checkerHopMs??260));if(signal.aborted)return;const captured=cell(sourcePlane,hop.checkerOver);if(captured){captured.classList.add('moving-piece-source');sources.push(captured);}if(!reduced)await play(node,[{transform:next},{transform:next}],config.checkerPauseMs??90);previous=next;}}else await play(node,[{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],slide);
+    if(signal.aborted)return;
+    if(move.pursuit&&move.portal==null&&position[game.captureSquare(move)]?.t!=='s'&&finalPlane===sourcePlane){const destination=end.getBoundingClientRect();await play(node,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate('+(destination.left-rect.left)+'px,'+(destination.top-rect.top)+'px)'}],transfer);}
+    else if(finalPlane!==sourcePlane||finalTo!==firstTo){await play(node,[{opacity:1},{opacity:0}],transfer/2);const landing=makeGhost((finalPlane?preview.mirror:preview.board)[finalTo]||p,end.getBoundingClientRect());await play(landing,[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}],transfer);}
+  }
+  try{const finalPlane=preview.last?.plane??sourcePlane,firstTo=move.portal??move.pursuit?.to??move.to,tasks=[travel(piece,move.from,firstTo,preview.last?.to??move.to,finalPlane)];if(move.castle!=null){const rook=position[move.castle];if(rook)tasks.push(travel(rook,move.castle,move.rookTo??preview.last.rookTo,preview.last.rookTo,finalPlane));}await Promise.all(tasks);}finally{clean();signal.removeEventListener('abort',clean);}
+}
+// Multi-army checker jumps use the same visible hop/pause cadence as the main board.
+export async function animateMultiCheckerMove(body,game,move,sheets,signal){
+ const plane=move.plane||0,cell=i=>body.querySelector('[data-plane="'+plane+'"] [data-square="'+i+'"]'),source=cell(move.from),art=source?.querySelector('.piece-art,.three-piece');if(!art||!move.checkerPath?.length)return;
+ const rect=art.getBoundingClientRect(),start=source.getBoundingClientRect(),ghost=document.createElement('div'),copy=art.cloneNode(true),hidden=[],animations=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,cfg=sheets.moveAnimation[0];ghost.className='computer-move-ghost';Object.assign(ghost.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});copy.removeAttribute('x');copy.removeAttribute('y');copy.setAttribute('width','100%');copy.setAttribute('height','100%');ghost.append(copy);document.body.append(ghost);
+ const hide=piece=>{if(piece){hidden.push([piece,piece.style.visibility]);piece.style.visibility='hidden';}};hide(art);const clean=()=>{for(const a of animations)a.cancel();ghost.remove();for(const [p,v]of hidden)p.style.visibility=v;};signal.addEventListener('abort',clean,{once:true});const play=async(from,to,duration)=>{if(signal.aborted)return;const a=ghost.animate([{transform:from},{transform:to}],{duration,easing:'ease-in-out',fill:'forwards'});animations.push(a);try{await a.finished}catch{}};
+ try{let previous='translate(0,0)';for(const hop of move.checkerPath){if(signal.aborted)return;const target=cell(hop.to);if(!target)continue;const r=target.getBoundingClientRect(),next='translate('+(r.left+r.width/2-start.left-start.width/2)+'px,'+(r.top+r.height/2-start.top-start.height/2)+'px)';await play(previous,next,reduced?cfg.reducedMotionMs:cfg.checkerHopMs);if(signal.aborted)return;hide(cell(hop.over??hop.checkerOver)?.querySelector('.piece-art,.three-piece'));if(!reduced)await play(next,next,cfg.checkerPauseMs);previous=next;}}finally{clean();signal.removeEventListener('abort',clean);}
+}

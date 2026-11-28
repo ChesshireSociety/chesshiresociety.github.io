@@ -1,0 +1,8 @@
+export const conversationKey=(state,character)=>character.id==='meridian'&&state.hatterDefeated?'meridian-restored':character.id;
+export function nextResidentConversation(sheets,state,character,preferred='',random=Math.random){
+ const key=conversationKey(state,character),pool=sheets.residentConversations.find(r=>r.id===key),policy=sheets.conversationPolicy[0];if(!pool)throw new Error('Missing resident conversation pool: '+key);
+ if(!state.talkProgress||typeof state.talkProgress!=='object'||Array.isArray(state.talkProgress))state.talkProgress={};const saved=state.talkProgress[key],n=pool.lines.length,valid=saved?.started===true&&Number.isInteger(saved.last)&&saved.last>=0&&saved.last<n&&Array.isArray(saved.remaining)&&new Set(saved.remaining).size===saved.remaining.length&&saved.remaining.every(i=>Number.isInteger(i)&&i>=0&&i<n&&i!==saved.last);
+ let remaining=valid?[...saved.remaining]:[],last=valid?saved.last:null;
+ if(!remaining.length){remaining=Array.from({length:n},(_,i)=>i);if(policy.shuffle)for(let i=n-1;i>0;i--){const j=Math.max(0,Math.min(i,Math.floor(random()*(i+1))));[remaining[i],remaining[j]]=[remaining[j],remaining[i]];}if(!valid){const at=remaining.indexOf(0);[remaining[0],remaining[at]]=[remaining[at],remaining[0]];}else if(policy.avoidCycleBoundaryRepeat&&remaining[0]===last&&n>1)[remaining[0],remaining[1]]=[remaining[1],remaining[0]];}
+ const preferredIndex=pool.lines.indexOf(preferred),index=remaining.includes(preferredIndex)&&preferredIndex!==last?preferredIndex:remaining[0];remaining.splice(remaining.indexOf(index),1);state.talkProgress[key]={started:true,last:index,remaining};return pool.lines[index];
+}

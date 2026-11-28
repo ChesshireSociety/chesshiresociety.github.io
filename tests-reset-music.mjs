@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {freshProgress,normalizeProgress,resident,createEncounter as randomEncounter} from './dist/campaign.js';import {musicContextAllowed} from './dist/music.js';
+const s=JSON.parse(fs.readFileSync(new URL('./dist/sheets.json',import.meta.url)));let count=0;const test=(n,f)=>{f();count++;console.log('PASS '+n);};
+test('Every fresh campaign explicitly clears all transformed host and mastery flags',()=>{for(let i=0;i<3;i++){const fresh=freshProgress(s);assert.equal(resident(s,fresh).id,'meridian');for(const key of ['meridianDefeated','hatterDefeated','hatterPromotionUnlocked'])assert.equal(fresh[key],false);assert.equal(fresh.wins,0);assert.deepEqual(fresh.earned,[]);assert.deepEqual(fresh.solvedDoors,[]);assert.equal(fresh.room,'hall');const reloaded=normalizeProgress(JSON.parse(JSON.stringify(fresh)),s);assert.equal(resident(s,reloaded).id,'meridian');assert(createEncounter(s,reloaded,'meridian'));fresh.earned.push('q');assert.deepEqual(freshProgress(s).earned,[]);}});
+test('Room music plays in the lodge and Meridian matches, including Hatter matches but never other chambers',()=>{assert(musicContextAllowed({room:'hall',atTable:false,opponent:'hatter'}));assert(musicContextAllowed({room:'hall',atTable:true,opponent:'meridian'}));assert(musicContextAllowed({room:'hall',atTable:true,opponent:'hatter'}));assert(!musicContextAllowed({room:'nix',atTable:true,opponent:'orrin'}));assert(!musicContextAllowed({room:'hall',atTable:false,transforming:true}));assert(!musicContextAllowed({room:'hall',atTable:false,saveSuspended:true}));});
+test('Background sheet ships a real MP3 with a quiet looping default',()=>{const row=s.music[0];assert.equal(row.defaultVolume,.12);assert(row.loop);assert.equal(row.match,'meridian');assert(fs.statSync(new URL('./dist/'+row.file,import.meta.url)).size>4000000);});
+console.log(`${count} reset and music checks passed.`);
+
+
+
+function createEncounter(sheets,state,id,formation){return randomEncounter(sheets,state,id,formation,()=>0);}

@@ -1,0 +1,4 @@
+export const validHex=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+export function customPalette(hex,id='custom'){const color=validHex(hex)?hex.toLowerCase():'#77916b',rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)),mix=(target,t)=>'#'+rgb.map(v=>Math.round(v+(target-v)*t).toString(16).padStart(2,'0')).join('');return {id,name:'Custom color',color,light:mix(255,.4),dark:mix(0,.45)};}
+export const seatPalette=(sheets,seat)=>validHex(seat.customColor)?customPalette(seat.customColor):sheets.customPiecePalettes.find(p=>p.id===seat.color);
+export function pieceColorPicker(parent,label,color,onChange){const l=document.createElement('label');l.className='piece-color-picker';l.textContent=label;const input=document.createElement('input');input.type='color';input.value=color;input.setAttribute('aria-label',label);input.onchange=()=>onChange(input.value);l.append(input);parent.append(l);return input;}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 80" role="img" aria-label="Check scratched into wood with a knife">
+<title>Check</title>
+<defs><path id="cuts" d="M47 17 38 12 23 16 13 26 10 40 14 53 28 61 43 55 M64 9 61 25 58 43 57 61 M60 42 70 32 78 31 85 38 83 58 M99 44 111 41 123 36 118 29 108 28 99 35 96 46 102 57 114 59 125 53 M155 32 147 27 137 32 132 42 137 55 149 58 158 52 M174 10 170 30 166 61 M169 43 182 32 193 26 M170 44 180 51 191 62"/></defs>
+<!-- Split grain catches warm light along the lower edge of each incision. -->
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<use href="#cuts" transform="translate(.3 1.2)" stroke="#e8af6e" stroke-width="2.6" opacity=".7"/>
+<use href="#cuts" transform="translate(-.35 -.55)" stroke="#190b05" stroke-width="2.6" opacity=".75"/>
+<use href="#cuts" stroke="#48210f" stroke-width="1.55"/>
+<path d="M17 22 11 29 M12 49 17 55 M30 60 40 57 M61 19 59 37 M57 57 55 65 M73 32 80 34 M84 48 82 62 M101 37 119 33 M98 50 103 56 M143 29 137 34 M134 48 139 57 M171 23 167 42 M185 31 196 24 M180 51 193 65" stroke="#160a05" stroke-width=".65" opacity=".75"/>
+<path d="M16 23 19 19 M27 60 31 63 M60 30 63 26 M81 37 85 34 M103 29 105 25 M121 53 127 51 M137 53 134 58 M169 19 173 15 M174 47 177 44 M186 59 190 57" stroke="#d79a58" stroke-width=".8" opacity=".7"/>
+</g>
+</svg>

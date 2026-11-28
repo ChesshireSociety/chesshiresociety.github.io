@@ -1,0 +1,1 @@
+Checkers endgame tablebase by Checkers Arena (2026), https://checkersarena.io/ , https://github.com/Pixel4youcorp/checkers-endgame-tablebase , licensed CC BY 4.0. The indexing code in delver-ai.js adapts the MIT-licensed Python reader to JavaScript. Data is unchanged. This is a four-piece endgame table, not a complete-game perfect-play engine.

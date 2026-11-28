@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import {reverseCursor} from './dist/hatter-cursor.js';assert.deepEqual(reverseCursor({x:.5,y:.5},.1,.2),{x:.4,y:.3});assert.deepEqual(reverseCursor({x:.5,y:.5},-.1,-.2),{x:.6,y:.7});assert.deepEqual(reverseCursor({x:.5,y:.5},3,-3),{x:0,y:1});console.log('PASS cursor reverses both mouse axes and stays inside the game');
