@@ -67926,9 +67926,9 @@
       "touchReversed": false,
       "cursorSize": 24,
       "scrollLinePixels": 16,
-      "swapBoardButtons": true,
-      "annotationsButton": "left",
-      "pieceButton": "right"
+      "swapBoardButtons": false,
+      "annotationsButton": "right",
+      "pieceButton": "left"
     }
   ]
 }
