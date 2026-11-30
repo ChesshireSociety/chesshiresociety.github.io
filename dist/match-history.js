@@ -1,7 +1,7 @@
 import {withVoidPiece} from './void-piece.js';
 import {withCustomPieces,cleanCustomPieces} from './custom-pieces.js';
 import {hasVariant} from './trial-rules.js';
-import {Chesshire} from './engine.js';import {withOpponentPalette,characterById,applyHatterPiecePalette} from './match-sides.js?v=hatter-check-recovery-2';
+import {Chesshire} from './engine.js';import {withOpponentPalette,characterById,applyHatterPiecePalette} from './match-sides.js?v=hatter-check-recovery-3';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const fields=['customPromotionTypes','boardColors','customPieces','allAi','aiSides','aiNotes','aiActive','watchPaused','checkersOnly','delverChallenge','checkersQuietPly','checkersRepetitions','checkersDrawQuietPlies','orthodox','mittensChallenge','orthodoxHalfMoves','orthodoxRepetitions','localTwoPlayer','sidePalettes','variants','sandbox','sandboxWild','royalTargets','sandboxUsurpation','playerColor','opponentColor','opponentId','trialVariant','plane','dice','diceRoll','turnNumber','rngState','variant','backRank','kingStarts','castleHomes','allowed','hatterPromotion','forceHatterPromotion','stage','sideStages','turn','ply','ep','last','captures','result','challenge','rulesVersion'];
 const pack=p=>p?[p.t,p.c,+!!p.moved,+!!p.marked,p.stun??-1,p.pursuit??-1,p.stunTurn??-1,p.pursuitTurn??-1,p.parts||null,!!p.fusionPromoted]:null;

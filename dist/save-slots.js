@@ -1,12 +1,12 @@
-import {syncHatterReveals} from './hatter-reveals.js?v=hatter-check-recovery-2';
+import {syncHatterReveals} from './hatter-reveals.js?v=hatter-check-recovery-3';
 import {initialPromotions} from './custom-rules.js';
 import {isVoid,withVoidPiece} from './void-piece.js';
 import {migrateCatColors} from './cat-colors.js';
 import {withCustomPieces,cleanCustomPieces} from './custom-pieces.js';
 import {hasVariant} from './trial-rules.js';
 import {timeControl} from './playthrough.js';
-import {playerSide,opponentSide,withOpponentPalette,characterById,applyHatterPiecePalette} from './match-sides.js?v=hatter-check-recovery-2';
-import {resident,challengeDifficulty} from './campaign.js?v=hatter-check-recovery-2';
+import {playerSide,opponentSide,withOpponentPalette,characterById,applyHatterPiecePalette} from './match-sides.js?v=hatter-check-recovery-3';
+import {resident,challengeDifficulty} from './campaign.js?v=hatter-check-recovery-3';
 import {clockSnapshot,migrateClock} from './match-clock.js';
 import {Chesshire} from './engine.js';
 export const SLOT_KEY='chesshire-lodge-slots-v1';

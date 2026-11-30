@@ -1,4 +1,4 @@
-import {playerSide,opponentSide} from './match-sides.js?v=hatter-check-recovery-2';
+import {playerSide,opponentSide} from './match-sides.js?v=hatter-check-recovery-3';
 
 export function rememberOpponentMove(game,move,actor){
   if(actor!==opponentSide(game))return;

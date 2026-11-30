@@ -2,7 +2,7 @@ import {customPalette,pieceColorPicker} from './piece-colors.js';
 import {withVoidPiece,isVoid} from './void-piece.js';
 import {mountBoardColors,paintBoardColors} from './board-colors.js';
 import {loadCustomPieces,withCustomPieces,mountCustomPieceLibrary} from './custom-pieces.js';
-import {customCharacters} from './match-sides.js?v=hatter-check-recovery-2';
+import {customCharacters} from './match-sides.js?v=hatter-check-recovery-3';
 import {sandboxPreset,normalizeSandbox} from './sandbox.js';
 import {pieceMarkup} from './piece-art.js';
 export function mountSandboxEditor({body,sheets,setup,state,onDifficulty,onTimeMode,onStart,onCancel,onSave,onPlayerCount}){

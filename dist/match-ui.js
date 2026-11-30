@@ -1,5 +1,5 @@
 import {checkersBoard,evaluateCheckers} from './delver-ai.js';
-import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=hatter-check-recovery-2';
+import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=hatter-check-recovery-3';
 import {drawResident} from './hd-lodge-art.js';
 import {evaluatePosition} from './hatter-ai.js';
 import {pieceMarkup} from './piece-art.js';

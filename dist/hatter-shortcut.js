@@ -1,3 +1,3 @@
-import {freshProgress,normalizeProgress,PIECE_ORDER} from './campaign.js?v=hatter-check-recovery-2';
+import {freshProgress,normalizeProgress,PIECE_ORDER} from './campaign.js?v=hatter-check-recovery-3';
 export function hatterShortcutProgress(sheets,previous={}){const cfg=sheets.hatterShortcut[0];return normalizeProgress({...freshProgress(sheets),...previous,difficulty:previous.difficulty||cfg.defaultDifficulty,timeMode:previous.timeMode||cfg.timeMode,earned:[...PIECE_ORDER],meridianDefeated:true,transformationSeen:true,hatterDefeated:false,hatterPromotionUnlocked:false,freePlayShortcut:false,hatterBattleShortcut:true,room:'hall',pos:{x:cfg.x,y:cfg.y}},sheets);}
 export const finishedHatterShortcut=(state,game)=>!!(state.hatterBattleShortcut&&game?.opponent?.id==='hatter'&&game.result);

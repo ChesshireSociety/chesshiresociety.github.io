@@ -5,7 +5,7 @@ import {normalizeBoardColors} from './board-colors.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
 import {cleanCustomPieces,withCustomPieces,customOffsets} from './custom-pieces.js';
 import {threeCell,threeIndex,threeStep,threeRay,threeWalk,threeKnights,threeCenter} from './three-board.js';
-import {characterById} from './match-sides.js?v=hatter-check-recovery-2';
+import {characterById} from './match-sides.js?v=hatter-check-recovery-3';
 import {CHESS960_LAYOUTS,STANDARD_BACK_RANK} from './chess960.js';
 const clone=x=>JSON.parse(JSON.stringify(x));
 export const MILITIA=['p','g','a','s','c'];
