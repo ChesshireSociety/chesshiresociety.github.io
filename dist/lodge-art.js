@@ -1,4 +1,4 @@
-import {resident,visibleDoors,canOpenDoor} from './campaign.js';
+import {resident,visibleDoors,canOpenDoor} from './campaign.js?v=hatter-check-recovery-2';
 import {drawHatter} from './hatter-art.js';
 export function drawResident(ctx,c,x,y,scale=1){
   if(c.appearance==='hatter'){drawHatter(ctx,x,y,scale);return;}

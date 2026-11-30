@@ -68177,7 +68177,14 @@
       "appearanceAfter": 3,
       "countOn": "completed-player-move-check",
       "scope": "match",
-      "trueColor": "actual-opponent-side"
+      "trueColor": "actual-opponent-side",
+      "recovery": "recorded-player-checks"
+    }
+  ],
+  "clientRelease": [
+    {
+      "id": "hatter-check-recovery-2",
+      "scope": "entry-and-hatter-modules"
     }
   ]
 }

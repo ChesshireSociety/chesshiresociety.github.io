@@ -1,4 +1,4 @@
-import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js';
+import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js?v=hatter-check-recovery-2';
 import {invertedRoom} from './door-trial-rules.js';
 import {reverseCursor} from './hatter-cursor.js';
 export const reverseHatterBattle=(game,tableSession,dialogOpen,saveSuspended)=>!!(tableSession&&dialogOpen&&!saveSuspended&&hatterIllusionActive(game,'mouse'));

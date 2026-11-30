@@ -3,7 +3,7 @@ import {sandboxRules} from './sandbox.js';
 import {hasVariant} from './trial-rules.js';
 import {currentCommentary} from './match-commentary.js';
 import {drawResident} from './hd-lodge-art.js';
-import {playerSide,opponentSide,sidePalette} from './match-sides.js';
+import {playerSide,opponentSide,sidePalette} from './match-sides.js?v=hatter-check-recovery-2';
 import {pieceMarkup} from './piece-art.js';
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const button=(text,action,parent,cls='')=>{const el=element('button',cls,text);el.onclick=action;parent.append(el);return el;};

@@ -1,6 +1,6 @@
-import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js';
+import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js?v=hatter-check-recovery-2';
 import {hasVariant,fogVisibility} from './trial-rules.js';
-import {playerSide,opponentSide} from './match-sides.js';
+import {playerSide,opponentSide} from './match-sides.js?v=hatter-check-recovery-2';
 const slot=(g,p)=>p.plane?g.mirror[p.index]:g.board[p.index];
 const active=(g,cfg)=>!!cfg&&(!isHatterBoss(g)||hatterIllusionActive(g,'disguise'))&&(g.sandbox?hasVariant(g,'hatter'):g.opponent?.id===cfg.opponent)&&!g.result&&(!cfg.playerTurnOnly||g.turn===playerSide(g));
 export function syncHatterDisguise(game,cfg,random=Math.random){

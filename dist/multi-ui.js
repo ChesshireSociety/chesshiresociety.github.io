@@ -7,7 +7,7 @@ import {loadCustomPieces,withCustomPieces,mountCustomPieceLibrary} from './custo
 import {maverickDialogue} from './match-commentary.js';
 import {paintThreeBoard} from './three-board-ui.js';
 import {MultiGame,makeMultiSetup,normalizeMultiSetup,boardMask,displayOrder} from './multi-engine.js';
-import {customCharacters,characterById} from './match-sides.js';
+import {customCharacters,characterById} from './match-sides.js?v=hatter-check-recovery-2';
 import {pieceMarkup} from './piece-art.js';
 import {drawResident} from './hd-lodge-art.js';
 const clone=x=>JSON.parse(JSON.stringify(x));

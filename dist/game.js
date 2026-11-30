@@ -1,7 +1,7 @@
-import {recordHatterCheck} from './hatter-reveals.js';
-import {mountHatterBattleCursor,reverseHatterScreen} from './hatter-battle-cursor.js';
+import {recordHatterCheck,syncHatterReveals} from './hatter-reveals.js?v=hatter-check-recovery-2';
+import {mountHatterBattleCursor,reverseHatterScreen} from './hatter-battle-cursor.js?v=hatter-check-recovery-2';
 import {hatterShortcutProgress,finishedHatterShortcut} from './hatter-shortcut.js';
-import {paintHatterBoard} from './hatter-board.js';
+import {paintHatterBoard} from './hatter-board.js?v=hatter-check-recovery-2';
 import {isHillSquare} from './custom-rules.js';
 import {isVoid,loadVoidAccess} from './void-piece.js';
 import {paintBoardColors} from './board-colors.js';
@@ -16,7 +16,7 @@ import {nextResidentConversation} from './resident-conversations.js';
 import {customReserve,sameCustomMove} from './custom-ai.js';
 import {createSandboxEncounter,activateSandboxAi} from './sandbox.js';
 import {mountSandboxEditor} from './sandbox-editor.js';
-import {syncHatterDisguise,apparentPieceType} from './hatter-disguise.js';
+import {syncHatterDisguise,apparentPieceType} from './hatter-disguise.js?v=hatter-check-recovery-2';
 import {mountDoorTrial} from './door-trials.js';
 import {roomDirection} from './door-trial-rules.js';
 import {gameGrades} from './review-grades.js';
@@ -30,13 +30,13 @@ import {mountSpeechBubble} from './speech-bubble.js';
 import {timeControl,startRun,changeDifficulty,changeTimeControl,addRunTime,completeRun,formatRunTime,Leaderboard} from './playthrough.js';
 import {mountMatchWorkspace} from './match-workspace.js';
 import {DialogueTyper} from './dialogue.js';
-import {playerSide,opponentSide,boardIndices,sidePalette,sideName,characterById,applyHatterPiecePalette} from './match-sides.js';
+import {playerSide,opponentSide,boardIndices,sidePalette,sideName,characterById,applyHatterPiecePalette} from './match-sides.js?v=hatter-check-recovery-2';
 import {tickClock,pauseClock,resumeClock,formatClock,computerThinkTime,chargeComputerThink} from './match-clock.js';
 import {animateComputerMove} from './move-animation.js';
 import {hasVariant,fogVisibility} from './trial-rules.js';
 import {LobbyMusic} from './music.js';
-import {SaveSlots,snapshotMatch,restoreMatch} from './save-slots.js';
-import {normalizeProgress,freshProgress,resident,createEncounter,resolveEncounter,hostMissingPieces,lossDoor,exitLostChamber,opponentProfile,encounterProfile,runtimeSearchProfile,challengeDifficulty,worldObjects,worldBlocked,visibleDoors,canOpenDoor,PIECE_ORDER} from './campaign.js';
+import {SaveSlots,snapshotMatch,restoreMatch} from './save-slots.js?v=hatter-check-recovery-2';
+import {normalizeProgress,freshProgress,resident,createEncounter,resolveEncounter,hostMissingPieces,lossDoor,exitLostChamber,opponentProfile,encounterProfile,runtimeSearchProfile,challengeDifficulty,worldObjects,worldBlocked,visibleDoors,canOpenDoor,PIECE_ORDER} from './campaign.js?v=hatter-check-recovery-2';
 import {drawLodge,drawResident,preloadLodgeArt} from './hd-lodge-art.js';
 import {evaluationElement,playerStrip} from './match-ui.js';
 import {pieceMarkup} from './piece-art.js';
@@ -189,7 +189,7 @@ function showMultiSetup(players=3){if(!state.hatterDefeated)return;open('Arrange
 function showMultiGame(game,review=false){open((review?'Game review · ':'')+game.seats.length+'-player '+game.layout.name,'THE MULTI-ARMY TABLE');workspaceUI=mountMultiMatch({body:$('modalBody'),sheets,game,review,onSound:kind=>sfx.play(kind),onSave:data=>{if(review)return;state.multiGame=data;save();if(data.result)multiArchive.save(game,slotStore.current.name).catch(()=>toast('The current game is saved; its archive could not be written.'));},onSetup:()=>showMultiSetup(game.seats.length),onClose:close,onArchive:async finished=>{await multiArchive.save(finished,slotStore.current.name);showMultiGame(MultiGame.restore(sheets,finished.snapshot()),true);}});if(!review){state.multiGame=game.snapshot();save();}}
 function startCustomMatch(setup){cancelHatter();clearTimeout(aiTimer);boardInteractionState.marks=[];matchView.tab='match';matchView.pages={};matchView.showInfo=false;selected=-1;typer.clear('banter');typer.clear('result');state.sandboxSetup=setup;match=createSandboxEncounter(sheets,state,setup);ensureHistory(match);if(match.result){match.reward=resolveEncounter(state,match);archiveFinishedMatch();}save();}
 function board(){if(!atTable()){toast('Walk beside the table, then press E or Sit and play.');return;}if(!state.difficulty){chooseDifficulty(true);return;}const missing=hostMissingPieces(sheets,state,resident(sheets,state).id);if(missing.length){open('Complete your army first','A SEALED CHALLENGE');p('Earn '+missing.map(id=>defs[id].name).join(', ')+' before challenging '+resident(sheets,state).name+'.');return;}if(state.room==='hall'&&state.hatterDefeated&&!match?.sandbox){customGame();return;}if(!match||!match.sandbox&&match.opponent.id!==resident(sheets,state).id)newMatch();if(match.result&&!match.history)archiveFinishedMatch();reviews.pause(!match.result);tableSession=true;syncMusic();open(match.opponent.name+' · '+(state.room==='hall'?'Chess960':'Trial'),'THE CHESS TABLE');resumeClock(match);renderBoard();}
-function renderBoard(){if(finishedHatterShortcut(state,match)&&sheets.hatterShortcut[0].returnToTitle){void returnToTitle();return;}const defs=match.defs;
+function renderBoard(){if(finishedHatterShortcut(state,match)&&sheets.hatterShortcut[0].returnToTitle){void returnToTitle();return;}if(syncHatterReveals(match)){applyHatterPiecePalette(sheets,match);battleCursor.update();save();}const defs=match.defs;
   activateSandboxAi(match,sheets,state);if(match.watchPaused)pauseClock(match);
   prepareOpponentTrail(match);
   if(syncHatterDisguise(match,sheets.hatterIllusions?.[0]))save();

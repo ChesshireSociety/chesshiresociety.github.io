@@ -3,7 +3,7 @@ import {hasVariant} from './trial-rules.js';
 import {gameGrades,reviewSoundEvents} from './review-grades.js';
 import {mountChessInteractions} from './chess-interactions.js';
 import {historyPosition} from './match-history.js';
-import {boardIndices,opponentSide,sidePalette} from './match-sides.js';
+import {boardIndices,opponentSide,sidePalette} from './match-sides.js?v=hatter-check-recovery-2';
 import {pieceMarkup} from './piece-art.js';
 import {evaluationElement,playerStrip} from './match-ui.js';
 import {drawResident} from './hd-lodge-art.js';
