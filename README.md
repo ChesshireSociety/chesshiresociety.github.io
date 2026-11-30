@@ -1,14 +1,12 @@
 # Chesshire Society
 
-A browser chess adventure through the secret lodge of the Chesshire Society. Explore chambers, solve puzzles, earn pieces, and face Meridian Morrow and the Hatter.
+A browser chess adventure.
 
 ## Play
 
-Play at **https://chesshiresociety.github.io/**. No download or account is needed. Turn on the computer on the title screen and enter **mate** to begin.
+Play at **https://chesshiresociety.github.io/**. No download or account is needed. 
 
-Hold WASD or the arrow keys, or click the floor to walk. Approach people, doors, and tables to interact. Your saves and settings stay in the browser you play in; they do not transfer between browsers, devices, or website addresses.
-
-Campaign challenges include Alice, Fog of War, Atomic and three-dice chess. Completing the lodge unlocks custom games with local players or AI, two to four armies, custom piece fusions, board and piece colors, King of the Hill, and game reviews. Defeating Schrödinger unlocks The Void for that playthrough.
+Hold WASD or the arrow keys, or click the floor to walk. 
 
 ## Run locally
 
