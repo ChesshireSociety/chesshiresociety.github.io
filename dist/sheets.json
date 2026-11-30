@@ -68167,5 +68167,17 @@
       "rotation": -8,
       "feather": 4
     }
+  ],
+  "hatterRevealRules": [
+    {
+      "id": "boss-reveals",
+      "opponent": "hatter",
+      "mouseAfter": 1,
+      "disguiseAfter": 2,
+      "appearanceAfter": 3,
+      "countOn": "completed-player-move-check",
+      "scope": "match",
+      "trueColor": "actual-opponent-side"
+    }
   ]
 }

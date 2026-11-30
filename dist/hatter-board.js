@@ -1,6 +1,7 @@
+import {hatterIllusionActive} from './hatter-reveals.js';
 // The Hatter alone uses the optical checker pattern; custom boards keep their selected colors.
 export function paintHatterBoard(grid,game,sheets){
- const cfg=sheets.hatterBoardAppearance[0];if(game.opponent?.id!==cfg.id||game.sandbox)return;
+ const cfg=sheets.hatterBoardAppearance[0];if(game.opponent?.id!==cfg.id||!hatterIllusionActive(game,'appearance'))return;
  grid.classList.add('hatter-pattern-board');grid.closest('.board-stage')?.classList.add('hatter-pattern-stage');
  grid.style.setProperty('--hatter-square-light',cfg.light);grid.style.setProperty('--hatter-square-dark',cfg.dark);
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'svg');overlay.classList.add('hatter-corner-pattern');overlay.setAttribute('viewBox','0 0 800 800');overlay.setAttribute('aria-hidden','true');

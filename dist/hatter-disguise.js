@@ -1,7 +1,8 @@
+import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js';
 import {hasVariant,fogVisibility} from './trial-rules.js';
 import {playerSide,opponentSide} from './match-sides.js';
 const slot=(g,p)=>p.plane?g.mirror[p.index]:g.board[p.index];
-const active=(g,cfg)=>!!cfg&&(g.sandbox?hasVariant(g,'hatter'):g.opponent?.id===cfg.opponent)&&!g.result&&(!cfg.playerTurnOnly||g.turn===playerSide(g));
+const active=(g,cfg)=>!!cfg&&(!isHatterBoss(g)||hatterIllusionActive(g,'disguise'))&&(g.sandbox?hasVariant(g,'hatter'):g.opponent?.id===cfg.opponent)&&!g.result&&(!cfg.playerTurnOnly||g.turn===playerSide(g));
 export function syncHatterDisguise(game,cfg,random=Math.random){
  if(!active(game,cfg)){if(game.hatterDisguise){game.hatterDisguise=null;return true;}return false;}
  const visible=hasVariant(game,'fog')?[fogVisibility(game,playerSide(game),0),fogVisibility(game,playerSide(game),1)]:null;

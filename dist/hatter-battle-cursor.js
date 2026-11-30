@@ -1,7 +1,8 @@
+import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js';
 import {invertedRoom} from './door-trial-rules.js';
 import {reverseCursor} from './hatter-cursor.js';
-export const reverseHatterBattle=(game,tableSession,dialogOpen,saveSuspended)=>!!(tableSession&&dialogOpen&&!saveSuspended&&game?.opponent?.id==='hatter'&&!game.sandbox);
-export const reverseHatterScreen=(state,game,tableSession,dialogOpen,saveSuspended,transforming,roomRules)=>!saveSuspended&&!transforming&&(!!invertedRoom(state,roomRules)?.invertCursor||reverseHatterBattle(game,tableSession,dialogOpen,saveSuspended));
+export const reverseHatterBattle=(game,tableSession,dialogOpen,saveSuspended)=>!!(tableSession&&dialogOpen&&!saveSuspended&&hatterIllusionActive(game,'mouse'));
+export const reverseHatterScreen=(state,game,tableSession,dialogOpen,saveSuspended,transforming,roomRules)=>!(tableSession&&isHatterBoss(game)&&!hatterIllusionActive(game,'mouse'))&&!saveSuspended&&!transforming&&(!!invertedRoom(state,roomRules)?.invertCursor||reverseHatterBattle(game,tableSession,dialogOpen,saveSuspended));
 export function hatterBattleButtons(button,buttons,swap){return swap?{button:button===0?2:button===2?0:button,buttons:(buttons&~3)|((buttons&1)?2:0)|((buttons&2)?1:0)}:{button,buttons};}
 export function mountHatterBattleCursor(enabled,cfg){
  const root=document.documentElement,node=document.createElement('div');node.className='hatter-battle-cursor';node.hidden=true;node.setAttribute('aria-hidden','true');node.innerHTML='<svg viewBox="0 0 24 28"><path d="M3 2L3 23L8.5 18L13 26L17 24L12.5 16L21 15Z" fill="#f4dda3" stroke="#151713" stroke-width="2" stroke-linejoin="round"/></svg>';node.style.width=cfg.cursorSize+'px';document.body.append(node);

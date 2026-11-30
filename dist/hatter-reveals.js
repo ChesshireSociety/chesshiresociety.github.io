@@ -1,0 +1,6 @@
+// Presentation state only: never change the board, legal moves, history or result.
+export const isHatterBoss=game=>game?.opponent?.id==='hatter'&&!game.sandbox&&!game.allAi&&!game.localTwoPlayer;
+const defaults={mouseAfter:1,disguiseAfter:2,appearanceAfter:3};
+export function initHatterReveals(game,config=defaults){if(isHatterBoss(game))game.hatterReveal={checks:0,lastCountedPly:-1,mouseAfter:config.mouseAfter,disguiseAfter:config.disguiseAfter,appearanceAfter:config.appearanceAfter};return game;}
+export function hatterIllusionActive(game,effect){if(!isHatterBoss(game))return false;const state=game.hatterReveal;return (state?.checks||0)<(state?.[effect+'After']??defaults[effect+'After']);}
+export function recordHatterCheck(game,mover){if(!isHatterBoss(game))return false;const player=game.playerColor==='b'?'b':'w',enemy=player==='w'?'b':'w',previous=game.hatterReveal||{...defaults,checks:0,lastCountedPly:-1};if(mover!==player||!Number.isInteger(game.ply)||game.ply<=previous.lastCountedPly||!game.checked(enemy))return false;game.hatterReveal={...previous,checks:previous.checks+1,lastCountedPly:game.ply};if(!hatterIllusionActive(game,'disguise'))game.hatterDisguise=null;return true;}
