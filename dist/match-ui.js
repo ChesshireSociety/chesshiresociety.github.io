@@ -1,7 +1,7 @@
 import {checkersBoard,evaluateCheckers} from './delver-ai.js';
-import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=hatter-check-recovery-3';
-import {drawResident} from './hd-lodge-art.js';
-import {evaluatePosition} from './hatter-ai.js';
+import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=campaign-reserves-1';
+import {drawResident} from './hd-lodge-art.js?v=campaign-reserves-1';
+import {evaluatePosition} from './hatter-ai.js?v=campaign-reserves-1';
 import {pieceMarkup} from './piece-art.js';
 export function positionEstimate(game){
   const terminal=game.result;const cp=terminal?(terminal.winner===playerSide(game)?100000:-100000):game.checkersOnly?evaluateCheckers(checkersBoard(game),{manValue:100,kingValue:185,centerWeight:3,advanceWeight:4,backRankWeight:9,kingCenterWeight:4})*(playerSide(game)==='w'?1:-1):Math.round(evaluatePosition(game,playerSide(game))*1000)/1000;

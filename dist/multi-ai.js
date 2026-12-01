@@ -1,5 +1,5 @@
 import {hasType} from './piece-traits.js';
-import {MILITIA} from './multi-engine.js';
+import {MILITIA} from './multi-engine.js?v=campaign-reserves-1';
 import {mittensArmyScore} from './mittens-ai.js';
 const value={p:100,g:160,a:180,s:220,c:130,n:320,b:330,r:500,q:900,k:20000,h:450,d:150,j:300};
 const key=m=>JSON.stringify(m);

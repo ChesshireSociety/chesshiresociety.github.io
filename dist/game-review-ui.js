@@ -1,12 +1,12 @@
 import {paintBoardColors} from './board-colors.js';
-import {hasVariant} from './trial-rules.js';
+import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
 import {gameGrades,reviewSoundEvents} from './review-grades.js';
 import {mountChessInteractions} from './chess-interactions.js';
-import {historyPosition} from './match-history.js';
-import {boardIndices,opponentSide,sidePalette} from './match-sides.js?v=hatter-check-recovery-3';
+import {historyPosition} from './match-history.js?v=campaign-reserves-1';
+import {boardIndices,opponentSide,sidePalette} from './match-sides.js?v=campaign-reserves-1';
 import {pieceMarkup} from './piece-art.js';
-import {evaluationElement,playerStrip} from './match-ui.js';
-import {drawResident} from './hd-lodge-art.js';
+import {evaluationElement,playerStrip} from './match-ui.js?v=campaign-reserves-1';
+import {drawResident} from './hd-lodge-art.js?v=campaign-reserves-1';
 const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e;};
 const btn=(text,fn,parent,label)=>{const b=el('button','',text);b.type='button';b.onclick=fn;if(label)b.setAttribute('aria-label',label);parent.append(b);return b;};
 const square=i=>'abcdefgh'[i%8]+(8-(i>>3));

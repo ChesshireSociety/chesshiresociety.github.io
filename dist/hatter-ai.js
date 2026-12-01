@@ -1,8 +1,9 @@
+import {movePiece,reserveValue} from './capture-deploy.js?v=campaign-reserves-1';
 import {hasType} from './piece-traits.js';
-import {hasVariant} from './trial-rules.js';
+import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
 import {usurpationPolicy,usurpationEvaluation} from './ai-objectives.js';
-import {chooseLegendaryMove} from './legendary-ai.js';
-export function evaluatePosition(game,perspective,aggression=1.12,style={}){let total=evaluateSingleBoard(game,perspective,aggression,style);if(hasVariant(game,'alice')&&!game.result){const other=game.copy();other.swapPlanes();total+=evaluateSingleBoard(other,perspective,aggression,style);}return total+usurpationEvaluation(game,perspective,style.usurpation);}
+import {chooseLegendaryMove} from './legendary-ai.js?v=campaign-reserves-1';
+export function evaluatePosition(game,perspective,aggression=1.12,style={}){let total=evaluateSingleBoard(game,perspective,aggression,style);if(hasVariant(game,'alice')&&!game.result){const other=game.copy();other.swapPlanes();total+=evaluateSingleBoard(other,perspective,aggression,style);}return total+reserveValue(game,perspective)+usurpationEvaluation(game,perspective,style.usurpation);}
 const DEFAULT={id:'adept',maxDepth:3,nodeBudget:2600,timeMs:950,noise:12,aggression:1.12};
 const WIN=1000000;
 // Geometric pressure is an inexpensive safety estimate, not a second legal-move search.
@@ -47,7 +48,7 @@ function evaluateSingleBoard(game,perspective,aggression=1.12,style={}){
     total+=sign*value;
   });return total;
 }
-function priority(g,m){const position=m.plane?g.mirror:g.board,p=position[m.from],victim=position[g.captureSquare(m)];const forward=p.c==='w'?(m.from>>3)-(m.to>>3):(m.to>>3)-(m.from>>3);return (victim?g.defs[victim.t].value*10-g.defs[p.t].value:0)+(m.portal!=null?35:0)+forward*7+(7-Math.abs(m.to%8-3.5))*3;}
+function priority(g,m){const position=m.plane?g.mirror:g.board,p=movePiece(g,m),victim=position[g.captureSquare(m)];const forward=m.drop?0:p.c==='w'?(m.from>>3)-(m.to>>3):(m.to>>3)-(m.from>>3);return (victim?g.defs[victim.t].value*10-g.defs[p.t].value:0)+(m.portal!=null?35:0)+forward*7+(7-Math.abs(m.to%8-3.5))*3;}
 function ordered(g,moves,preferred){return moves.sort((a,b)=>(preferred&&b.from===preferred.from&&b.to===preferred.to?100000:0)+priority(g,b)-(preferred&&a.from===preferred.from&&a.to===preferred.to?100000:0)-priority(g,a));}
 // Iterative deepening keeps the last fully completed iteration under a strict budget.
 export function chooseHatterMove(game,options={}){

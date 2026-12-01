@@ -68183,8 +68183,133 @@
   ],
   "clientRelease": [
     {
-      "id": "hatter-check-recovery-3",
-      "scope": "entry-and-hatter-modules"
+      "id": "campaign-reserves-1",
+      "scope": "campaign-capture-deploy"
+    }
+  ],
+  "captureDeployRules": [
+    {
+      "id": "campaign-reserve",
+      "version": 1,
+      "whiteMinRank": 1,
+      "whiteMaxRank": 4,
+      "blackMinRank": 5,
+      "blackMaxRank": 8,
+      "eligibleTypes": [
+        "n",
+        "b",
+        "r",
+        "q",
+        "g",
+        "a",
+        "c",
+        "s"
+      ],
+      "radioactiveLight": "#e2cc49",
+      "radioactiveDark": "#8b6238",
+      "reserveValueScale": 0.8,
+      "dropMoved": true
+    }
+  ],
+  "captureDeployEncounters": [
+    {
+      "id": "cinder",
+      "reward": "n",
+      "eligible": [
+        "n",
+        "b",
+        "r",
+        "q"
+      ],
+      "paired": false,
+      "radiation": false
+    },
+    {
+      "id": "vesper",
+      "reward": "b",
+      "eligible": [
+        "n",
+        "b",
+        "r",
+        "q"
+      ],
+      "paired": false,
+      "radiation": false
+    },
+    {
+      "id": "orrin",
+      "reward": "r",
+      "eligible": [
+        "n",
+        "b",
+        "r",
+        "q"
+      ],
+      "paired": false,
+      "radiation": false
+    },
+    {
+      "id": "aurelia",
+      "reward": "q",
+      "eligible": [
+        "n",
+        "b",
+        "r",
+        "q"
+      ],
+      "paired": false,
+      "radiation": false
+    },
+    {
+      "id": "bastion",
+      "reward": "g",
+      "eligible": [
+        "g"
+      ],
+      "paired": false,
+      "radiation": true
+    },
+    {
+      "id": "nix",
+      "reward": "a",
+      "eligible": [
+        "a"
+      ],
+      "paired": false,
+      "radiation": false
+    },
+    {
+      "id": "oriel",
+      "reward": "s",
+      "eligible": [
+        "s"
+      ],
+      "paired": true,
+      "radiation": false
+    },
+    {
+      "id": "ravel",
+      "reward": "c",
+      "eligible": [
+        "c"
+      ],
+      "paired": false,
+      "radiation": false
+    }
+  ],
+  "captureDeployUi": [
+    {
+      "id": "reserve",
+      "heading": "Captured reserves",
+      "empty": "Capture an unearned piece to place it on your half on a later move.",
+      "cancel": "Cancel deployment",
+      "lightBishop": "Light-square bishop",
+      "darkBishop": "Dark-square bishop",
+      "bardRoll": "Requires one pawn die. Remaining dice stay playable.",
+      "paired": "Choose one empty square on Board A and one on Board B. Both are placed together.",
+      "radiation": "Radioactive squares block reserve Guard placement. Board pieces can still use them.",
+      "fog": "Only visible legal destinations are shown.",
+      "normal": "Choose an empty legal square on your half. Deployment uses your move."
     }
   ]
 }

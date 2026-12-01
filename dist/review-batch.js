@@ -1,11 +1,11 @@
-import {hasVariant} from './trial-rules.js';
-import {expandPosition} from './match-history.js';
-import {gradeScores,summarizeReview} from './review-analysis.js';
-import {searchKey,chooseLegendaryMove} from './legendary-ai.js';
-import {evaluatePosition,trialActivity} from './hatter-ai.js';
-import {StockfishBridge,stockfishCompatible} from './stockfish-bridge.js';
+import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
+import {expandPosition} from './match-history.js?v=campaign-reserves-1';
+import {gradeScores,summarizeReview} from './review-analysis.js?v=campaign-reserves-1';
+import {searchKey,chooseLegendaryMove} from './legendary-ai.js?v=campaign-reserves-1';
+import {evaluatePosition,trialActivity} from './hatter-ai.js?v=campaign-reserves-1';
+import {StockfishBridge,stockfishCompatible} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {usurpationPolicy} from './ai-objectives.js';
-import {isBookMove} from './opening-book.js';
+import {isBookMove} from './opening-book.js?v=campaign-reserves-1';
 const WIN=1000000,key=m=>JSON.stringify(m),terminal=(g,c)=>g.result?(g.result.winner==null?0:g.result.winner===c?WIN:-WIN):null;
 // One linear replay replaces repeated checkpoint reconstruction during analysis.
 export function reviewPositions(record,sheets){const g=expandPosition(record.history.initial,sheets),positions=[g.copy()];for(const e of record.history.entries){if(e.kind==='move')g.play(e.move,e.move.promotion,{deferTerminal:true});else g.passVariantTurn();if(e.result)g.result={...e.result};positions.push(g.copy());}return positions;}

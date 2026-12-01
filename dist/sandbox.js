@@ -4,13 +4,13 @@ import {withVoidPiece,isVoid} from './void-piece.js';
 import {normalizeBoardColors} from './board-colors.js';
 import {hasType} from './piece-traits.js';
 import {cleanCustomPieces,withCustomPieces} from './custom-pieces.js';
-import {rollDice} from './trial-rules.js';
-import {assignCharacterOpening} from './character-openings.js';
-import {Chesshire} from './engine.js';
-import {CHESS960_LAYOUTS,STANDARD_BACK_RANK} from './chess960.js';
+import {rollDice} from './trial-rules.js?v=campaign-reserves-1';
+import {assignCharacterOpening} from './character-openings.js?v=campaign-reserves-1';
+import {Chesshire} from './engine.js?v=campaign-reserves-1';
+import {CHESS960_LAYOUTS,STANDARD_BACK_RANK} from './chess960.js?v=campaign-reserves-1';
 import {createClock} from './match-clock.js';
 import {timeControl} from './playthrough.js';
-import {withOpponentPalette,characterById} from './match-sides.js?v=hatter-check-recovery-3';
+import {withOpponentPalette,characterById} from './match-sides.js?v=campaign-reserves-1';
 export const sandboxFields=['variants','sandbox','sandboxWild','royalTargets','sandboxUsurpation','localTwoPlayer','allAi','aiSides','watchPaused','aiActive','aiNotes','sidePalettes'];
 const piece=(t,c)=>({t,c,moved:false,marked:false,stun:-1,pursuit:-1,stunTurn:-1,pursuitTurn:-1});
 export function sandboxPreset(kind='classic',shuffle=false,random=Math.random){const board=Array(64).fill(null),mirror=Array(64).fill(null),rank=shuffle?[...CHESS960_LAYOUTS[Math.min(959,Math.floor(random()*960))]]:[...STANDARD_BACK_RANK];for(const c of ['w','b']){const row=c==='w'?7:0,pawns=c==='w'?6:1;if(kind==='checkers'){for(let y=c==='w'?5:0;y<=(c==='w'?7:2);y++)for(let x=0;x<8;x++)if((x+y)%2)board[y*8+x]=piece('d',c);}else if(kind!=='empty'){rank.forEach((t,x)=>board[row*8+x]=piece(t,c));for(let x=0;x<8;x++)board[pawns*8+x]=piece(kind==='chesshire'?['g','a','s','c','c','s','a','g'][x]:'p',c);}}return {board,mirror,variants:shuffle?['chess960']:[],playerSide:'random',firstTurn:kind==='checkers'?'b':'w',usurpation:true,playMode:'ai',pieceColors:{w:'ivory',b:'charcoal'},aiCharacter:'meridian',aiSides:{w:{character:'meridian',difficulty:'legendary'},b:{character:'hatter',difficulty:'legendary'}}};}

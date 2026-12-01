@@ -1,5 +1,5 @@
 import {hasType} from './piece-traits.js';
-import {hasVariant} from './trial-rules.js';
+import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
 export const STANDARD_BACK_RANK=Object.freeze(['r','n','b','q','k','b','n','r']);
 const layouts=[];
 // 4 bishop files of each color, 6 queen files, and 10 knight pairs = 960 layouts.

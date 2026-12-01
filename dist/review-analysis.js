@@ -1,7 +1,7 @@
-import {chooseLegendaryMove} from './legendary-ai.js';
-import {evaluatePosition,trialActivity} from './hatter-ai.js';
-import {sanNotation} from './match-history.js';
-import {stockfishCompatible,toUci} from './stockfish-bridge.js';
+import {chooseLegendaryMove} from './legendary-ai.js?v=campaign-reserves-1';
+import {evaluatePosition,trialActivity} from './hatter-ai.js?v=campaign-reserves-1';
+import {sanNotation} from './match-history.js?v=campaign-reserves-1';
+import {stockfishCompatible,toUci} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {gameGrades} from './review-grades.js';
 const key=m=>JSON.stringify(m),expect=(cp,scale)=>1/(1+Math.exp(-cp/scale));
 export function classifyLoss(cp,sheets){const c=sheets.analysisQuality[0];return cp<=c.bestCp?'best':cp<=c.excellentCp?'excellent':cp<=c.goodCp?'good':cp<=c.inaccuracyCp?'inaccuracy':cp<=c.mistakeCp?'mistake':'blunder';}

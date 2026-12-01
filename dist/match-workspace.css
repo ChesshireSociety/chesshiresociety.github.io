@@ -58,3 +58,7 @@ html:has(body.match-open){overflow:hidden}@media(max-height:650px){.match-worksp
 .hatter-pointer-picker{position:fixed;z-index:2147483646;max-width:calc(100vw - 8px);max-height:175px;overflow:auto;padding:5px;background:#18201e;border:1px solid #b8c78e;box-shadow:0 8px 30px #0009}
 .hatter-pointer-picker button{display:block;width:100%;text-align:left;padding:8px 12px}.hatter-pointer-picker [aria-selected=true],.hatter-pointer-picker .hatter-pointer-hover{background:#42523c}
 .hatter-battle-pointer-active .square.hatter-pointer-hover{outline:2px solid #f4dda3;outline-offset:-2px}
+
+.deployment-reserve{padding:6px 10px;background:#222b29;border:1px solid #b6a474;border-radius:5px;flex-shrink:0}.deployment-reserve strong{font-size:13px}.reserve-items{display:flex;gap:6px;flex-wrap:wrap}.reserve-items button{display:flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px}.reserve-items svg{width:30px;height:30px}.reserve-help{font-size:12px;margin:3px 0}.square.radioactive{background-image:none!important}
+
+.match-main:has(.deployment-reserve){grid-template-rows:auto minmax(0,1fr) auto auto}

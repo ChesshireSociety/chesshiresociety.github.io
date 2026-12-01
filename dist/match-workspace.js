@@ -1,21 +1,21 @@
 import {mountLiveMoves} from './live-moves.js';
-import {sandboxRules} from './sandbox.js';
-import {hasVariant} from './trial-rules.js';
-import {currentCommentary} from './match-commentary.js';
-import {drawResident} from './hd-lodge-art.js';
-import {playerSide,opponentSide,sidePalette} from './match-sides.js?v=hatter-check-recovery-3';
+import {sandboxRules} from './sandbox.js?v=campaign-reserves-1';
+import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
+import {currentCommentary} from './match-commentary.js?v=campaign-reserves-1';
+import {drawResident} from './hd-lodge-art.js?v=campaign-reserves-1';
+import {playerSide,opponentSide,sidePalette} from './match-sides.js?v=campaign-reserves-1';
 import {pieceMarkup} from './piece-art.js';
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const button=(text,action,parent,cls='')=>{const el=element('button',cls,text);el.onclick=action;parent.append(el);return el;};
 const squareName=i=>'abcdefgh'[i%8]+(8-(i>>3));
 export function mountMatchWorkspace(options){
   const {body,match,sheets,state,defs,preferences:pref,music,callbacks:cb}=options,config=sheets.matchWorkspace[0],card=body.closest('.modal-card');
-  const shell=body.querySelector('.match-shell'),status=body.querySelector('#boardStatus'),actions=body.querySelector('.actions'),dice=body.querySelector('.dice-tray'),returnButton=[...body.children].find(el=>el.tagName==='BUTTON'&&el.textContent==='Return to the lodge');
+  const reserve=body.querySelector('.deployment-reserve'),shell=body.querySelector('.match-shell'),status=body.querySelector('#boardStatus'),actions=body.querySelector('.actions'),dice=body.querySelector('.dice-tray'),returnButton=[...body.children].find(el=>el.tagName==='BUTTON'&&el.textContent==='Return to the lodge');
   let promotion=null,confirm=false,paged=null,resizeFrame=null,disposed=false,watchedBanter=null;
   card.classList.add('match-workspace');document.body.classList.add('match-open');card.style.setProperty('--match-portrait-width',config.portraitWidth+'px');card.style.setProperty('--match-portrait-height',config.portraitHeight+'px');card.style.setProperty('--match-dialogue-font',config.dialogueFontSize+'px');card.style.setProperty('--info-width',config.sideWidth+'px');card.style.setProperty('--boards-gap',config.boardGap+'px');card.style.setProperty('--eval-width',config.evaluationWidth+'px');
   const workspace=element('div','match-workspace-grid'),main=element('section','match-main'),heading=element('div','match-heading'),info=element('section','match-info'),infoHeader=element('div','match-info-header'),tabs=element('div','match-info-tabs'),content=element('div','match-info-content');
   main.setAttribute('aria-label','Chessboard and live match information');info.setAttribute('aria-label','Match reference window');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Match information');content.id='matchInfoContent';content.setAttribute('role','tabpanel');
-  heading.append(status);if(dice)heading.append(dice);main.append(heading,shell);const footer=element('div','match-controls');
+  heading.append(status);if(dice)heading.append(dice);main.append(heading,shell);if(reserve)main.append(reserve);const footer=element('div','match-controls');
   for(const el of [...actions.querySelectorAll('button')]){if(['Rules','Settings'].includes(el.textContent))el.remove();if(el.classList.contains('castle-choice')){el.setAttribute('aria-label',el.textContent);el.textContent=el.textContent.includes('queenside')?'Castle O-O-O':'Castle O-O';}}
   if(returnButton)actions.append(returnButton);footer.append(actions);main.append(footer);
   for(const color of [opponentSide(match),playerSide(match)]){const strip=shell.querySelector(color===playerSide(match)?'.your-strip':'.opponent-strip'),clock=body.querySelector('#clock-'+color);strip.classList.toggle('active-turn',!match.result&&match.turn===color);if(clock)strip.append(clock);if(color===opponentSide(match))strip.querySelector('.player-meta').textContent=(match.mittensChallenge?(color===opponentSide(match)?'White':'Black'):color==='w'?(match.checkersOnly?'Red':'White'):'Black')+' side';}
