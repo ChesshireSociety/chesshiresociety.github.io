@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "campaign-reserves-1",
-      "scope": "campaign-capture-deploy"
+      "id": "overworld-fullscreen-1",
+      "scope": "overworld-display"
     }
   ],
   "captureDeployRules": [
@@ -68310,6 +68310,15 @@
       "radiation": "Radioactive squares block reserve Guard placement. Board pieces can still use them.",
       "fog": "Only visible legal destinations are shown.",
       "normal": "Choose an empty legal square on your half. Deployment uses your move."
+    }
+  ],
+  "overworldDisplay": [
+    {
+      "id": "fullscreen",
+      "enter": "Fullscreen",
+      "exit": "Exit fullscreen",
+      "unavailable": "Fullscreen is unavailable in this browser.",
+      "failed": "Could not enter fullscreen. Try the fullscreen button again."
     }
   ]
 }
