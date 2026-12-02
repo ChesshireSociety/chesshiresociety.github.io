@@ -12,7 +12,7 @@ import {rollCatVisit} from './great-old-one.js';
 import {createDelverChallenge} from './delver-challenge.js?v=signature-promotions-2';
 import {createMittensChallenge} from './mittens-challenge.js?v=signature-promotions-2';
 import {MultiGame} from './multi-engine.js?v=signature-promotions-2';
-import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=signature-promotions-2';
+import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=portrait-results-1';
 import {rememberOpponentMove,prepareOpponentTrail,opponentTrailClass} from './opponent-move-trail.js?v=signature-promotions-2';
 import {chooseCharacterOpening} from './character-openings.js?v=signature-promotions-2';
 import {nextResidentConversation} from './resident-conversations.js';
@@ -31,7 +31,7 @@ import {StockfishBridge,stockfishCompatible,stockfishProjection} from './stockfi
 import {moveCommentary,maverickDialogue} from './match-commentary.js?v=signature-promotions-2';
 import {mountSpeechBubble} from './speech-bubble.js';
 import {timeControl,startRun,changeDifficulty,changeTimeControl,addRunTime,completeRun,formatRunTime,Leaderboard} from './playthrough.js';
-import {mountMatchWorkspace} from './match-workspace.js?v=signature-promotions-2';
+import {mountMatchWorkspace} from './match-workspace.js?v=portrait-results-1';
 import {DialogueTyper} from './dialogue.js';
 import {playerSide,opponentSide,boardIndices,sidePalette,sideName,characterById,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-2';
 import {tickClock,pauseClock,resumeClock,formatClock,computerThinkTime,chargeComputerThink} from './match-clock.js?v=signature-promotions-2';
@@ -46,7 +46,7 @@ import {pieceMarkup} from './piece-art.js';
 import {Chesshire} from './engine.js?v=signature-promotions-2';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=signature-promotions-2').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=portrait-results-1').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
@@ -193,7 +193,7 @@ function showMultiSetup(players=3){if(!state.hatterDefeated)return;open('Arrange
 function showMultiGame(game,review=false){open((review?'Game review · ':'')+game.seats.length+'-player '+game.layout.name,'THE MULTI-ARMY TABLE');workspaceUI=mountMultiMatch({body:$('modalBody'),sheets,game,review,onSound:kind=>sfx.play(kind),onSave:data=>{if(review)return;state.multiGame=data;save();if(data.result)multiArchive.save(game,slotStore.current.name).catch(()=>toast('The current game is saved; its archive could not be written.'));},onSetup:()=>showMultiSetup(game.seats.length),onClose:close,onArchive:async finished=>{await multiArchive.save(finished,slotStore.current.name);showMultiGame(MultiGame.restore(sheets,finished.snapshot()),true);}});if(!review){state.multiGame=game.snapshot();save();}}
 function startCustomMatch(setup){cancelHatter();clearTimeout(aiTimer);boardInteractionState.marks=[];matchView.tab='match';matchView.pages={};matchView.showInfo=false;selected=-1;typer.clear('banter');typer.clear('result');state.sandboxSetup=setup;match=createSandboxEncounter(sheets,state,setup);ensureHistory(match);if(match.result){match.reward=resolveEncounter(state,match);archiveFinishedMatch();}save();}
 function board(){if(!atTable()){toast('Walk beside the table, then press E or Sit and play.');return;}if(!state.difficulty){chooseDifficulty(true);return;}const missing=hostMissingPieces(sheets,state,resident(sheets,state).id);if(missing.length){open('Complete your army first','A SEALED CHALLENGE');p('Earn '+missing.map(id=>defs[id].name).join(', ')+' before challenging '+resident(sheets,state).name+'.');return;}if(state.room==='hall'&&state.hatterDefeated&&!match?.sandbox){customGame();return;}if(!match||!match.sandbox&&match.opponent.id!==resident(sheets,state).id)newMatch();if(match.result&&!match.history)archiveFinishedMatch();reviews.pause(!match.result);tableSession=true;syncMusic();open(match.opponent.name+' · '+(state.room==='hall'?'Chess960':'Trial'),'THE CHESS TABLE');resumeClock(match);renderBoard();}
-function renderBoard(){if(finishedHatterShortcut(state,match)&&sheets.hatterShortcut[0].returnToTitle){void returnToTitle();return;}if(syncHatterReveals(match)){applyHatterPiecePalette(sheets,match);battleCursor.update();save();}const defs=match.defs;
+function renderBoard(){if(finishedHatterShortcut(state,match)&&sheets.hatterShortcut[0].returnToTitle&&!match.resultNoticeScheduled){match.resultNoticeScheduled=true;const completed=match;setTimeout(()=>{if(match===completed&&state.hatterBattleShortcut)void returnToTitle();},sheets.matchResultNotice[0].shortcutHoldMs);}if(syncHatterReveals(match)){applyHatterPiecePalette(sheets,match);battleCursor.update();save();}const defs=match.defs;
   activateSandboxAi(match,sheets,state);if(match.watchPaused)pauseClock(match);
   prepareOpponentTrail(match);
   if(syncHatterDisguise(match,sheets.hatterIllusions?.[0]))save();

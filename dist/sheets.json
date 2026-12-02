@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "signature-promotions-2",
-      "scope": "campaign-promotions-and-custom-challenges"
+      "id": "portrait-results-1",
+      "scope": "match-result-notice"
     }
   ],
   "captureDeployRules": [
@@ -68458,6 +68458,16 @@
       "promotionTypes": [
         "h"
       ]
+    }
+  ],
+  "matchResultNotice": [
+    {
+      "id": "result",
+      "win": "YOU WIN",
+      "lose": "YOU LOSE",
+      "periodMs": 1400,
+      "minOpacity": 0.4,
+      "shortcutHoldMs": 3500
     }
   ]
 }
