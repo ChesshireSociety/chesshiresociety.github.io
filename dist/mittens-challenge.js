@@ -1,5 +1,5 @@
-import {Chesshire} from './engine.js?v=signature-promotions-1';
-import {characterById,withOpponentPalette} from './match-sides.js?v=signature-promotions-1';
-import {createClock} from './match-clock.js?v=signature-promotions-1';
+import {Chesshire} from './engine.js?v=signature-promotions-2';
+import {characterById,withOpponentPalette} from './match-sides.js?v=signature-promotions-2';
+import {createClock} from './match-clock.js?v=signature-promotions-2';
 import {timeControl} from './playthrough.js';
 export function createMittensChallenge(sheets,state,random=Math.random){const game=new Chesshire(sheets.pieces,4,[],{w:['n','b','r','q'],b:['n','b','r','q']},{trialVariant:'none',variant:'standard'});game.playerColor='b';game.turn='w';game.opponentColor=game.enemy(game.playerColor);game.sidePalettes={w:{...sheets.schrodingerPalettes[0]},b:{...sheets.schrodingerPalettes[1]}};game.opponent={...withOpponentPalette(sheets,characterById(sheets,'mittens')),piecePalette:game.sidePalettes[game.opponentColor]};game.orthodox=true;game.mittensChallenge=true;game.orthodoxHalfMoves=0;game.orthodoxRepetitions={};game.hatterPromotion={w:false,b:false};game.clock=createClock(timeControl(sheets,state));game.challenge={scale:2,baseId:state.difficulty||'beginners',effectiveId:'legendary',missing:[],reason:'Schrödinger always uses his strongest search.',ruleId:'mittens'};game.rewardHandled=false;return game;}

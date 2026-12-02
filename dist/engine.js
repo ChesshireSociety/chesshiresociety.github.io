@@ -1,4 +1,4 @@
-import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=signature-promotions-1';
+import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=signature-promotions-2';
 import {promoteTo,hillSquares,filterPromotionTypes} from './custom-rules.js';
 import {isVoid,voidMoves,applyVoid} from './void-piece.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
@@ -6,9 +6,9 @@ import {customOffsets} from './custom-pieces.js';
 import {checkersBoard,checkersKey} from './delver-ai.js';
 import {orthodoxKey,orthodoxDraw} from './orthodox-draws.js';
 import {checkerPiece,checkerThreat,checkerMoves,mandatoryCheckers} from './checker-rules.js';
-import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=signature-promotions-1';
-import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=signature-promotions-1';
-import {chooseHatterMove} from './hatter-ai.js?v=signature-promotions-1';
+import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=signature-promotions-2';
+import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=signature-promotions-2';
+import {chooseHatterMove} from './hatter-ai.js?v=signature-promotions-2';
 // Data rows become the piece definitions used by the engine and presentation.
 export class Chesshire {
   constructor(definitions, stage=0, formation=['g','a','s','c'],sideStages={w:stage,b:stage},setup={}) {

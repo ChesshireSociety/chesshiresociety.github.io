@@ -1,7 +1,7 @@
-import {hatterTableSprite} from './hatter-board.js?v=signature-promotions-1';
-import {sceneDepthLayers} from './scene-depth.js?v=signature-promotions-1';
+import {hatterTableSprite} from './hatter-board.js?v=signature-promotions-2';
+import {sceneDepthLayers} from './scene-depth.js?v=signature-promotions-2';
 import {lightingForState,sampleLights,shadowFromLights,paintRoomLighting,paintFlames} from './room-lighting.js';
-import {resident} from './campaign.js?v=signature-promotions-1';
+import {resident} from './campaign.js?v=signature-promotions-2';
 import {idlePose,groundPosition} from './sprite-motion.js';
 const objectSilhouettes=new WeakMap();
 let art=null,loading=null,lastFacing='south',portraitFrame=null;const portraits=new Map();

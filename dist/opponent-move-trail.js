@@ -1,4 +1,4 @@
-import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-1';
+import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-2';
 
 export function rememberOpponentMove(game,move,actor){
   if(actor!==opponentSide(game))return;

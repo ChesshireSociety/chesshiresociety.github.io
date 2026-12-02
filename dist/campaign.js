@@ -1,13 +1,13 @@
-import {initDeployment,closeDeployment} from './capture-deploy.js?v=signature-promotions-1';
-import {initHatterReveals} from './hatter-reveals.js?v=signature-promotions-1';
+import {initDeployment,closeDeployment} from './capture-deploy.js?v=signature-promotions-2';
+import {initHatterReveals} from './hatter-reveals.js?v=signature-promotions-2';
 import {catVisitChance} from './great-old-one.js';
-import {assignCharacterOpening} from './character-openings.js?v=signature-promotions-1';
-import {hasVariant} from './trial-rules.js?v=signature-promotions-1';
+import {assignCharacterOpening} from './character-openings.js?v=signature-promotions-2';
+import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
 import {timeControl,normalizeRun} from './playthrough.js';
-import {playerSide,opponentSide,assignPlayerSide,withOpponentPalette,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-1';
-import {createClock} from './match-clock.js?v=signature-promotions-1';
-import {nextHostSetup} from './chess960.js?v=signature-promotions-1';
-import {Chesshire} from './engine.js?v=signature-promotions-1';
+import {playerSide,opponentSide,assignPlayerSide,withOpponentPalette,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-2';
+import {createClock} from './match-clock.js?v=signature-promotions-2';
+import {nextHostSetup} from './chess960.js?v=signature-promotions-2';
+import {Chesshire} from './engine.js?v=signature-promotions-2';
 export const PIECE_ORDER=['n','b','r','q','g','a','s','c'];
 const traditional=['n','b','r','q'];
 export function freshProgress(sheets,random=Math.random){return normalizeProgress({difficultyScale:2,progressVersion:4,stage:0,earned:[],wins:0,room:'hall',pos:{x:14,y:15},solvedDoors:[],defeated:[],meridianDefeated:false,transformationSeen:true,hatterDefeated:false,hatterPromotionUnlocked:false},sheets,random);}

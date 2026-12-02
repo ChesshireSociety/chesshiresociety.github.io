@@ -1,4 +1,4 @@
-import {hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-1';
+import {hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-2';
 // The Hatter alone uses the optical checker pattern; custom boards keep their selected colors.
 export function paintHatterBoard(grid,game,sheets){
  const cfg=sheets.hatterBoardAppearance[0];if(game.opponent?.id!==cfg.id||!hatterIllusionActive(game,'appearance'))return;

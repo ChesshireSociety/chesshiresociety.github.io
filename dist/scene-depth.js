@@ -1,4 +1,4 @@
-import {visibleDoors,canOpenDoor} from './campaign.js?v=signature-promotions-1';
+import {visibleDoors,canOpenDoor} from './campaign.js?v=signature-promotions-2';
 import {groundPosition} from './sprite-motion.js';
 export function sceneDepthLayers(sheets,state,motion){
  const cfg=sheets.sceneDepth[0],layers=[],addDoor=(row,paletteId,opened,locked,earned=false)=>layers.push({id:'door-'+row.id,kind:'door',row,paletteId,opened,locked,earned,foot:(row.y+cfg.doorFootRows)*cfg.tileSize});

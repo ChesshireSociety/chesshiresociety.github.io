@@ -1,6 +1,6 @@
-import {chooseLegendaryMove} from './legendary-ai.js?v=signature-promotions-1';
-import {evaluatePosition,trialActivity} from './hatter-ai.js?v=signature-promotions-1';
-import {sanNotation} from './match-history.js?v=signature-promotions-1';
+import {chooseLegendaryMove} from './legendary-ai.js?v=signature-promotions-2';
+import {evaluatePosition,trialActivity} from './hatter-ai.js?v=signature-promotions-2';
+import {sanNotation} from './match-history.js?v=signature-promotions-2';
 import {stockfishCompatible,toUci} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {gameGrades} from './review-grades.js';
 const key=m=>JSON.stringify(m),expect=(cp,scale)=>1/(1+Math.exp(-cp/scale));

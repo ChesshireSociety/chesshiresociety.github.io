@@ -1,4 +1,4 @@
-import {hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-1';
+import {hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-2';
 export function playerSide(game){return game?.localTwoPlayer?(game.reviewPerspective||game.turn):(game?.playerColor==='b'?'b':'w');}
 export function sidePalette(game,color){return game.sidePalettes?.[color]||(color===opponentSide(game)?game.opponent?.piecePalette:null);}
 export function sideName(game,color){if(game.allAi)return game.aiSides[color].name||game.aiSides[color].character;return game.localTwoPlayer?(color==='w'?'White player':'Black player'):(color===playerSide(game)?'You':game.opponent?.name||'Opponent');}

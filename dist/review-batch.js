@@ -1,14 +1,14 @@
-import {hasVariant} from './trial-rules.js?v=signature-promotions-1';
-import {expandPosition} from './match-history.js?v=signature-promotions-1';
-import {gradeScores,summarizeReview} from './review-analysis.js?v=signature-promotions-1';
-import {searchKey,chooseLegendaryMove} from './legendary-ai.js?v=signature-promotions-1';
-import {evaluatePosition,trialActivity} from './hatter-ai.js?v=signature-promotions-1';
+import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
+import {expandPosition} from './match-history.js?v=signature-promotions-2';
+import {gradeScores,summarizeReview} from './review-analysis.js?v=signature-promotions-2';
+import {searchKey,chooseLegendaryMove} from './legendary-ai.js?v=signature-promotions-2';
+import {evaluatePosition,trialActivity} from './hatter-ai.js?v=signature-promotions-2';
 import {StockfishBridge,stockfishCompatible} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {usurpationPolicy} from './ai-objectives.js';
-import {isBookMove} from './opening-book.js?v=signature-promotions-1';
+import {isBookMove} from './opening-book.js?v=signature-promotions-2';
 const WIN=1000000,key=m=>JSON.stringify(m),terminal=(g,c)=>g.result?(g.result.winner==null?0:g.result.winner===c?WIN:-WIN):null;
 // One linear replay replaces repeated checkpoint reconstruction during analysis.
-export function reviewPositions(record,sheets){const g=expandPosition(record.history.initial,sheets),positions=[g.copy()];for(const e of record.history.entries){if(e.kind==='move')g.play(e.move,e.move.promotion,{deferTerminal:true});else g.passVariantTurn();if(e.result)g.result={...e.result};positions.push(g.copy());}return positions;}
+export function reviewPositions(record,sheets){const g=expandPosition(record.history.initial,sheets),positions=[g.copy()];for(const e of record.history.entries){if(e.campaignPromotions)g.campaignPromotions={...e.campaignPromotions};if(e.kind==='move')g.play(e.move,e.move.promotion,{deferTerminal:true});else g.passVariantTurn();if(e.result)g.result={...e.result};positions.push(g.copy());}return positions;}
 function hasCapture(g){for(const plane of hasVariant(g,'alice')?[0,1]:[g.plane||0]){const view=g.copy();if(view.plane!==plane)view.swapPlanes();for(let i=0;i<64;i++)if(view.board[i]?.c===g.turn&&view.pseudo(i,true).some(m=>view.board[view.captureSquare(m)]?.c===view.enemy(g.turn)))return true;}return false;}
 // A complete tactical frontier is the minimum real assessment, including legal recaptures.
 export function tacticalPosition(g,deadline=Infinity){const root=g.turn,finish=terminal(g,root);if(finish!==null)return {score:finish,move:null,depth:1,count:0,source:'Chesshire tactical search'};const moves=g.moves(),scores=[];if(!moves.length)return {score:g.captureKingMode()?evaluatePosition(g,root):-WIN,move:null,depth:1,count:0,source:'Chesshire tactical search'};for(const move of moves){const child=g.copy();child.play(move,move.promotion,{deferTerminal:true});let score=terminal(child,root)??evaluatePosition(child,root,1,{});if(!child.result&&child.turn!==root&&(hasCapture(child)||child.checked(child.turn))){const replies=child.moves();if(!replies.length&&!child.captureKingMode())score=WIN;else for(const reply of replies){if(!child.checked(child.turn)&&!(reply.castle==null&&(reply.plane?child.mirror:child.board)[child.captureSquare(reply)])&&!reply.promotion)continue;const response=child.copy();response.play(reply,reply.promotion,{deferTerminal:true});score=Math.min(score,terminal(response,root)??evaluatePosition(response,root,1,{}));}}scores.push({move,score});}scores.sort((a,b)=>b.score-a.score);return {score:scores[0].score,move:scores[0].move,second:scores[1]||null,depth:1,count:moves.length,source:'Chesshire tactical search'};}

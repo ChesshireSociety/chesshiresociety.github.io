@@ -1,6 +1,6 @@
 import {pieceMarkup} from './piece-art.js';
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-1';
-import {playerSide,sidePalette} from './match-sides.js?v=signature-promotions-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
+import {playerSide,sidePalette} from './match-sides.js?v=signature-promotions-2';
 export async function animateComputerMove(game,move,definitions,palette,config,signal){
   const preview=game.copy();preview.play(move);const sourcePlane=move.plane??0,position=sourcePlane?game.mirror:game.board,piece=position[move.from];if(!piece)return;
   const before=hasVariant(game,'fog')?fogVisibility(game,playerSide(game),sourcePlane):null,after=before?fogVisibility(preview,playerSide(game),preview.last?.plane??sourcePlane):null;

@@ -1,4 +1,4 @@
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
 
 const square=text=>'abcdefgh'.indexOf(text[0])+(8-Number(text[1]))*8;
 const planMove=notation=>{const [piece,text]=notation.split(':');return text==='OO'?{piece,castle:'king'}:{piece,from:square(text.slice(0,2)),to:square(text.slice(2))};};

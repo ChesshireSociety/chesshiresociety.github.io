@@ -1,4 +1,4 @@
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
 import {hasType} from './piece-traits.js';
 
 export function initDeployment(game,sheets,progress,allowSandbox=false){

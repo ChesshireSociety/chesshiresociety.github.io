@@ -1,5 +1,5 @@
-import {hasVariant} from './trial-rules.js?v=signature-promotions-1';
-import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-1';
+import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
+import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-2';
 const localLine=game=>game.result?(game.result.winner==null?'Draw.':(game.result.winner==='w'?'White':'Black')+' player wins.'):(game.turn==='w'?'White':'Black')+' player to move.';
 const concealed=game=>!game.result&&(game.opponent.id==='hatter'||hasVariant(game,'hatter'));
 const square=i=>'abcdefgh'[i%8]+(8-(i>>3));

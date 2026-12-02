@@ -1,4 +1,4 @@
-import {setupPromotions,cleanPromotionOptions} from './promotion-options.js?v=signature-promotions-1';
+import {setupPromotions,cleanPromotionOptions} from './promotion-options.js?v=signature-promotions-2';
 import {validHex} from './piece-colors.js';
 import {initialPromotions,promoteTo,filterPromotionTypes} from './custom-rules.js';
 import {withVoidPiece,isVoid,sacrificial,voidMoves} from './void-piece.js';
@@ -6,8 +6,8 @@ import {normalizeBoardColors} from './board-colors.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
 import {cleanCustomPieces,withCustomPieces,customOffsets} from './custom-pieces.js';
 import {threeCell,threeIndex,threeStep,threeRay,threeWalk,threeKnights,threeCenter} from './three-board.js';
-import {characterById} from './match-sides.js?v=signature-promotions-1';
-import {CHESS960_LAYOUTS,STANDARD_BACK_RANK} from './chess960.js?v=signature-promotions-1';
+import {characterById} from './match-sides.js?v=signature-promotions-2';
+import {CHESS960_LAYOUTS,STANDARD_BACK_RANK} from './chess960.js?v=signature-promotions-2';
 const clone=x=>JSON.parse(JSON.stringify(x));
 export const MILITIA=['p','g','a','s','c'];
 export const DIE_FACES=['p','n','b','r','q','k'];
