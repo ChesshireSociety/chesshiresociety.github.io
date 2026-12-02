@@ -1,4 +1,4 @@
-import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=campaign-reserves-1';
+import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=signature-promotions-1';
 import {promoteTo,hillSquares,filterPromotionTypes} from './custom-rules.js';
 import {isVoid,voidMoves,applyVoid} from './void-piece.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
@@ -6,9 +6,9 @@ import {customOffsets} from './custom-pieces.js';
 import {checkersBoard,checkersKey} from './delver-ai.js';
 import {orthodoxKey,orthodoxDraw} from './orthodox-draws.js';
 import {checkerPiece,checkerThreat,checkerMoves,mandatoryCheckers} from './checker-rules.js';
-import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=campaign-reserves-1';
-import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=campaign-reserves-1';
-import {chooseHatterMove} from './hatter-ai.js?v=campaign-reserves-1';
+import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=signature-promotions-1';
+import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=signature-promotions-1';
+import {chooseHatterMove} from './hatter-ai.js?v=signature-promotions-1';
 // Data rows become the piece definitions used by the engine and presentation.
 export class Chesshire {
   constructor(definitions, stage=0, formation=['g','a','s','c'],sideStages={w:stage,b:stage},setup={}) {
@@ -30,7 +30,7 @@ export class Chesshire {
   pawnMover(p){return p&&(p.movementPart?['p','g','a','s','c'].includes(p.t):hasAnyType(p,['p','g','a','s','c']));}
   militia(p){return hasAnyType(p,['p','g','a','s','c']);}
   promotable(p){return (this.militia(p)||this.sandbox&&hasType(p,'d'))&&canPromoteFusion(p)&&!p.fusionPromoted;}
-  promotionChoices(color,type='p'){if(this.sandbox&&Array.isArray(this.customPromotionTypes))return filterPromotionTypes(this.customPromotionTypes,Object.values(this.defs));return ['q','r','b','n'].filter(t=>(this.allowed[color].includes(t)||this.deployment?.owner===color&&this.deployment.reward===t)).concat(this.hatterPromotion[color]?['h']:[]);}
+  promotionChoices(color,type='p'){if(!this.sandbox&&this.campaignPromotions?.mode==='h')return ['h'];if(!this.sandbox&&this.campaignPromotions?.mode==='challenge-piece')return [this.campaignPromotions.reward];if(this.sandbox&&Array.isArray(this.customPromotionTypes))return filterPromotionTypes(this.customPromotionTypes,Object.values(this.defs));return ['q','r','b','n'].filter(t=>(this.allowed[color].includes(t)||this.deployment?.owner===color&&this.deployment.reward===t)).concat(this.hatterPromotion[color]?['h']:[]);}
   captureSquare(m){if(m.drop)return -1;if(m.castle!=null)return -1;const step=m.checkerPath?.[0]||m.pursuit||m;return step.checkerOver??step.ep??step.to;}
   landingSquare(m){if(m.pursuit)return m.to;const target=this.board[this.captureSquare(m)];if(hasType(target,'s')){const other=this.board.findIndex((v,i)=>i!==this.captureSquare(m)&&v?.c===target.c&&hasType(v,'s'));if(other>=0)return other;}return m.to;}
   promotes(m){if(m.drop)return false;if(this.hasVariant('atomic')&&this.board[this.captureSquare(m)])return false;if(this.hasVariant('alice')&&m.plane!=null&&m.plane!==this.plane){const view=this.copy();view.swapPlanes();return view.promotes(m);}const p=this.board[m.from];return !!p&&this.promotable(p)&&this.promotionChoices(p.c,p.t).length>0&&(this.landingSquare(m)>>3)===(p.c==='w'?0:7);}

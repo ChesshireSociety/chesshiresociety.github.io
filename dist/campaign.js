@@ -1,13 +1,13 @@
-import {initDeployment,closeDeployment} from './capture-deploy.js?v=campaign-reserves-1';
-import {initHatterReveals} from './hatter-reveals.js?v=campaign-reserves-1';
+import {initDeployment,closeDeployment} from './capture-deploy.js?v=signature-promotions-1';
+import {initHatterReveals} from './hatter-reveals.js?v=signature-promotions-1';
 import {catVisitChance} from './great-old-one.js';
-import {assignCharacterOpening} from './character-openings.js?v=campaign-reserves-1';
-import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
+import {assignCharacterOpening} from './character-openings.js?v=signature-promotions-1';
+import {hasVariant} from './trial-rules.js?v=signature-promotions-1';
 import {timeControl,normalizeRun} from './playthrough.js';
-import {playerSide,opponentSide,assignPlayerSide,withOpponentPalette,applyHatterPiecePalette} from './match-sides.js?v=campaign-reserves-1';
-import {createClock} from './match-clock.js';
-import {nextHostSetup} from './chess960.js?v=campaign-reserves-1';
-import {Chesshire} from './engine.js?v=campaign-reserves-1';
+import {playerSide,opponentSide,assignPlayerSide,withOpponentPalette,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-1';
+import {createClock} from './match-clock.js?v=signature-promotions-1';
+import {nextHostSetup} from './chess960.js?v=signature-promotions-1';
+import {Chesshire} from './engine.js?v=signature-promotions-1';
 export const PIECE_ORDER=['n','b','r','q','g','a','s','c'];
 const traditional=['n','b','r','q'];
 export function freshProgress(sheets,random=Math.random){return normalizeProgress({difficultyScale:2,progressVersion:4,stage:0,earned:[],wins:0,room:'hall',pos:{x:14,y:15},solvedDoors:[],defeated:[],meridianDefeated:false,transformationSeen:true,hatterDefeated:false,hatterPromotionUnlocked:false},sheets,random);}
@@ -16,7 +16,7 @@ export function normalizeProgress(saved,sheets,random=Math.random){
   const legacy=PIECE_ORDER.slice(0,Math.min(7,Math.max(0,Math.floor(Number(input.stage)||0))));
   const earned=[...new Set(Array.isArray(input.earned)?input.earned.map(id=>id==='m'?'c':id):legacy)].filter(id=>PIECE_ORDER.includes(id));
   const meridianDefeated=typeof input.meridianDefeated==='boolean'?input.meridianDefeated:earned.some(id=>['g','a','s','c'].includes(id))||!!input.hatterDefeated;
-  const state={...input,progressVersion:4,undoCredits:0,greatOldOneTokens:0,catDefeated:!!(input.catDefeated||input.greatOldOneTokens||input.undoCredits),voidUnlocked:!!(input.catDefeated||input.freePlayShortcut||input.greatOldOneTokens||input.undoCredits),catHasPlayed:!!(input.catHasPlayed||input.undoCredits),catPresent:typeof input.catPresent==='boolean'?input.catPresent:random()<catVisitChance(input,sheets.schrodingerEncounter[0]),cycle:Math.max(0,Math.min(2,Math.floor(Number(input.cycle)||0))),earned,stage:earned.length,wins:Number(input.wins)||0,room:'hall',pos:{x:14,y:15},solvedDoors:[],defeated:[],meridianDefeated,transformationSeen:input.transformationSeen!==false,hatterDefeated:!!input.hatterDefeated,hatterPromotionUnlocked:!!(input.hatterPromotionUnlocked||input.hatterDefeated)};
+  const state={...input,progressVersion:4,undoCredits:0,greatOldOneTokens:0,catDefeated:!!(input.catDefeated||input.greatOldOneTokens||input.undoCredits),voidUnlocked:!!(input.catDefeated||input.freePlayShortcut||input.greatOldOneTokens||input.undoCredits),catHasPlayed:!!(input.catHasPlayed||input.undoCredits),catPresent:typeof input.catPresent==='boolean'?input.catPresent:random()<catVisitChance(input,sheets.schrodingerEncounter[0]),cycle:Math.max(0,Math.min(2,Math.floor(Number(input.cycle)||0))),earned,stage:earned.length,wins:Number(input.wins)||0,room:'hall',pos:{x:14,y:15},solvedDoors:[],defeated:[],meridianDefeated,transformationSeen:input.transformationSeen!==false,hatterDefeated:!!input.hatterDefeated,hatterPromotionUnlocked:!!(meridianDefeated||input.hatterPromotionUnlocked||input.hatterDefeated)};
   state.difficulty=input.difficulty==='legendary'&&input.difficultyScale!==2?'expert':input.difficulty;state.difficultyScale=2;state.timeMode=sheets.campaignCycles.some(r=>r.id===input.timeMode)?input.timeMode:(input.timeMode===null?null:(input.difficulty||input.cycle)?sheets.campaignCycles[state.cycle].id:null);state.cycle=state.timeMode?sheets.campaignCycles.findIndex(r=>r.id===state.timeMode):0;state.run=normalizeRun(input.run);
   state.solvedDoors=[...new Set([...(Array.isArray(input.solvedDoors)?input.solvedDoors:[]),...sheets.puzzles.filter(q=>earned.includes(q.reward)).map(q=>q.id)])].filter(id=>sheets.puzzles.some(q=>q.id===id));
   state.defeated=sheets.characters.filter(c=>earned.includes(c.reward)).map(c=>c.id);
@@ -34,12 +34,12 @@ export function createEncounter(sheets,state,opponentId,formation=['g','a','s','
   if(opponent.id==='hatter'&&!state.meridianDefeated)throw new Error('Meridian has not transformed');
   const yours=[...state.earned];const theirs=opponent.id==='meridian'?traditional:opponent.id==='hatter'?PIECE_ORDER:[...new Set([...state.earned,opponent.reward])];
   const human=assignPlayerSide(sheets.sideAssignment[0],random),computer=human==='w'?'b':'w';
-  const game=new Chesshire(sheets.pieces,yours.length,formation,{[human]:yours,[computer]:theirs},host?nextHostSetup(state,opponent.id):{trialVariant:sheets.trialVariants.find(r=>r.opponent===opponent.id)?.id||'none'});game.playerColor=human;game.opponentColor=computer;game.clock=createClock(timeControl(sheets,state));game.opponent=opponent;initDeployment(game,sheets,state);initHatterReveals(game,sheets.hatterRevealRules?.[0]);applyHatterPiecePalette(sheets,game);game.challenge=challengeDifficulty(sheets,state,opponent);game.rewardHandled=false;game.rulesVersion=4;game.hatterPromotion={w:state.hatterPromotionUnlocked||opponent.id==='hatter',b:opponent.id==='hatter'||state.hatterPromotionUnlocked};game.forceHatterPromotion=opponent.id==='hatter';assignCharacterOpening(sheets,state,game);return game;
+  const game=new Chesshire(sheets.pieces,yours.length,formation,{[human]:yours,[computer]:theirs},host?nextHostSetup(state,opponent.id):{trialVariant:sheets.trialVariants.find(r=>r.opponent===opponent.id)?.id||'none'});game.playerColor=human;game.opponentColor=computer;game.clock=createClock(timeControl(sheets,state));game.opponent=opponent;initDeployment(game,sheets,state);initHatterReveals(game,sheets.hatterRevealRules?.[0]);applyHatterPiecePalette(sheets,game);game.challenge=challengeDifficulty(sheets,state,opponent);game.rewardHandled=false;game.rulesVersion=4;game.campaignPromotions={mode:state.meridianDefeated?sheets.campaignPromotionRules[0].afterMeridian:host?sheets.campaignPromotionRules[0].meridian:sheets.campaignPromotionRules[0].beforeMeridian,reward:opponent.reward};game.hatterPromotion={w:state.meridianDefeated||state.hatterPromotionUnlocked||opponent.id==='hatter',b:state.meridianDefeated||opponent.id==='hatter'||state.hatterPromotionUnlocked};game.forceHatterPromotion=opponent.id==='hatter';assignCharacterOpening(sheets,state,game);return game;
 }
 export function resolveEncounter(state,game){
   if(!game.result||game.rewardHandled)return null;game.rewardHandled=true;closeDeployment(game);if(game.mittensChallenge){state.catHasPlayed=true;state.catPresent=false;if(game.result.winner===playerSide(game)){state.catDefeated=true;state.voidUnlocked=true;state.greatOldOneTokens=0;return {kind:'void-unlocked',piece:'v'};}return {kind:'loss',opponent:'mittens'};}if(game.delverChallenge)return {kind:'replay',opponent:'delver'};if(game.sandbox)return {kind:'sandbox',opponent:game.opponent.id,won:game.result.winner===playerSide(game)};if(game.result.winner!==playerSide(game))return {kind:'loss',opponent:game.opponent.id};state.wins++;
   const opponent=game.opponent;
-  if(opponent.id==='meridian'){state.meridianDefeated=true;state.transformationSeen=false;return {kind:'transformation',opponent:'meridian'};}
+  if(opponent.id==='meridian'){state.meridianDefeated=true;state.hatterPromotionUnlocked=true;state.transformationSeen=false;return {kind:'transformation',opponent:'meridian'};}
   if(opponent.id==='hatter'){state.hatterDefeated=true;state.hatterPromotionUnlocked=true;return {kind:'hatter',opponent:'hatter',piece:'h'};}
   if(!state.earned.includes(opponent.reward)){state.earned.push(opponent.reward);state.stage=state.earned.length;if(!state.defeated.includes(opponent.id))state.defeated.push(opponent.id);return {kind:'earned',piece:opponent.reward,opponent:opponent.id};}
   return {kind:'replay',opponent:opponent.id};

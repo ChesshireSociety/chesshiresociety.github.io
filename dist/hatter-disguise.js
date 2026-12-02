@@ -1,6 +1,6 @@
-import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js?v=campaign-reserves-1';
-import {hasVariant,fogVisibility} from './trial-rules.js?v=campaign-reserves-1';
-import {playerSide,opponentSide} from './match-sides.js?v=campaign-reserves-1';
+import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-1';
+import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-1';
 const slot=(g,p)=>p.plane?g.mirror[p.index]:g.board[p.index];
 const active=(g,cfg)=>!!cfg&&(!isHatterBoss(g)||hatterIllusionActive(g,'disguise'))&&(g.sandbox?hasVariant(g,'hatter'):g.opponent?.id===cfg.opponent)&&!g.result&&(!cfg.playerTurnOnly||g.turn===playerSide(g));
 export function syncHatterDisguise(game,cfg,random=Math.random){

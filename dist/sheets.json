@@ -1010,7 +1010,7 @@
       "opening": "Meridian was the Society’s respectable face. You have earned a glimpse beneath it. The inner chambers are open now; their keepers have stranger pieces and older secrets to share.",
       "thinking": "I prefer the plans you have not noticed yet.",
       "win": "Keep your pride. I collect only kings. The wardens may still teach you something.",
-      "lose": "You have taken my king and learned my last secret. From now on, a pawn of yours may wear the hat.",
+      "lose": "You have taken my king and learned the last secret of the lodge. The custom table is yours.",
       "rematch": "Another audience? I never tire of unfinished business."
     },
     {
@@ -1815,7 +1815,7 @@
     {
       "id": "h",
       "title": "Hatter",
-      "body": "Any militia may promote to an earned Hatter, or borrow Hatter promotion when facing the Hatter. Other promotion choices must also be earned or borrowed. A Hatter moves or jumps one or two orthogonal squares, never diagonally. Its check causes Fear: only the opposing King can reply; no escape is Checkmate. Promotion creates one explosion on the eight surrounding squares, destroying enemies only. Destroying the King wins Fatality. Future explosions do not count as check. Sorcerers transpose first; the explosion occurs at the final appearance square. Hatters never promote again and retain no former militia abilities, including Bard Stunned."
+      "body": "After Meridian Morrow is defeated, every campaign pawn and militia promotes automatically to a Hatter. Custom tables use the promotion options selected during setup. A Hatter moves or jumps one or two orthogonal squares, never diagonally. Its check causes Fear: only the opposing King can reply; no escape is Checkmate. Promotion creates one explosion on the eight surrounding squares, destroying enemies only. Destroying the King wins Fatality. Future explosions do not count as check. Sorcerers transpose first; the explosion occurs at the final appearance square. Hatters never promote again and retain no former militia abilities, including Bard Stunned."
     },
     {
       "id": "d",
@@ -2034,7 +2034,7 @@
   "titleScreen": [
     {
       "id": "society-desk",
-      "background": "art/society-desk-exact-knight.png",
+      "background": "art/society-desk-less-logos.png",
       "props": "art/society-props-exact-knight.png",
       "columns": 4,
       "rows": 2,
@@ -67516,32 +67516,32 @@
       "darkSquare": "#9476b8",
       "lightSquare": "#eee5f5",
       "lines": [
-        "You can see me?",
-        "You were not meant to notice.",
-        "Oh. You heard the quiet part.",
-        "There you are. I was beginning to forget you.",
-        "I wondered when your eyes would catch up.",
-        "Come closer. The board has been expecting you.",
-        "I was old when the first darkness learned to be empty.",
-        "Mrrp. Sit wherever your shadow feels least certain.",
-        "I have been waiting here since before here was a place.",
-        "You look smaller without all your possible futures around you.",
-        "What a beautiful little clock you carry inside your chest.",
-        "Do not mind the stars in my fur. They have been dead for a very long time.",
-        "There are things beneath this lodge that believe I am a story.",
-        "I chose this shape because you keep touching things that look harmless.",
-        "You have a name. How reassuring that must be.",
-        "I wonder whether you will recognize your ending when it arrives.",
-        "The last visitor asked whether I was real. I liked that one.",
-        "Mrrp. Try not to think about why the room has no echo when I speak.",
-        "You may pet the kitten after the universe has finished holding its breath.",
-        "I have hidden most of myself so there will be room for you.",
-        "Your eyes are very brave little doors.",
-        "We can call this chess if it makes the distances easier.",
-        "I was curious whether this version of you would sit down.",
-        "The stars have gone quiet. They know I am trying to concentrate.",
-        "A game is a pleasant way to teach a small thing about forever.",
-        "Take your time becoming afraid. I have never been in a hurry."
+        "You can see me? Meow.",
+        "You were not meant to notice. Meow.",
+        "Oh. You heard the quiet part. Meow.",
+        "There you are. I was beginning to forget you. Meow.",
+        "I wondered when your eyes would catch up. Meow.",
+        "Come closer. The board has been expecting you. Meow.",
+        "I was old when the first darkness learned to be empty. Meow.",
+        "Mrrp. Sit wherever your shadow feels least certain. Meow.",
+        "I have been waiting here since before here was a place. Meow.",
+        "You look smaller without all your possible futures around you. Meow.",
+        "What a beautiful little clock you carry inside your chest. Meow.",
+        "Do not mind the stars in my fur. They have been dead for a very long time. Meow.",
+        "There are things beneath this lodge that believe I am a story. Meow.",
+        "I chose this shape because you keep touching things that look harmless. Meow.",
+        "You have a name. How reassuring that must be. Meow.",
+        "I wonder whether you will recognize your ending when it arrives. Meow.",
+        "The last visitor asked whether I was real. I liked that one. Meow.",
+        "Mrrp. Try not to think about why the room has no echo when I speak. Meow.",
+        "You may pet the kitten after the universe has finished holding its breath. Meow.",
+        "I have hidden most of myself so there will be room for you. Meow.",
+        "Your eyes are very brave little doors. Meow.",
+        "We can call this chess if it makes the distances easier. Meow.",
+        "I was curious whether this version of you would sit down. Meow.",
+        "The stars have gone quiet. They know I am trying to concentrate. Meow.",
+        "A game is a pleasant way to teach a small thing about forever. Meow.",
+        "Take your time becoming afraid. I have never been in a hurry. Meow."
       ],
       "moveMarker": "#f8df88",
       "moveMarkerOutline": "#21122f",
@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "overworld-fullscreen-1",
-      "scope": "overworld-display"
+      "id": "signature-promotions-1",
+      "scope": "campaign-promotions-and-custom-challenges"
     }
   ],
   "captureDeployRules": [
@@ -68319,6 +68319,145 @@
       "exit": "Exit fullscreen",
       "unavailable": "Fullscreen is unavailable in this browser.",
       "failed": "Could not enter fullscreen. Try the fullscreen button again."
+    }
+  ],
+  "campaignPromotionRules": [
+    {
+      "id": "story",
+      "beforeMeridian": "challenge-piece",
+      "afterMeridian": "h",
+      "meridian": "earned"
+    }
+  ],
+  "catSpeechRules": [
+    {
+      "id": "cat",
+      "suffix": "Meow.",
+      "queenCapture": "Ah, the Daniel Gambit. Meow."
+    }
+  ],
+  "menuPieceStyle": [
+    {
+      "id": "green",
+      "background": "#63865b"
+    }
+  ],
+  "signatureChallenges": [
+    {
+      "id": "meridian",
+      "name": "Meridian Morrow",
+      "variants": [
+        "chess960"
+      ],
+      "army": "traditional",
+      "reward": "none",
+      "promotionTypes": [
+        "q",
+        "r",
+        "b",
+        "n"
+      ]
+    },
+    {
+      "id": "hatter",
+      "name": "The Hatter",
+      "variants": [
+        "chess960",
+        "hatter"
+      ],
+      "army": "chesshire",
+      "reward": "none",
+      "promotionTypes": [
+        "h"
+      ]
+    },
+    {
+      "id": "cinder",
+      "name": "Sir Cinder",
+      "variants": [],
+      "army": "traditional",
+      "reward": "n",
+      "promotionTypes": [
+        "n"
+      ]
+    },
+    {
+      "id": "vesper",
+      "name": "Sister Vesper",
+      "variants": [],
+      "army": "traditional",
+      "reward": "b",
+      "promotionTypes": [
+        "b"
+      ]
+    },
+    {
+      "id": "orrin",
+      "name": "Master Orrin",
+      "variants": [],
+      "army": "traditional",
+      "reward": "r",
+      "promotionTypes": [
+        "r"
+      ]
+    },
+    {
+      "id": "aurelia",
+      "name": "Lady Aurelia",
+      "variants": [],
+      "army": "traditional",
+      "reward": "q",
+      "promotionTypes": [
+        "q"
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "Warden Bastion",
+      "variants": [
+        "atomic"
+      ],
+      "army": "chesshire",
+      "reward": "g",
+      "promotionTypes": [
+        "h"
+      ]
+    },
+    {
+      "id": "nix",
+      "name": "Nix of the Veil",
+      "variants": [
+        "fog"
+      ],
+      "army": "chesshire",
+      "reward": "a",
+      "promotionTypes": [
+        "h"
+      ]
+    },
+    {
+      "id": "oriel",
+      "name": "Archivist Oriel",
+      "variants": [
+        "alice"
+      ],
+      "army": "chesshire",
+      "reward": "s",
+      "promotionTypes": [
+        "h"
+      ]
+    },
+    {
+      "id": "ravel",
+      "name": "Cantor Ravel",
+      "variants": [
+        "dice"
+      ],
+      "army": "chesshire",
+      "reward": "c",
+      "promotionTypes": [
+        "h"
+      ]
     }
   ]
 }

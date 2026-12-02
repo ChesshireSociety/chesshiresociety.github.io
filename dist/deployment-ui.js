@@ -1,6 +1,6 @@
-import {hasVariant} from './trial-rules.js?v=campaign-reserves-1';
+import {hasVariant} from './trial-rules.js?v=signature-promotions-1';
 import {pieceMarkup} from './piece-art.js';
-import {sidePalette} from './match-sides.js?v=campaign-reserves-1';
+import {sidePalette} from './match-sides.js?v=signature-promotions-1';
 const selections=new WeakMap();
 export const reserveSelection=game=>selections.get(game);
 export const clearReserveSelection=game=>selections.delete(game);

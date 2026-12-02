@@ -1,4 +1,4 @@
-import {playerSide,opponentSide} from './match-sides.js?v=campaign-reserves-1';
+import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-1';
 export function createClock(cycle){return cycle?.minutes?{version:2,mode:cycle.id,remaining:{w:cycle.minutes*60000,b:cycle.minutes*60000},anchor:null,active:null}:null;}
 export function clockSnapshot(clock){return clock&&['rapid','blitz','bullet'].includes(clock.mode)&&['w','b'].every(side=>Number.isFinite(clock.remaining?.[side])&&clock.remaining[side]>=0)?{version:clock.version??1,mode:clock.mode,remaining:{...clock.remaining},anchor:null,active:null}:null;}
 export function migrateClock(clock,cycle){const saved=clockSnapshot(clock);if(!saved||!cycle?.minutes)return saved;if(saved.version===2&&saved.mode===cycle.id)return saved;const oldMinutes=saved.version===1?(saved.mode==='rapid'?10:5):(saved.mode==='blitz'?5:2);return {...createClock(cycle),remaining:Object.fromEntries(['w','b'].map(side=>[side,Math.max(0,cycle.minutes*60000-Math.max(0,oldMinutes*60000-saved.remaining[side]))]))};}

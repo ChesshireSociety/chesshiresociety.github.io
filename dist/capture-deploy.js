@@ -1,9 +1,9 @@
-import {hasVariant,fogVisibility} from './trial-rules.js?v=campaign-reserves-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-1';
 import {hasType} from './piece-traits.js';
 
-export function initDeployment(game,sheets,progress){
+export function initDeployment(game,sheets,progress,allowSandbox=false){
  const encounter=sheets.captureDeployEncounters?.find(r=>r.id===game.opponent?.id);
- if(!encounter||game.sandbox||game.mittensChallenge||game.delverChallenge)return game;
+ if(!encounter||game.sandbox&&!allowSandbox||game.mittensChallenge||game.delverChallenge)return game;
  game.deployment={...sheets.captureDeployRules[0],...encounter,owner:game.playerColor,unlocked:[...progress.earned],reserve:[],nextId:1,startPly:game.ply,radioactive:[[],[]],closed:false};return game;
 }
 export function copyDeployment(state){return state?{...state,reserve:state.reserve.map(r=>({...r})),radioactive:state.radioactive.map(r=>[...r])}:state;}

@@ -1,4 +1,4 @@
-import {markRadioactive} from './capture-deploy.js?v=campaign-reserves-1';
+import {markRadioactive} from './capture-deploy.js?v=signature-promotions-1';
 import {isVoid,sacrificial} from './void-piece.js';
 import {hasType} from './piece-traits.js';
 export const hasVariant=(game,id)=>Array.isArray(game.variants)?game.variants.includes(id):game.trialVariant===id;
