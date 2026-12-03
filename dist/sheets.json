@@ -2034,7 +2034,7 @@
   "titleScreen": [
     {
       "id": "society-desk",
-      "background": "art/society-desk-less-logos.png",
+      "background": "art/society-desk-four-checks.png",
       "props": "art/society-props-exact-knight.png",
       "columns": 4,
       "rows": 2,
@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "checkmate-square-1",
-      "scope": "checkmate-square-pulse"
+      "id": "title-checklists-1",
+      "scope": "title-screen-checklists"
     }
   ],
   "captureDeployRules": [
@@ -68477,6 +68477,98 @@
       "pulseMs": 1400,
       "lowOpacity": 0.18,
       "highOpacity": 0.68
+    }
+  ],
+  "titleChecklists": [
+    {
+      "id": "knight",
+      "paper": "left",
+      "text": "Knight",
+      "x": 544,
+      "y": 240,
+      "rotation": -4,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "bishop",
+      "paper": "left",
+      "text": "Bishop",
+      "x": 546,
+      "y": 267,
+      "rotation": -4,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "rook",
+      "paper": "left",
+      "text": "Rook",
+      "x": 548,
+      "y": 292,
+      "rotation": -4,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "queen",
+      "paper": "left",
+      "text": "Queen",
+      "x": 550,
+      "y": 315,
+      "rotation": -4,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "assassin",
+      "paper": "right",
+      "text": "Assassin",
+      "x": 1430,
+      "y": 53,
+      "rotation": -7,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "sorcerer",
+      "paper": "right",
+      "text": "Sorcerer",
+      "x": 1434,
+      "y": 85,
+      "rotation": -7,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "guard",
+      "paper": "right",
+      "text": "Guard",
+      "x": 1438,
+      "y": 117,
+      "rotation": -7,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "bard",
+      "paper": "right",
+      "text": "Bard",
+      "x": 1442,
+      "y": 151,
+      "rotation": -7,
+      "fontSize": 23,
+      "ink": "#392516"
+    },
+    {
+      "id": "hatter",
+      "paper": "right",
+      "text": "Hatter?",
+      "x": 1446,
+      "y": 186,
+      "rotation": -7,
+      "fontSize": 23,
+      "ink": "#392516"
     }
   ]
 }
