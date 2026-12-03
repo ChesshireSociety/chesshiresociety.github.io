@@ -2034,7 +2034,7 @@
   "titleScreen": [
     {
       "id": "society-desk",
-      "background": "art/society-desk-four-checks.png",
+      "background": "art/society-desk-symbol-quadrants.png",
       "props": "art/society-props-exact-knight.png",
       "columns": 4,
       "rows": 2,
@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "title-checklists-1",
-      "scope": "title-screen-checklists"
+      "id": "title-symbol-quadrants-1",
+      "scope": "title-screen-symbol-quadrants"
     }
   ],
   "captureDeployRules": [
