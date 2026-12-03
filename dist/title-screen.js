@@ -1,16 +1,16 @@
-import {mountTitlePropMotion} from './title-prop-motion.js?v=room-greetings-3';
-import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=room-greetings-3';
-import {mountTitleHourglass} from './title-hourglass.js?v=room-greetings-3';
+import {mountTitlePropMotion} from './title-prop-motion.js?v=cat-meow-suffix-1';
+import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=cat-meow-suffix-1';
+import {mountTitleHourglass} from './title-hourglass.js?v=cat-meow-suffix-1';
 import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
-import {mountTitleComputer} from './title-computer.js?v=room-greetings-3';
+import {mountTitleComputer} from './title-computer.js?v=cat-meow-suffix-1';
 import {deskSecretVisible} from './title-secret.js';
 import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=room-greetings-3').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=cat-meow-suffix-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
 mountTitleHourglass(stage,sheets.titleHourglass[0]);
 for(const row of sheets.titleSchoolPaper){const paper=document.createElement('img');paper.className='title-school-paper';paper.src=row.file;paper.alt=row.alt;paper.draggable=false;Object.assign(paper.style,{left:(row.x/1672*100)+'%',top:(row.y/941*100)+'%',width:(row.width/1672*100)+'%',height:(row.height/941*100)+'%'});stage.append(paper);const pin=document.createElement('span');pin.className='title-paper-pin';pin.setAttribute('aria-hidden','true');Object.assign(pin.style,{left:((row.x+row.pinX)/1672*100)+'%',top:((row.y+row.pinY)/941*100)+'%',width:(row.pinSize/1672*100)+'%',height:(row.pinSize/941*100)+'%'});stage.append(pin);}
@@ -65,7 +65,7 @@ function toggleTitleLight(){if(booting||flash.busy)return;lightState.lamp=!light
 syncTitleLights();
 power.onclick=togglePower;$('accessiblePower').onclick=togglePower;
 form.onsubmit=async event=>{event.preventDefault();if(booting||flash.busy||root.dataset.state!=='password')return;const password=input.value.trim().toLowerCase();if(flash.matches(password)){const shown=await flash.showOnce();input.value=shown?'':input.value;$('loginError').textContent=shown?'':'Incorrect password.';if(!shown)input.select();input.focus();return;}const freePlay=password===config.freePlayPassword,hatterBattle=password===config.hatterPassword;if(!freePlay&&!hatterBattle&&password!==config.password){$('loginError').textContent='Incorrect password.';input.select();input.focus();return;}booting=true;input.value='';drop(false);root.dataset.state='booting';form.hidden=true;$('titleBoot').hidden=false;power.disabled=true;$('accessiblePower').disabled=true;$('tidyDesk').disabled=true;say('Welcome to the Chesshire Society. Opening the lodge…');audio.play('boot');
-  try{await new Promise(resolve=>setTimeout(resolve,config.bootMs));titleMusic.wanted=false;titleMusic.sync();const app=$('gameApp');app.hidden=false;app.inert=false;const game=await import('./game.js?v=room-greetings-3');if(hatterBattle)game.enterHatterBattle();else if(freePlay)game.enterFreePlay();flash.remove();root.remove();titleMusic.audio.pause();titleMusic.audio.remove();clearTimeout(titleMusic.duckTimer);document.removeEventListener('pointerdown',armTitleMusic,{capture:true});document.removeEventListener('keydown',armTitleMusic,{capture:true});document.body.classList.remove('title-active');clearInterval(audio.ambient);if(audio.context)audio.context.close().catch(()=>{});const modal=document.querySelector('#modal:not(.hidden)');if(!modal)$('cabin').focus();}
+  try{await new Promise(resolve=>setTimeout(resolve,config.bootMs));titleMusic.wanted=false;titleMusic.sync();const app=$('gameApp');app.hidden=false;app.inert=false;const game=await import('./game.js?v=cat-meow-suffix-1');if(hatterBattle)game.enterHatterBattle();else if(freePlay)game.enterFreePlay();flash.remove();root.remove();titleMusic.audio.pause();titleMusic.audio.remove();clearTimeout(titleMusic.duckTimer);document.removeEventListener('pointerdown',armTitleMusic,{capture:true});document.removeEventListener('keydown',armTitleMusic,{capture:true});document.body.classList.remove('title-active');clearInterval(audio.ambient);if(audio.context)audio.context.close().catch(()=>{});const modal=document.querySelector('#modal:not(.hidden)');if(!modal)$('cabin').focus();}
   catch{titleMusic.wanted=true;titleMusic.sync();booting=false;root.dataset.state='password';form.hidden=false;$('titleBoot').hidden=true;power.disabled=false;$('accessiblePower').disabled=false;$('tidyDesk').disabled=false;$('gameApp').hidden=true;$('gameApp').inert=true;$('loginError').textContent='The lodge could not load. Press Enter to retry.';input.focus();}
 };
 async function loadProps(){

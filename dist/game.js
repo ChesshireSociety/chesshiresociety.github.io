@@ -30,7 +30,7 @@ import {ensureHistory,recordMove,recordPass,reviewRecord} from './match-history.
 import {ReviewService,reviewReady} from './review-service.js?v=signature-promotions-2';
 import {mountGameReview} from './game-review-ui.js?v=signature-promotions-2';
 import {StockfishBridge,stockfishCompatible,stockfishProjection} from './stockfish-bridge.js?v=campaign-reserves-1';
-import {moveCommentary,maverickDialogue} from './match-commentary.js?v=signature-promotions-2';
+import {moveCommentary,maverickDialogue,catLine} from './match-commentary.js?v=cat-meow-suffix-1';
 import {mountSpeechBubble} from './speech-bubble.js?v=cat-dialogue-dismiss-1';
 import {timeControl,startRun,changeDifficulty,changeTimeControl,addRunTime,completeRun,formatRunTime,Leaderboard} from './playthrough.js';
 import {mountMatchWorkspace} from './match-workspace.js?v=portrait-results-1';
@@ -48,7 +48,7 @@ import {pieceMarkup} from './piece-art.js';
 import {Chesshire} from './engine.js?v=signature-promotions-2';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=room-greetings-3').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=cat-meow-suffix-1').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
@@ -134,7 +134,7 @@ function requestDelver(){if(animating||!dialogOpen||match?.result||match.turn!==
 function challengeDelver(rematch=false){if(!state.hatterDefeated)return;cancelHatter();matchView.tab='match';matchView.pages={};matchView.showInfo=false;if(rematch||!match?.delverChallenge||match.result){match=createDelverChallenge(sheets,state);ensureHistory(match);}tableSession=true;syncMusic();reviews.pause(true);open('Pavlov · American checkers','THE CHESS TABLE');resumeClock(match);selected=-1;renderBoard();save();}
 function challengeMittens(rematch=false){cancelHatter();matchView.tab='match';matchView.pages={};matchView.showInfo=false;if(rematch||!match?.mittensChallenge||match.result){match=createMittensChallenge(sheets,state);ensureHistory(match);}tableSession=true;syncMusic();reviews.pause(true);open('Schrödinger · The waiting board','THE CHESS TABLE');resumeClock(match);selected=-1;renderBoard();save();}
 
-function talkToCat(){const cfg=sheets.schrodingerEncounter[0],q=sheets.mittensChallenge[0],generation=sceneGeneration,catState=state,line=cfg.lines[Math.floor(Math.random()*cfg.lines.length)];$('speakerName').textContent='SCHRÖDINGER';speechBubble.say('“'+line+'”',{x:(q.x+.5)*16,foot:(q.y+1)*16,height:sheets.kittenMotion[0].height},()=>{if(!cfg.challengeOnDismiss||generation!==sceneGeneration||catState!==state||state.room!=='hall'||saveSuspended)return;challengeMittens();});}
+function talkToCat(){const cfg=sheets.schrodingerEncounter[0],q=sheets.mittensChallenge[0],generation=sceneGeneration,catState=state,line=catLine(cfg.lines[Math.floor(Math.random()*cfg.lines.length)],sheets);$('speakerName').textContent='SCHRÖDINGER';speechBubble.say('“'+line+'”',{x:(q.x+.5)*16,foot:(q.y+1)*16,height:sheets.kittenMotion[0].height},()=>{if(!cfg.challengeOnDismiss||generation!==sceneGeneration||catState!==state||state.room!=='hall'||saveSuspended)return;challengeMittens();});}
 function requestCustomHatter(){
  if(match?.localTwoPlayer)return;
  if(animating||!dialogOpen||$('modalType').textContent!=='THE CHESS TABLE'||!match?.sandbox||match.turn!==opponentSide(match)||match.result)return;
