@@ -3505,7 +3505,7 @@
         "Do you feel how carefully the room is listening? You see it meow, don't you?",
         "Hush meow. The shadows have finished taking their seats.",
         "You should attend to the shape of your ending. For meow, let us leave it there.",
-        "You should resign meow."
+        "You can resign meow."
       ],
       "portal": [
         "A doorway? I usually use the place beside it.",
@@ -68189,7 +68189,7 @@
   ],
   "clientRelease": [
     {
-      "id": "room-greetings-2",
+      "id": "room-greetings-3",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
