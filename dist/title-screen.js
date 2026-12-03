@@ -1,16 +1,16 @@
-import {mountTitlePropMotion} from './title-prop-motion.js?v=title-hidden-checklist-1';
-import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-hidden-checklist-1';
-import {mountTitleHourglass} from './title-hourglass.js?v=title-hidden-checklist-1';
+import {mountTitlePropMotion} from './title-prop-motion.js?v=title-magnifier-edges-1';
+import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-magnifier-edges-1';
+import {mountTitleHourglass} from './title-hourglass.js?v=title-magnifier-edges-1';
 import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
-import {mountTitleComputer} from './title-computer.js?v=title-hidden-checklist-1';
+import {mountTitleComputer} from './title-computer.js?v=title-magnifier-edges-1';
 import {deskSecretVisible} from './title-secret.js';
 import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=title-hidden-checklist-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=title-magnifier-edges-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
 mountTitleHourglass(stage,sheets.titleHourglass[0]);
 for(const row of sheets.titleSchoolPaper){const paper=document.createElement('img');paper.className='title-school-paper';paper.src=row.file;paper.alt=row.alt;paper.draggable=false;Object.assign(paper.style,{left:(row.x/1672*100)+'%',top:(row.y/941*100)+'%',width:(row.width/1672*100)+'%',height:(row.height/941*100)+'%'});stage.append(paper);const pin=document.createElement('span');pin.className='title-paper-pin';pin.setAttribute('aria-hidden','true');Object.assign(pin.style,{left:((row.x+row.pinX)/1672*100)+'%',top:((row.y+row.pinY)/941*100)+'%',width:(row.pinSize/1672*100)+'%',height:(row.pinSize/941*100)+'%'});stage.append(pin);}
@@ -42,7 +42,7 @@ const cssBox=(el,row,keys)=>{for(const [css,key]of Object.entries(keys))el.style
 cssBox(screen,config,{left:'screenX',top:'screenY',width:'screenWidth',height:'screenHeight'});cssBox(power,config,{left:'powerX',top:'powerY',width:'powerWidth',height:'powerHeight'});
 $('terminalName').textContent=config.promptTitle;form.querySelector('label').textContent=config.passwordLabel;$('passwordHint').textContent=config.hint;
 function say(text){status.textContent=text;}
-function place(row,x,y){const position={x:Math.max(row.width/2,Math.min(100-row.width/2,x)),y:Math.max(row.height/2,Math.min(100-row.height/2,y))};positions.set(row.id,position);const button=buttons.get(row.id);button.style.left=position.x+'%';button.style.top=position.y+'%';revealEngraving();}
+function place(row,x,y){const bounds=sheets.titlePropMovement.find(r=>r.id===row.id)||{minX:row.width/2,maxX:100-row.width/2,minY:row.height/2,maxY:100-row.height/2},position={x:Math.max(bounds.minX,Math.min(bounds.maxX,x)),y:Math.max(bounds.minY,Math.min(bounds.maxY,y))};positions.set(row.id,position);const button=buttons.get(row.id);button.style.left=position.x+'%';button.style.top=position.y+'%';revealEngraving();}
 function drop(announce=true){if(!picked)return;const row=sheets.titleProps.find(r=>r.id===picked),button=buttons.get(picked);button.classList.remove('picked');button.setAttribute('aria-pressed','false');picked=null;stage.classList.remove('holding');if(announce){audio.play('place');say(row.label+' placed.');}}
 function pick(row){drop(false);picked=row.id;const button=buttons.get(row.id);button.style.zIndex=String(++topLayer);button.classList.add('picked');button.setAttribute('aria-pressed','true');stage.classList.add('holding');audio.play('pickup');say(row.label+' picked up. Click to place, use arrow keys to move, or Escape to put down.');}
 function point(event){const r=stage.getBoundingClientRect();return {x:(event.clientX-r.left)/r.width*100,y:(event.clientY-r.top)/r.height*100};}
@@ -53,8 +53,9 @@ function bindProp(button,row){
   button.onpointercancel=()=>{drag=null;button.classList.remove('picked');drop();};
   button.onkeydown=event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();picked===row.id?drop():pick(row);}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();if(picked!==row.id)pick(row);const p=positions.get(row.id),step=event.shiftKey?3:1;place(row,p.x+(event.key==='ArrowRight'?step:event.key==='ArrowLeft'?-step:0),p.y+(event.key==='ArrowDown'?step:event.key==='ArrowUp'?-step:0));}else if(event.key==='Escape'){event.preventDefault();drop();}};
 }
-stage.addEventListener('pointermove',event=>{if(picked&&!drag&&event.pointerType!=='touch'){const row=sheets.titleProps.find(r=>r.id===picked),p=point(event);place(row,p.x,p.y);}});
+window.addEventListener('pointermove',event=>{if(picked&&!drag&&event.pointerType!=='touch'){const row=sheets.titleProps.find(r=>r.id===picked),p=point(event);place(row,p.x,p.y);}});
 stage.addEventListener('pointerdown',event=>{if(!picked||event.target.closest('.computer-screen,.computer-power,.title-prop,.title-light-switch'))return;const row=sheets.titleProps.find(r=>r.id===picked),p=point(event);place(row,p.x,p.y);drop();event.preventDefault();});
+window.addEventListener('pointerdown',event=>{if(picked&&!stage.contains(event.target)&&!event.target.closest('button')){const row=sheets.titleProps.find(r=>r.id===picked),p=point(event);place(row,p.x,p.y);drop();}});
 $('tidyDesk').onclick=()=>{if(booting)return;drag=null;drop(false);for(const row of sheets.titleProps)place(row,row.x,row.y);audio.play('page');say('The desk is tidy. The Society keeps its secrets.');};
 function togglePower(){if(booting)return;audio.arm();drop(false);const on=root.dataset.state!=='off';root.dataset.state=on?'off':'password';screen.classList.toggle('off',on);form.hidden=on;power.setAttribute('aria-pressed',String(!on));power.setAttribute('aria-label',on?'Turn on the computer':'Turn off the computer');input.value='';$('loginError').textContent='';if(on)say('The computer is off.');else{audio.play('power');say('The terminal is awake. Enter the password, then press Enter.');setTimeout(()=>input.focus({preventScroll:true}),50);}}
 const lampSwitch=document.createElement('button');lampSwitch.id='titleLampSwitch';lampSwitch.className='title-light-switch';lampSwitch.type='button';for(const [key,value]of Object.entries({left:lightCfg.lampX,top:lightCfg.lampY,width:lightCfg.lampWidth,height:lightCfg.lampHeight}))lampSwitch.style[key]=value+'%';lampSwitch.onclick=()=>{drop(false);toggleTitleLight('lamp');};stage.append(lampSwitch);

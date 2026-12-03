@@ -68183,7 +68183,7 @@
   ],
   "clientRelease": [
     {
-      "id": "title-hidden-checklist-1",
+      "id": "title-magnifier-edges-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68624,6 +68624,7 @@
   "titleChecklistScribbles": [{"id":"assassin","width":94,"seed":11,"passes":2,"stroke":1.5,"ink":"#24170e"},{"id":"sorcerer","width":98,"seed":23,"passes":2,"stroke":1.5,"ink":"#24170e"},{"id":"guard","width":72,"seed":37,"passes":2,"stroke":1.5,"ink":"#24170e"},{"id":"bard","width":59,"seed":41,"passes":2,"stroke":1.5,"ink":"#24170e"},{"id":"hatter","width":79,"seed":53,"passes":2,"stroke":1.5,"ink":"#24170e"}],
   "titleBlueprint": [{"id":"lodge-plan","file":"art/lodge-blueprint-unlabeled.png","x":1168,"y":4,"width":164,"height":146}],
   "titleQuadrantPawn": [{"id":"central-pawn","x":1252,"y":273,"width":36,"height":44,"ink":"#24180e","paper":"#dfaa66"}],
+  "titlePropMovement": [{"id":"magnifier","minX":-9,"maxX":109,"minY":-8,"maxY":108}],
   "titleMagnifier": [{"id":"magnifier","lensX":0.295,"lensY":0.285,"lensRX":0.245,"lensRY":0.25,"zoom":2.2,"fps":30}],
   "titleWatchMotion": [{"id":"watch","centerX":0.4,"centerY":0.63,"radiusX":0.255,"radiusY":0.16,"tickMs":1000}],
   "titleCoffeeSteam": [{"id":"mug","steamX":0.65,"steamY":0.06,"steamWidth":0.45,"steamHeight":0.65,"periodMs":3600}],
