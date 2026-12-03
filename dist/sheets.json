@@ -2034,7 +2034,7 @@
   "titleScreen": [
     {
       "id": "society-desk",
-      "background": "art/society-desk-symbol-quadrants.png",
+      "background": "art/society-desk-top-hat-photo.png",
       "props": "art/society-props-exact-knight.png",
       "columns": 4,
       "rows": 2,
@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "title-symbol-quadrants-1",
-      "scope": "title-screen-symbol-quadrants"
+      "id": "title-classified-photo-1",
+      "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
   "captureDeployRules": [
@@ -68569,6 +68569,24 @@
       "rotation": -7,
       "fontSize": 23,
       "ink": "#392516"
+    }
+  ],
+  "titleClassified": [
+    {
+      "id": "void-file",
+      "piece": "v",
+      "x": 1047,
+      "y": 26,
+      "width": 88,
+      "height": 108,
+      "rotation": 2,
+      "stampX": 1019,
+      "stampY": 80,
+      "stampWidth": 143,
+      "stampHeight": 32,
+      "stampRotation": -13,
+      "stampText": "CLASSIFIED",
+      "stampInk": "#a71923"
     }
   ]
 }

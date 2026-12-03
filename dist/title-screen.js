@@ -1,3 +1,4 @@
+import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
 import {mountTitleComputer} from './title-computer.js';
@@ -6,7 +7,7 @@ import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=title-symbol-quadrants-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=title-classified-photo-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
 const lightCfg=sheets.titleLightControls[0],lightState={lamp:true};
 const flash=mountTitleFlash(root,sheets.titleFlash[0],()=>titleIsDark(lightState));
@@ -17,6 +18,13 @@ function revealEngraving(){const visible=deskSecretVisible(sheets.titleProps,pos
 for(const row of sheets.titleNotes){const note=document.createElement('span');note.className='title-note-clue title-glow-ink';note.textContent=row.text;note.hidden=true;note.style.left=row.x+'%';note.style.top=row.y+'%';note.style.width=row.width+'%';note.style.fontSize=row.fontSize+'cqw';note.style.transform='rotate('+row.rotation+'deg)';note.style.color=row.ink;stage.append(note);}
 const checklist=document.createElementNS('http://www.w3.org/2000/svg','svg');checklist.classList.add('title-paper-checklists');checklist.setAttribute('viewBox','0 0 1672 941');checklist.setAttribute('role','img');checklist.setAttribute('aria-label','Left checklist: Knight, Bishop, Rook, Queen. Right checklist: Assassin, Sorcerer, Guard, Bard, Hatter?');
 for(const row of sheets.titleChecklists){const line=document.createElementNS(checklist.namespaceURI,'text');line.textContent=row.text;line.dataset.paper=row.paper;line.setAttribute('x',row.x);line.setAttribute('y',row.y);line.setAttribute('font-size',row.fontSize);line.setAttribute('fill',row.ink);line.setAttribute('transform',`rotate(${row.rotation} ${row.x} ${row.y})`);checklist.append(line);}stage.append(checklist);
+for(const row of sheets.titleClassified){
+ const ns='http://www.w3.org/2000/svg',documentArt=document.createElementNS(ns,'svg');documentArt.classList.add('title-void-document');documentArt.setAttribute('viewBox','0 0 1672 941');documentArt.setAttribute('role','img');documentArt.setAttribute('aria-label','Classified silhouette on the upper paper');
+ documentArt.innerHTML=pieceMarkup(sheets.voidPiece.find(p=>p.id===row.piece));const silhouette=documentArt.querySelector('svg');for(const [key,value]of Object.entries({x:row.x,y:row.y,width:row.width,height:row.height}))silhouette.setAttribute(key,value);silhouette.style.width=row.width+'px';silhouette.style.height=row.height+'px';silhouette.style.filter='brightness(0)';silhouette.setAttribute('transform',`rotate(${row.rotation} ${row.x+row.width/2} ${row.y+row.height/2})`);
+ const stamp=document.createElementNS(ns,'g'),cx=row.stampX+row.stampWidth/2,cy=row.stampY+row.stampHeight/2;stamp.setAttribute('transform',`rotate(${row.stampRotation} ${cx} ${cy})`);stamp.classList.add('title-classified-stamp');stamp.style.color=row.stampInk;
+ const frame=document.createElementNS(ns,'rect');for(const [key,value]of Object.entries({x:row.stampX,y:row.stampY,width:row.stampWidth,height:row.stampHeight,rx:1}))frame.setAttribute(key,value);frame.setAttribute('fill','none');frame.setAttribute('stroke','currentColor');frame.setAttribute('stroke-width',2.6);stamp.append(frame);
+ const word=document.createElementNS(ns,'text');word.setAttribute('x',cx);word.setAttribute('y',cy+7);word.setAttribute('text-anchor','middle');word.setAttribute('textLength',row.stampWidth-12);word.setAttribute('lengthAdjust','spacingAndGlyphs');word.setAttribute('fill','currentColor');word.textContent=row.stampText;stamp.append(word);documentArt.append(stamp);stage.append(documentArt);
+}
 const audio=new CabinAudio(localStorage.getItem('chesshire-sound')!=='off');
 const titleMusic=new LobbyMusic(sheets.titleMusic);titleMusic.audio.id='titleMusic';titleMusic.wanted=true;titleMusic.setMuted(!audio.enabled);titleMusic.applyVolume();titleMusic.arm();const armTitleMusic=()=>titleMusic.arm();document.addEventListener('pointerdown',armTitleMusic,{capture:true});document.addEventListener('keydown',armTitleMusic,{capture:true});const playTitle=audio.play.bind(audio);audio.play=kind=>{titleMusic.duck();playTitle(kind);};
 const cssBox=(el,row,keys)=>{for(const [css,key]of Object.entries(keys))el.style[css]=row[key]+'%';};
