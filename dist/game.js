@@ -48,7 +48,7 @@ import {pieceMarkup} from './piece-art.js';
 import {Chesshire} from './engine.js?v=signature-promotions-2';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=room-greetings-1').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=room-greetings-2').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
