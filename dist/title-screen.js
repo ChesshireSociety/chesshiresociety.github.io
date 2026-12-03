@@ -1,15 +1,15 @@
-import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-cat-paper-1';
-import {mountTitleHourglass} from './title-hourglass.js?v=title-cat-paper-1';
+import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-knightvision-1';
+import {mountTitleHourglass} from './title-hourglass.js?v=title-knightvision-1';
 import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
-import {mountTitleComputer} from './title-computer.js?v=title-cat-paper-1';
+import {mountTitleComputer} from './title-computer.js?v=title-knightvision-1';
 import {deskSecretVisible} from './title-secret.js';
 import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=title-cat-paper-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=title-knightvision-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
 mountTitleHourglass(stage,sheets.titleHourglass[0]);
 for(const row of sheets.titleSchoolPaper){const paper=document.createElement('img');paper.className='title-school-paper';paper.src=row.file;paper.alt=row.alt;paper.draggable=false;Object.assign(paper.style,{left:(row.x/1672*100)+'%',top:(row.y/941*100)+'%',width:(row.width/1672*100)+'%',height:(row.height/941*100)+'%'});stage.append(paper);const pin=document.createElement('span');pin.className='title-paper-pin';pin.setAttribute('aria-hidden','true');Object.assign(pin.style,{left:((row.x+row.pinX)/1672*100)+'%',top:((row.y+row.pinY)/941*100)+'%',width:(row.pinSize/1672*100)+'%',height:(row.pinSize/941*100)+'%'});stage.append(pin);}

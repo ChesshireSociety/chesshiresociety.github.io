@@ -67926,14 +67926,14 @@
   ],
   "titleFlash": [
     {
-      "id": "nightvision",
-      "password": "nightvision",
+      "id": "knightvision",
+      "password": "knightvision",
       "file": "art/chesshire-puzzle-a448c7381c36.jpg",
       "durationMs": 1000,
       "oncePerTitleVisit": true,
       "aliases": [
-        "nightvision",
-        "night vision"
+        "knightvision",
+        "knight vision"
       ],
       "requiresDark": true
     }
@@ -68183,7 +68183,7 @@
   ],
   "clientRelease": [
     {
-      "id": "title-cat-paper-1",
+      "id": "title-knightvision-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
