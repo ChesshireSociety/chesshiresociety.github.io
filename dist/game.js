@@ -1,3 +1,4 @@
+import {takeRoomIntroduction} from './room-introductions.js?v=room-introductions-1';
 import {hasType} from './piece-traits.js';
 import {mountOverworldFullscreen} from './overworld-fullscreen.js?v=overworld-fullscreen-1';
 import {movePiece,isRadioactive,legalDeployment} from './capture-deploy.js?v=signature-promotions-2';
@@ -30,7 +31,7 @@ import {ReviewService,reviewReady} from './review-service.js?v=signature-promoti
 import {mountGameReview} from './game-review-ui.js?v=signature-promotions-2';
 import {StockfishBridge,stockfishCompatible,stockfishProjection} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {moveCommentary,maverickDialogue} from './match-commentary.js?v=signature-promotions-2';
-import {mountSpeechBubble} from './speech-bubble.js';
+import {mountSpeechBubble} from './speech-bubble.js?v=cat-dialogue-dismiss-1';
 import {timeControl,startRun,changeDifficulty,changeTimeControl,addRunTime,completeRun,formatRunTime,Leaderboard} from './playthrough.js';
 import {mountMatchWorkspace} from './match-workspace.js?v=portrait-results-1';
 import {DialogueTyper} from './dialogue.js';
@@ -47,7 +48,7 @@ import {pieceMarkup} from './piece-art.js';
 import {Chesshire} from './engine.js?v=signature-promotions-2';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=checkmate-square-1').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=room-greetings-1').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
@@ -133,7 +134,7 @@ function requestDelver(){if(animating||!dialogOpen||match?.result||match.turn!==
 function challengeDelver(rematch=false){if(!state.hatterDefeated)return;cancelHatter();matchView.tab='match';matchView.pages={};matchView.showInfo=false;if(rematch||!match?.delverChallenge||match.result){match=createDelverChallenge(sheets,state);ensureHistory(match);}tableSession=true;syncMusic();reviews.pause(true);open('Pavlov · American checkers','THE CHESS TABLE');resumeClock(match);selected=-1;renderBoard();save();}
 function challengeMittens(rematch=false){cancelHatter();matchView.tab='match';matchView.pages={};matchView.showInfo=false;if(rematch||!match?.mittensChallenge||match.result){match=createMittensChallenge(sheets,state);ensureHistory(match);}tableSession=true;syncMusic();reviews.pause(true);open('Schrödinger · The waiting board','THE CHESS TABLE');resumeClock(match);selected=-1;renderBoard();save();}
 
-function talkToCat(){const cfg=sheets.schrodingerEncounter[0],q=sheets.mittensChallenge[0],generation=sceneGeneration,catState=state,line=cfg.lines[Math.floor(Math.random()*cfg.lines.length)];$('speakerName').textContent='SCHRÖDINGER';speechBubble.say('“'+line+'”',{x:(q.x+.5)*16,foot:(q.y+1)*16,height:sheets.kittenMotion[0].height});const delay=Math.max(cfg.talkDelayMinMs,Math.min(cfg.talkDelayMaxMs,line.length*sheets.dialogueSystem[0].charMs+700));setTimeout(()=>{if(generation!==sceneGeneration||catState!==state||state.room!=='hall'||saveSuspended)return;speechBubble.hide();challengeMittens();},delay);}
+function talkToCat(){const cfg=sheets.schrodingerEncounter[0],q=sheets.mittensChallenge[0],generation=sceneGeneration,catState=state,line=cfg.lines[Math.floor(Math.random()*cfg.lines.length)];$('speakerName').textContent='SCHRÖDINGER';speechBubble.say('“'+line+'”',{x:(q.x+.5)*16,foot:(q.y+1)*16,height:sheets.kittenMotion[0].height},()=>{if(!cfg.challengeOnDismiss||generation!==sceneGeneration||catState!==state||state.room!=='hall'||saveSuspended)return;challengeMittens();});}
 function requestCustomHatter(){
  if(match?.localTwoPlayer)return;
  if(animating||!dialogOpen||$('modalType').textContent!=='THE CHESS TABLE'||!match?.sandbox||match.turn!==opponentSide(match)||match.result)return;
@@ -249,7 +250,7 @@ function objects(){return worldObjects(sheets,state);}
 function distance(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y);}
 function blocked(x,y){return worldBlocked(sheets,state,x,y);}
 function nearest(){return objects().find(o=>{let d=100;for(let dx=0;dx<o.w;dx++)for(let dy=0;dy<o.h;dy++)d=Math.min(d,distance(state.pos,{x:o.x+dx,y:o.y+dy}));return d<=1;});}
-function interact(o=nearest()){if(speechBubble.isOpen){speechBubble.hide();return;}if(!o)return;if(o.id==='delver'){challengeDelver();return;}if(o.id==='mittens'){talkToCat();return;}if(o.id==='rulebook'){rules();return;}if(o.puzzleId){puzzle(sheets.puzzles.find(q=>q.id===o.puzzleId));return;}if(o.id==='cycle-exit'){cycleExit();return;}if(o.id==='exit'){returnLodge();return;}if(o.id==='board'){board();return;}if(o.id==='resident'){$('speakerName').textContent=resident(sheets,state).name.toUpperCase();const line=nextResidentConversation(sheets,state,resident(sheets,state),pendingSpeech);pendingSpeech='';speechBubble.say('“'+line+'”');save();return;}if(o.id==='letter'){showCharter();return;}}
+function interact(o=nearest()){if(speechBubble.isOpen){speechBubble.dismiss();return;}if(!o)return;if(o.id==='delver'){challengeDelver();return;}if(o.id==='mittens'){talkToCat();return;}if(o.id==='rulebook'){rules();return;}if(o.puzzleId){puzzle(sheets.puzzles.find(q=>q.id===o.puzzleId));return;}if(o.id==='cycle-exit'){cycleExit();return;}if(o.id==='exit'){returnLodge();return;}if(o.id==='board'){board();return;}if(o.id==='resident'){$('speakerName').textContent=resident(sheets,state).name.toUpperCase();const line=nextResidentConversation(sheets,state,resident(sheets,state),pendingSpeech);pendingSpeech='';speechBubble.say('“'+line+'”');save();return;}if(o.id==='letter'){showCharter();return;}}
 function arrived(pos){state.pos=pos;save();const exit=sheets.lodgeExits[0];if(state.room==='hall'&&state.hatterDefeated&&pos.x>=exit.x&&pos.x<exit.x+exit.w&&pos.y>=exit.y&&pos.y<exit.y+exit.h){cycleExit();return;}{const q=visibleDoors(sheets,state).find(q=>canOpenDoor(sheets,state,q)&&state.solvedDoors.includes(q.id)&&pos.x>=q.x&&pos.x<q.x+2&&pos.y>=q.y&&pos.y<q.y+2);if(q){enterRoom(q);return;}}if(state.room!=='hall'&&pos.y===18&&(pos.x===14||pos.x===15))returnLodge();}
 $('interact').onclick=()=>interact();
 function walkTo(tx,ty){
@@ -283,6 +284,7 @@ let previousFrame=performance.now();
 function draw(now=performance.now()){
   const dt=Math.min((now-previousFrame)/1000,.05);previousFrame=now;battleCursor.update();if(!dialogOpen)motion.tick(dt);frame++;typer.tick(now);drawLodge(ctx,transforming&&!transformReveal?{...state,meridianDefeated:false}:state,sheets,frame,motion);
 
+  if(!dialogOpen&&!saveSuspended&&!transforming&&!tableSession&&!document.hidden&&state.difficulty&&state.timeMode&&!speechBubble.isOpen){const greeting=takeRoomIntroduction(sheets,state,resident(sheets,state));if(greeting){pendingSpeech='';$('speakerName').textContent=greeting.name.toUpperCase();speechBubble.say('“'+greeting.text+'”');save();}}
   const ready=atTable();$('sitBtn').disabled=!ready;$('sitBtn').textContent='Play';const near=nearest(),action=actionFor(near),showPrompt=near&&!(speechBubble.isOpen&&sheets.speechBubbles[0].hideWorldPrompts);if(showPrompt){const x=near.x*16+near.w*8,y=near.y*16-8+Math.sin(frame/12);ctx.font='7px monospace';const width=Math.ceil(ctx.measureText(action).width)+10,left=Math.max(2,Math.min(478-width,x-width/2));rect(left,y-8,width,12,'#d8dcb0');text(action,left+5,y+1,'#2c402c',7);}if(showPrompt){$('interact').textContent=action;$('interact').setAttribute('aria-label',action+(near?' · '+near.name:''));$('interact').title='E · '+action;$('interact').classList.remove('hidden');}else $('interact').classList.add('hidden');requestAnimationFrame(draw);
 }
 if(blocked(state.pos.x,state.pos.y))state.pos={x:14,y:15};motion=new CabinMotion(state.pos,{blocked,commit:arrived,step:()=>sfx.play('step'),duration:sheets.movement[0].secondsPerTile});update();$('speech').textContent='';draw();chooseStartMode();
