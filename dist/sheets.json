@@ -68183,8 +68183,8 @@
   ],
   "clientRelease": [
     {
-      "id": "portrait-results-1",
-      "scope": "match-result-notice"
+      "id": "checkmate-square-1",
+      "scope": "checkmate-square-pulse"
     }
   ],
   "captureDeployRules": [
@@ -68468,6 +68468,15 @@
       "periodMs": 1400,
       "minOpacity": 0.4,
       "shortcutHoldMs": 3500
+    }
+  ],
+  "checkmateSquare": [
+    {
+      "id": "mate",
+      "color": "#e33232",
+      "pulseMs": 1400,
+      "lowOpacity": 0.18,
+      "highOpacity": 0.68
     }
   ]
 }

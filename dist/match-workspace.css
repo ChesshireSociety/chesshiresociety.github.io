@@ -68,3 +68,7 @@ html:has(body.match-open){overflow:hidden}@media(max-height:650px){.match-worksp
 @keyframes match-result-flash{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:var(--result-low-opacity,.4);filter:brightness(1.2)}}
 @media(max-height:700px){.match-result-notice{font-size:22px;padding:4px 9px}.portrait-result-stack{gap:5px}}
 @media(prefers-reduced-motion:reduce){.match-result-notice{animation:none}}
+
+.square.checkmated-king{position:relative}.square.checkmated-king::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--mate-color,#e33232);box-shadow:inset 0 0 0 3px #ff6969;animation:checkmated-king-pulse var(--mate-pulse-ms,1400ms) ease-in-out infinite}.square.checkmated-king>.piece-art{z-index:2}.square.checkmated-king>.coordinate{z-index:3}
+@keyframes checkmated-king-pulse{0%,100%{opacity:var(--mate-low-opacity,.18)}50%{opacity:var(--mate-high-opacity,.68)}}
+@media(prefers-reduced-motion:reduce){.square.checkmated-king::before{animation:none;opacity:var(--mate-high-opacity,.68)}}
