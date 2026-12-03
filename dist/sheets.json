@@ -68183,7 +68183,7 @@
   ],
   "clientRelease": [
     {
-      "id": "title-props-polish-1",
+      "id": "title-cat-paper-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68621,6 +68621,7 @@
       "frontStart": 200
     }
   ],
+  "titleSchoolPaper": [{"id":"cat-drawing","file":"art/school-paper-cat.png","x":1190,"y":389,"width":134,"height":148,"pinX":72,"pinY":10,"pinSize":9,"alt":"A childlike black cat drawn in crayon on lined school paper"}],
   "titleHourglass": [
     {
       "id": "shelf",
