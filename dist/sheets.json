@@ -68183,7 +68183,7 @@
   ],
   "clientRelease": [
     {
-      "id": "title-desk-motion-1",
+      "id": "title-desk-motion-2",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68622,8 +68622,7 @@
     }
   ],
   "titleBlueprint": [{"id":"lodge-plan","file":"art/lodge-blueprint-u.png","x":1168,"y":4,"width":164,"height":146}],
-  "titleSymbolPaperPatch": [{"id":"crown-removal","file":"art/title-symbol-paper-clean.png","x":1188,"y":157,"width":126,"height":35}],
-  "titleQuadrantPawn": [{"id":"central-pawn","x":1251,"y":174,"width":25,"height":34,"ink":"#24180e","paper":"#dfaa66"}],
+  "titleQuadrantPawn": [{"id":"central-pawn","x":1252,"y":273,"width":36,"height":44,"ink":"#24180e","paper":"#dfaa66"}],
   "titleMagnifier": [{"id":"magnifier","lensX":0.295,"lensY":0.285,"lensRX":0.245,"lensRY":0.25,"zoom":2.2,"fps":30}],
   "titleWatchMotion": [{"id":"watch","centerX":0.4,"centerY":0.63,"radiusX":0.255,"radiusY":0.16,"tickMs":1000}],
   "titleCoffeeSteam": [{"id":"mug","steamX":0.65,"steamY":0.06,"steamWidth":0.45,"steamHeight":0.65,"periodMs":3600}],
