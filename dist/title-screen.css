@@ -45,3 +45,4 @@
 .title-live-lens{contain:strict}
 .title-symbol-paper-patch{position:absolute;z-index:1;overflow:hidden;pointer-events:none;filter:brightness(var(--desk-ambient,1))}
 .title-symbol-paper-patch{mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
+.title-secret-name{opacity:0}

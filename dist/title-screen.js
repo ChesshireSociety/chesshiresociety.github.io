@@ -1,16 +1,16 @@
-import {mountTitlePropMotion} from './title-prop-motion.js?v=title-desk-motion-2';
-import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-desk-motion-2';
-import {mountTitleHourglass} from './title-hourglass.js?v=title-desk-motion-2';
+import {mountTitlePropMotion} from './title-prop-motion.js?v=title-hidden-checklist-1';
+import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-hidden-checklist-1';
+import {mountTitleHourglass} from './title-hourglass.js?v=title-hidden-checklist-1';
 import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
-import {mountTitleComputer} from './title-computer.js?v=title-desk-motion-2';
+import {mountTitleComputer} from './title-computer.js?v=title-hidden-checklist-1';
 import {deskSecretVisible} from './title-secret.js';
 import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=title-desk-motion-2').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=title-hidden-checklist-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
 mountTitleHourglass(stage,sheets.titleHourglass[0]);
 for(const row of sheets.titleSchoolPaper){const paper=document.createElement('img');paper.className='title-school-paper';paper.src=row.file;paper.alt=row.alt;paper.draggable=false;Object.assign(paper.style,{left:(row.x/1672*100)+'%',top:(row.y/941*100)+'%',width:(row.width/1672*100)+'%',height:(row.height/941*100)+'%'});stage.append(paper);const pin=document.createElement('span');pin.className='title-paper-pin';pin.setAttribute('aria-hidden','true');Object.assign(pin.style,{left:((row.x+row.pinX)/1672*100)+'%',top:((row.y+row.pinY)/941*100)+'%',width:(row.pinSize/1672*100)+'%',height:(row.pinSize/941*100)+'%'});stage.append(pin);}
@@ -23,8 +23,8 @@ const secret=sheets.titleSecrets[0],engraving=document.createElement('div');engr
 function revealEngraving(){const visible=deskSecretVisible(sheets.titleProps,positions,secret);engraving.hidden=!visible;engraving.setAttribute('aria-hidden',String(!visible));}
 
 for(const row of sheets.titleNotes){const note=document.createElement('span');note.className='title-note-clue title-glow-ink';note.textContent=row.text;note.hidden=true;note.style.left=row.x+'%';note.style.top=row.y+'%';note.style.width=row.width+'%';note.style.fontSize=row.fontSize+'cqw';note.style.transform='rotate('+row.rotation+'deg)';note.style.color=row.ink;stage.append(note);}
-const checklist=document.createElementNS('http://www.w3.org/2000/svg','svg');checklist.classList.add('title-paper-checklists');checklist.setAttribute('viewBox','0 0 1672 941');checklist.setAttribute('role','img');checklist.setAttribute('aria-label','Left checklist: Knight, Bishop, Rook, Queen. Right checklist: Assassin, Sorcerer, Guard, Bard, Hatter?');
-for(const row of sheets.titleChecklists){const line=document.createElementNS(checklist.namespaceURI,'text');line.textContent=row.text;line.dataset.paper=row.paper;line.setAttribute('x',row.x);line.setAttribute('y',row.y);line.setAttribute('font-size',row.fontSize);line.setAttribute('fill',row.ink);line.setAttribute('transform',`rotate(${row.rotation} ${row.x} ${row.y})`);checklist.append(line);}stage.append(checklist);
+const checklist=document.createElementNS('http://www.w3.org/2000/svg','svg');checklist.classList.add('title-paper-checklists');checklist.setAttribute('viewBox','0 0 1672 941');checklist.setAttribute('role','img');checklist.setAttribute('aria-label','Left checklist: Knight, Bishop, Rook, Queen. Right checklist: five scribbled-out names');
+for(const row of sheets.titleChecklists){const line=document.createElementNS(checklist.namespaceURI,'text');line.textContent=row.text;line.dataset.paper=row.paper;if(row.paper==='right')line.classList.add('title-secret-name');line.setAttribute('x',row.x);line.setAttribute('y',row.y);line.setAttribute('font-size',row.fontSize);line.setAttribute('fill',row.ink);line.setAttribute('transform',`rotate(${row.rotation} ${row.x} ${row.y})`);checklist.append(line);}for(const cover of sheets.titleChecklistScribbles){const row=sheets.titleChecklists.find(r=>r.id===cover.id),g=document.createElementNS(checklist.namespaceURI,'g');g.classList.add('title-checklist-scribble');g.dataset.entry=row.id;g.setAttribute('transform',`translate(${row.x} ${row.y}) rotate(${row.rotation})`);g.setAttribute('aria-hidden','true');for(let pass=0;pass<cover.passes;pass++){const path=document.createElementNS(checklist.namespaceURI,'path');let seed=cover.seed+pass*7919;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};let x=-3+rand()*7,y=-17+rand()*17,d='M'+x+' '+y;for(let i=0;i<11;i++){const nextX=i%2?-4+rand()*10:cover.width-8+rand()*12,nextY=-19+rand()*24,c1x=x+(nextX-x)*.3,c2x=x+(nextX-x)*.7;d+='C'+c1x+' '+(y-7+rand()*14)+' '+c2x+' '+(nextY-7+rand()*14)+' '+nextX+' '+nextY;x=nextX;y=nextY;}path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke',cover.ink);path.setAttribute('stroke-width',cover.stroke);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');g.append(path);}checklist.append(g);}stage.append(checklist);
 for(const row of sheets.titleClassified){
  const ns='http://www.w3.org/2000/svg',documentArt=document.createElementNS(ns,'svg');documentArt.classList.add('title-void-document');documentArt.setAttribute('viewBox','0 0 1672 941');documentArt.setAttribute('role','img');documentArt.setAttribute('aria-label','Classified silhouette on the upper paper');
  documentArt.innerHTML=pieceMarkup(sheets.voidPiece.find(p=>p.id===row.piece));const silhouette=documentArt.querySelector('svg');for(const [key,value]of Object.entries({x:row.x,y:row.y,width:row.width,height:row.height}))silhouette.setAttribute(key,value);silhouette.style.width=row.width+'px';silhouette.style.height=row.height+'px';silhouette.style.filter='brightness(0)';silhouette.setAttribute('transform',`rotate(${row.rotation} ${row.x+row.width/2} ${row.y+row.height/2})`);
