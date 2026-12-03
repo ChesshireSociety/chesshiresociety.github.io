@@ -1,17 +1,20 @@
+import {cleanSpriteAlpha} from './title-sprite-cleanup.js?v=title-props-polish-1';
+import {mountTitleHourglass} from './title-hourglass.js?v=title-props-polish-1';
 import {pieceMarkup} from './piece-art.js';
 import {titleIsDark,titleAmbient} from './title-light-state.js';
 import {mountTitleFlash} from './title-flash.js';
-import {mountTitleComputer} from './title-computer.js';
+import {mountTitleComputer} from './title-computer.js?v=title-props-polish-1';
 import {deskSecretVisible} from './title-secret.js';
 import {sampleLights,paintLightGlows,paintFlames} from './room-lighting.js';
 import {LobbyMusic} from './music.js';
 import {CabinAudio} from './sound.js';
 const $=id=>document.getElementById(id),root=$('titleScreen'),stage=$('titleStage'),status=$('deskStatus'),screen=$('computerScreen'),form=$('titleLogin'),input=$('titlePassword'),power=$('computerPower');
-const sheets=await fetch('sheets.json?v=title-classified-photo-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
+const sheets=await fetch('sheets.json?v=title-props-polish-1').then(r=>r.json()),config=sheets.titleScreen[0],positions=new Map(),buttons=new Map();
 mountTitleComputer(stage,root,sheets);
+mountTitleHourglass(stage,sheets.titleHourglass[0]);
 const lightCfg=sheets.titleLightControls[0],lightState={lamp:true};
 const flash=mountTitleFlash(root,sheets.titleFlash[0],()=>titleIsDark(lightState));
-let picked=null,drag=null,topLayer=10,booting=false;
+let picked=null,drag=null,topLayer=sheets.titlePropLayers[0].frontStart,booting=false;
 const secret=sheets.titleSecrets[0],engraving=document.createElement('div');engraving.id='deskEngraving';engraving.setAttribute('role','img');engraving.setAttribute('aria-label',secret.text+' carved into the desk with a knife');const carving=document.createElement('img');carving.src='art/knife-check.svg';carving.alt='';carving.draggable=false;engraving.append(carving);engraving.setAttribute('aria-hidden','true');engraving.hidden=true;for(const [key,value]of Object.entries({left:secret.x,top:secret.y,width:secret.width,height:secret.height}))engraving.style[key]=value+'%';stage.append(engraving);
 function revealEngraving(){const visible=deskSecretVisible(sheets.titleProps,positions,secret);engraving.hidden=!visible;engraving.setAttribute('aria-hidden',String(!visible));}
 
@@ -56,7 +59,14 @@ form.onsubmit=async event=>{event.preventDefault();if(booting||flash.busy||root.
   try{await new Promise(resolve=>setTimeout(resolve,config.bootMs));titleMusic.wanted=false;titleMusic.sync();const app=$('gameApp');app.hidden=false;app.inert=false;const game=await import('./game.js?v=checkmate-square-1');if(hatterBattle)game.enterHatterBattle();else if(freePlay)game.enterFreePlay();flash.remove();root.remove();titleMusic.audio.pause();titleMusic.audio.remove();clearTimeout(titleMusic.duckTimer);document.removeEventListener('pointerdown',armTitleMusic,{capture:true});document.removeEventListener('keydown',armTitleMusic,{capture:true});document.body.classList.remove('title-active');clearInterval(audio.ambient);if(audio.context)audio.context.close().catch(()=>{});const modal=document.querySelector('#modal:not(.hidden)');if(!modal)$('cabin').focus();}
   catch{titleMusic.wanted=true;titleMusic.sync();booting=false;root.dataset.state='password';form.hidden=false;$('titleBoot').hidden=true;power.disabled=false;$('accessiblePower').disabled=false;$('tidyDesk').disabled=false;$('gameApp').hidden=true;$('gameApp').inert=true;$('loginError').textContent='The lodge could not load. Press Enter to retry.';input.focus();}
 };
-async function loadProps(){const atlas=new Image();atlas.src=config.props;await atlas.decode();const cw=Math.floor(atlas.naturalWidth/config.columns),ch=Math.floor(atlas.naturalHeight/config.rows);for(const row of sheets.titleProps){const tile=document.createElement('canvas');tile.width=cw;tile.height=ch;const tc=tile.getContext('2d',{willReadFrequently:true});tc.drawImage(atlas,row.col*cw,row.row*ch,cw,ch,0,0,cw,ch);const pixels=tc.getImageData(0,0,cw,ch).data;let x0=cw,y0=ch,x1=0,y1=0;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(pixels[(y*cw+x)*4+3]>32){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}if(x1<x0)throw new Error('Empty title sprite');const button=document.createElement('button'),canvas=document.createElement('canvas');button.id='title-prop-'+row.id;button.className='title-prop';button.setAttribute('aria-label',row.label+' · pick up or drag');button.setAttribute('aria-pressed','false');button.title=row.label+' · drag or click to pick up';canvas.width=x1-x0+1;canvas.height=y1-y0+1;canvas.getContext('2d').drawImage(tile,x0,y0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);canvas.setAttribute('aria-hidden','true');button.append(canvas);button.style.width=row.width+'%';button.style.height=row.height+'%';button.style.zIndex=row.z;buttons.set(row.id,button);$('titleObjects').append(button);place(row,row.x,row.y);bindProp(button,row);}}
+async function loadProps(){
+ const paths=[...new Set([config.props,...sheets.titlePropArtOverrides.map(r=>r.file)])],atlases=new Map(await Promise.all(paths.map(async file=>{const atlas=new Image();atlas.src=file;await atlas.decode();return [file,atlas];})));
+ for(const row of sheets.titleProps){
+  const override=sheets.titlePropArtOverrides.find(r=>r.id===row.id),atlas=atlases.get(override?.file||config.props),cw=Math.floor(atlas.naturalWidth/config.columns),ch=Math.floor(atlas.naturalHeight/config.rows),tile=document.createElement('canvas');tile.width=cw;tile.height=ch;
+  const tc=tile.getContext('2d',{willReadFrequently:true});tc.drawImage(atlas,row.col*cw,row.row*ch,cw,ch,0,0,cw,ch);const image=tc.getImageData(0,0,cw,ch);if(override){cleanSpriteAlpha(image.data,cw,ch,override);tc.putImageData(image,0,0);}const pixels=image.data;let x0=cw,y0=ch,x1=0,y1=0;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(pixels[(y*cw+x)*4+3]>32){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}if(x1<x0)throw Error('Empty title sprite');
+  const button=document.createElement('button'),canvas=document.createElement('canvas');button.id='title-prop-'+row.id;button.className='title-prop';button.setAttribute('aria-label',row.label+' · pick up or drag');button.setAttribute('aria-pressed','false');button.title=row.label+' · drag or click to pick up';canvas.width=x1-x0+1;canvas.height=y1-y0+1;canvas.getContext('2d').drawImage(tile,x0,y0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);canvas.setAttribute('aria-hidden','true');button.append(canvas);button.style.width=row.width+'%';button.style.height=row.height+'%';button.style.zIndex=row.z;buttons.set(row.id,button);$('titleObjects').append(button);place(row,row.x,row.y);bindProp(button,row);
+ }
+}
 loadProps().catch(()=>say('The desk objects could not load. You can still power on the computer.'));
 
 const deskLight=document.createElement('canvas');deskLight.id='titleLighting';deskLight.width=960;deskLight.height=640;deskLight.setAttribute('aria-hidden','true');stage.append(deskLight);const lightContext=deskLight.getContext('2d');lightContext.setTransform(2,0,0,2,0,0);

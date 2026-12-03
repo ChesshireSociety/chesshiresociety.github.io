@@ -68183,7 +68183,7 @@
   ],
   "clientRelease": [
     {
-      "id": "title-classified-photo-1",
+      "id": "title-props-polish-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68587,6 +68587,126 @@
       "stampRotation": -13,
       "stampText": "CLASSIFIED",
       "stampInk": "#a71923"
+    }
+  ],
+  "titlePropArtOverrides": [
+    {
+      "id": "mug",
+      "file": "art/society-props-clean-emblems.png",
+      "mode": "largest",
+      "threshold": 32,
+      "fringe": 2,
+      "minFraction": 0.005
+    },
+    {
+      "id": "watch",
+      "file": "art/society-props-clean-emblems.png",
+      "mode": "significant",
+      "threshold": 32,
+      "fringe": 2,
+      "minFraction": 0.005
+    },
+    {
+      "id": "papers",
+      "file": "art/society-props-clean-emblems.png",
+      "mode": "significant",
+      "threshold": 32,
+      "fringe": 2,
+      "minFraction": 0.005
+    }
+  ],
+  "titlePropLayers": [
+    {
+      "id": "picked",
+      "frontStart": 200
+    }
+  ],
+  "titleHourglass": [
+    {
+      "id": "shelf",
+      "x": 72.5,
+      "neckY": 269,
+      "landingY": 301,
+      "flowMs": 600,
+      "fallMs": 850,
+      "grains": 4,
+      "sand": "#ca903f",
+      "highlight": "#fff0ba"
+    }
+  ],
+  "titleComputerOcclusion": [
+    {
+      "id": "quill",
+      "polygon": [
+        [
+          1672,
+          338
+        ],
+        [
+          1645,
+          345
+        ],
+        [
+          1628,
+          373
+        ],
+        [
+          1611,
+          401
+        ],
+        [
+          1596,
+          432
+        ],
+        [
+          1581,
+          464
+        ],
+        [
+          1569,
+          494
+        ],
+        [
+          1559,
+          523
+        ],
+        [
+          1561,
+          547
+        ],
+        [
+          1573,
+          558
+        ],
+        [
+          1554,
+          620
+        ],
+        [
+          1562,
+          622
+        ],
+        [
+          1583,
+          557
+        ],
+        [
+          1609,
+          537
+        ],
+        [
+          1630,
+          498
+        ],
+        [
+          1653,
+          464
+        ],
+        [
+          1672,
+          422
+        ]
+      ]
     }
   ]
 }
