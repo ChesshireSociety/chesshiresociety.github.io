@@ -709,14 +709,14 @@
       "unlock": 0,
       "requires": "base",
       "title": "The lodge and its two faces",
-      "body": "Each new match randomly assigns you White or Black. White moves first. Knight is in the back-left corner and Bishop in the back-right corner. Rook is at the back left and Queen at the back right. Solve a door puzzle, enter its chamber, then defeat its resident to earn the piece. Each inner door inherits its outer door’s wall position. Host tables use Chess960 back ranks. The Society Exit is at the bottom of the lodge."
+      "body": "Each new match randomly assigns you White or Black. White moves first. Knight is in the back-left corner and Bishop in the back-right corner. Rook is at the back left and Queen at the back right. Solve a door puzzle, enter its chamber, then defeat its resident to earn the piece. Each inner door inherits its outer door’s wall position. Host tables use Freestyle back ranks. The Society Exit is at the bottom of the lodge."
     },
     {
       "id": "king",
       "unlock": 0,
       "requires": "base",
       "title": "Kings & victory",
-      "body": "Kings move one safe square in any direction and cannot stand beside the other king. Checkmate wins. A player without legal moves loses by Surrender. Usurpation requires your king to reach the opposing king’s original square: the starting square of the opposing king. In host Chess960 games this changes with the setup; the board names the target. In traditional trials it is e8 for White or e1 for Black. Merely reaching the back rank is not enough."
+      "body": "Kings move one safe square in any direction and cannot stand beside the other king. Checkmate wins. A player without legal moves loses by Surrender. Usurpation requires your king to reach the opposing king’s original square: the starting square of the opposing king. In host Freestyle games this changes with the setup; the board names the target. In traditional trials it is e8 for White or e1 for Black. Merely reaching the back rank is not enough."
     },
     {
       "id": "pawn",
@@ -806,8 +806,8 @@
       "id": "chess960",
       "unlock": 0,
       "requires": "base",
-      "title": "Host tables · Chess960",
-      "body": "Host tables use a fresh mirrored Chess960 back rank each attempt. Bishops begin on opposite colors; the king begins between the rooks. Locked pieces stay absent. Castling ends with king c1/c8 and rook d1/d8, or king g1/g8 and rook f1/f8. King and rook must be unmoved; paths must be clear except for those two pieces. The king cannot start, cross or finish in check. Use a Castle button when available, including when the king already occupies its final square. Usurpation targets the enemy king’s original square for this attempt."
+      "title": "Host tables · Freestyle",
+      "body": "Host tables use a fresh mirrored Freestyle back rank each attempt. Bishops begin on opposite colors; the king begins between the rooks. Locked pieces stay absent. Castling ends with king c1/c8 and rook d1/d8, or king g1/g8 and rook f1/f8. King and rook must be unmoved; paths must be clear except for those two pieces. The king cannot start, cross or finish in check. Use a Castle button when available, including when the king already occupies its final square. Usurpation targets the enemy king’s original square for this attempt."
     },
     {
       "id": "checker",
@@ -4715,7 +4715,7 @@
   "sandboxVariants": [
     {
       "id": "chess960",
-      "name": "Chess960",
+      "name": "Freestyle",
       "description": "Shuffle a legal Freestyle back rank when using a preset."
     },
     {
@@ -66527,7 +66527,7 @@
   "multiVariants": [
     {
       "id": "chess960",
-      "name": "Chess960",
+      "name": "Freestyle",
       "description": "Shuffle a legal Freestyle back rank when using a preset."
     },
     {
@@ -68200,7 +68200,7 @@
   ],
   "clientRelease": [
     {
-      "id": "dealer-kings-hand-1",
+      "id": "kings-hand-combined-2",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68740,6 +68740,40 @@
           422
         ]
       ]
+    }
+  ],
+  "kingsHandMultiplayer": [
+    {
+      "id": "card-table",
+      "oddOwnSuits": "red",
+      "evenFirstOwnSuits": "red",
+      "evenSeatAlternation": true,
+      "friendlyMoveCost": 1,
+      "enemyMoveCost": 2,
+      "exchangeThreshold": 10,
+      "handSize": 5,
+      "responseOrder": "clockwise",
+      "pawnTypes": [
+        "p",
+        "g",
+        "a",
+        "s",
+        "c",
+        "d",
+        "j"
+      ],
+      "customFlag": "kingsHand"
+    }
+  ],
+  "kingsHandDiceTurns": [
+    {
+      "id": "independent-actions",
+      "diceMovesNeedCards": false,
+      "cardActionsPerTurn": 1,
+      "cardMovesSpendDice": false,
+      "actionOrder": "either",
+      "counterConsumesAttempt": true,
+      "skipUnavailableActions": true
     }
   ]
 }

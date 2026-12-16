@@ -1,0 +1,2 @@
+export function shuffleCards(cards,random=Math.random){const result=[...cards];for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+export function makeDeck(sheets){return [...sheets.kingsHandSuits.flatMap(s=>sheets.kingsHandRanks.map(r=>({id:s.id+'-'+r.id,suit:s.id,rank:r.value,label:r.label+s.glyph,value:r.value,exchange:r.exchange}))),...Array.from({length:sheets.kingsHandSettings[0].jokers},(_,i)=>({id:'joker-'+i,suit:'joker',rank:0,label:'Joker',value:0,exchange:'joker'}))];}

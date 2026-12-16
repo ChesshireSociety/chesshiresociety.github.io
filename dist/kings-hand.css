@@ -3,3 +3,9 @@
 .dealer-square.stunned-piece svg{transform:rotate(10deg);opacity:.7}
 .dealer-square.light{background:var(--dealer-light,#decc9d)!important}.dealer-square.dark{background:var(--dealer-dark,#377251)!important}
 .dealer-victory-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0;padding:12px;background:#092b1c;border:2px solid #e7ca75;color:#fff0a9}.dealer-victory-code strong{font:bold 26px Georgia}.dealer-unlock-code{font:bold 24px monospace;color:#ffec83;animation:dealer-code-flash 1s ease-in-out infinite;text-shadow:0 0 8px #e2bd5f}@keyframes dealer-code-flash{50%{opacity:.35;text-shadow:0 0 16px #fff2a3}}@media(prefers-reduced-motion:reduce){.dealer-unlock-code{animation:none}}
+
+.dealer-square.fogged{background:#25302d!important}.sandbox-tools>.dealer-code{border:1px solid #987d4c;padding:10px}.dealer-code span{display:block;margin-top:6px}
+
+.sandbox-editor>.dealer-code,.multi-editor>.dealer-code{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid #987d4c;padding:16px}.dealer-code label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.dealer-code input{max-width:260px}.dealer-code [role="status"]:empty{display:none}
+
+.sandbox-variants .locked-mode>span,.multi-variants .locked-mode>span{text-decoration:line-through;opacity:.6}.locked-mode{cursor:not-allowed}

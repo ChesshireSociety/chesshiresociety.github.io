@@ -1,6 +1,6 @@
 import {matchResultNotice,mountResultNotice} from './match-result-notice.js?v=portrait-results-1';
 import {mountLiveMoves} from './live-moves.js';
-import {sandboxRules} from './sandbox.js?v=dealer-kings-hand-1';
+import {sandboxRules} from './sandbox.js?v=kings-hand-combined-2';
 import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
 import {currentCommentary} from './match-commentary.js?v=signature-promotions-2';
 import {drawResident} from './hd-lodge-art.js?v=dealer-kings-hand-1';
