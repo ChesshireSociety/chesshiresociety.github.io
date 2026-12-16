@@ -1,4 +1,4 @@
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
 import {playerSide,sidePalette} from './match-sides.js?v=signature-promotions-2';
 export async function animateComputerMove(game,move,definitions,palette,config,signal){

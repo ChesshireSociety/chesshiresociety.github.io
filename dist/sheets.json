@@ -98,7 +98,7 @@
       "unlock": 8,
       "movement": "pawn",
       "ability": "stunned-on-capture",
-      "visual": "chalice"
+      "visual": "diamond"
     },
     {
       "id": "h",
@@ -131,6 +131,7 @@
       "visual": "checker-king"
     }
   ],
+
   "puzzles": [
     {
       "id": "music",
@@ -823,6 +824,7 @@
       "requires": "j"
     }
   ],
+
   "sounds": [
     {
       "id": "step",
@@ -1775,22 +1777,22 @@
     {
       "id": "n",
       "title": "Knight",
-      "body": "The knight moves in an L: two squares in one direction and one square perpendicular to it. It jumps over intervening pieces."
+      "body": "The knight moves in an L: two squares in one direction and one square perpendicular to it. It jumps over intervening pieces. The letter D is engraved on the bottom of its base."
     },
     {
       "id": "b",
       "title": "Bishop",
-      "body": "The bishop moves any distance along a clear diagonal, staying on the same square color."
+      "body": "The bishop moves any distance along a clear diagonal, staying on the same square color. The letter E is engraved on the bottom of its base."
     },
     {
       "id": "r",
       "title": "Rook",
-      "body": "The rook moves any distance horizontally or vertically along a clear path. A rook can castle with its king."
+      "body": "The rook moves any distance horizontally or vertically along a clear path. A rook can castle with its king. The letter A is engraved on the bottom of its base."
     },
     {
       "id": "q",
       "title": "Queen",
-      "body": "The queen moves any distance horizontally, vertically or diagonally along a clear path."
+      "body": "The queen moves any distance horizontally, vertically or diagonally along a clear path. The letter L is engraved on the bottom of its base."
     },
     {
       "id": "g",
@@ -1828,6 +1830,7 @@
       "body": "Moves diagonally forward or backward. Jumps are mandatory when a checker can capture, and the same checker continues jumping until the chain ends. A crowned checker remains a checker king."
     }
   ],
+
   "aliceSkill": [
     {
       "id": "beginners",
@@ -1899,7 +1902,8 @@
       "name": "Classical",
       "minutes": 0,
       "minThinkMs": 0,
-      "maxThinkMs": 0
+      "maxThinkMs": 0,
+      "incrementMs": 0
     },
     {
       "id": "blitz",
@@ -1907,7 +1911,8 @@
       "name": "Blitz",
       "minutes": 5,
       "minThinkMs": 1500,
-      "maxThinkMs": 5000
+      "maxThinkMs": 5000,
+      "incrementMs": 5000
     },
     {
       "id": "bullet",
@@ -1915,9 +1920,11 @@
       "name": "Bullet",
       "minutes": 2,
       "minThinkMs": 650,
-      "maxThinkMs": 2200
+      "maxThinkMs": 2200,
+      "incrementMs": 3000
     }
   ],
+
   "lodgeExits": [
     {
       "id": "cycle-exit",
@@ -2413,19 +2420,23 @@
     {
       "id": "untimed",
       "name": "Classical",
-      "minutes": 0
+      "minutes": 0,
+      "incrementMs": 0
     },
     {
       "id": "blitz",
       "name": "Blitz",
-      "minutes": 5
+      "minutes": 5,
+      "incrementMs": 5000
     },
     {
       "id": "bullet",
       "name": "Bullet",
-      "minutes": 2
+      "minutes": 2,
+      "incrementMs": 3000
     }
   ],
+
   "runTracking": [
     {
       "id": "active",
@@ -68189,7 +68200,7 @@
   ],
   "clientRelease": [
     {
-      "id": "cat-meow-suffix-1",
+      "id": "dealer-kings-hand-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68631,6 +68642,12 @@
   "titleBlueprint": [{"id":"lodge-plan","file":"art/lodge-blueprint-unlabeled.png","x":1168,"y":4,"width":164,"height":146}],
   "titleQuadrantPawn": [{"id":"central-pawn","x":1252,"y":273,"width":36,"height":44,"ink":"#24180e","paper":"#dfaa66"}],
   "roomIntroductions": [{"id":"meridian","room":"hall","character":"meridian"},{"id":"hatter","room":"hall","character":"hatter"},{"id":"meridian-restored","room":"hall","character":"meridian"},{"id":"cinder","room":"cinder","character":"cinder"},{"id":"vesper","room":"vesper","character":"vesper"},{"id":"orrin","room":"orrin","character":"orrin"},{"id":"aurelia","room":"aurelia","character":"aurelia"},{"id":"bastion","room":"bastion","character":"bastion"},{"id":"nix","room":"nix","character":"nix"},{"id":"oriel","room":"oriel","character":"oriel"},{"id":"ravel","room":"ravel","character":"ravel"}],
+  "dealerDialogue": [{"id":"intro","lines":["A good player knows how to play his pieces. A great player knows how to play his hand.","Welcome. The cards are shuffled, the brass is polished, and the house is listening.","Take your seat. Tonight, even the kings must wait for permission.","Fifty-four cards. Two armies. A remarkably small allowance for certainty.","The deck belongs to neither of us. That is what makes it interesting.","You may study my pieces. My hand remains a private matter.","At an ordinary table, a king commands. At mine, he asks the cards.","I trust you know the suits. They have rather more authority here.","We begin with five cards each. What we make of them is our own affair.","There is no marked card in this deck. You will have to blame your decisions.","Pull up a chair. Fortune dislikes being kept standing.","The house offers no promises, only a properly shuffled deck.","Every card has two prices: what it buys, and what you surrender by spending it.","You brought an army. Let us discover whether you brought a hand.","No wagers are required. Your attention will do nicely.","An honest shuffle can still produce a very cruel evening."]},{"id":"thinking","lines":["Let me count the possibilities before I count the cards.","A patient hand is not the same thing as an idle one.","There may be a better use for that suit.","I am weighing the move against the price of authorizing it.","A cheap card can finance an expensive mistake.","The board suggests one play. The hand deserves a hearing.","Not every playable card ought to be played.","One moment. I am considering what the discard would leave behind.","The first tempting line is rarely the only line in the deck.","I would rather spend a second than waste the right suit.","There are several ways to lose a good hand. I am excluding them.","I am deciding which possibility deserves the felt.","The cost is plain enough. The consequence takes a little counting.","Let us see whether the obvious play is merely well dressed.","I keep my calculations quieter than my cards.","The house has time for one more calculation.","A rank is only ink until one chooses how to spend it.","There is a distinction between having a move and having the right move.","I am checking the corners of this particular bargain.","A strong hand still requires a steady hand."]},{"id":"playerMove","lines":["You have paid the suit. Let us see whether the move earns its keep.","A card on the graveyard, a piece on the board. Your account is open.","An economical play. Economy can be a dangerous virtue.","You are beginning to treat the hand and the board as one conversation.","That move has been properly financed.","You spent the card without hesitation. The board may be less certain.","The felt accepts your choice.","One possibility purchased. Several others left unexamined.","A tidy use of the suit. I shall consider the receipt.","You seem comfortable spending that permission.","That is a position worth a second look across the table.","The hand proposes; the board records.","A respectable wager on the shape of the next turn.","You have changed the position. The price of the next decision changes with it."]},{"id":"opponentMove","lines":["One card will suffice for this particular arrangement.","I prefer a move that leaves the rest of my hand useful.","The suit opens the door. The piece merely walks through it.","A modest expenditure, with a little interest attached.","I am putting that permission to work.","Consider it a small adjustment to the house accounts.","The card is gone. The consequence remains on the felt.","An army is most persuasive when it can afford its orders.","I have chosen to pay for this possibility.","A simple play. I find simplicity travels well through a complicated hand.","The deck supplied the means. The decision was mine.","I would like that square included in our negotiations.","Let us make the position a little less accommodating.","A little paper, a little wood, and an obligation for you to consider."]},{"id":"playerCapture","lines":["A clean collection. I hope you kept enough hand to manage the proceeds.","You have taken the piece. The card paid only for the privilege.","That was a properly settled account.","You saw the capture beneath the suits. Good.","A small profit on the board. The deck is under no obligation to congratulate you.","I shall mark that in the ledger.","An empty square can be a surprisingly expensive souvenir.","Take it with my compliments. I am studying the space it leaves.","You collect wood with admirable confidence.","Another piece off the felt. Another decision still in your hand.","A capture worth its card, perhaps. We shall see.","You have cashed in that opportunity.","Careful bookkeeping. I appreciate it even across the table.","The piece is yours. The next draw belongs to the shuffle."]},{"id":"opponentCapture","lines":["I believe that piece has reached the end of its credit.","Collected. Let us keep the felt orderly.","A favorable exchange of paper for wood.","I shall take the piece and leave you the arithmetic.","That square came with a small collection fee.","The suit was sufficient. The opportunity was better.","One item removed from your side of the account.","The house appreciates a clearly presented capture.","I find loose pieces make rather poor investments.","Let us close that particular position.","The card authorized it. Your arrangement made it attractive.","A little profit, taken without disturbing the rest of my hand.","That piece will not be requiring another card.","The graveyard takes the paper; I take the opportunity."]},{"id":"playerCheck","lines":["A formal notice to my king. I shall examine the terms.","You have brought the crown into the negotiations.","Check. A persuasive word, provided the hand can support it.","An urgent demand on a very particular suit.","You have found a question the king cannot delegate lightly.","That puts a little pressure on the cards.","A sharp play. The house acknowledges the notice.","You have made the next purchase more important.","A crown can be surprisingly dependent on a scrap of paper.","Your check is entered in the ledger.","Now we discover what the available permissions allow.","The king has received your calling card.","A properly dressed threat. I shall give it the courtesy it deserves.","The board is asking for an answer. I must choose how to pay for it."]},{"id":"opponentCheck","lines":["Your king has received a rather pressing invoice.","Check. Please consult the hand before answering.","I have put a question to the crown.","The cost of standing still has just increased.","Your next authorization deserves particular care.","A royal appointment. The cards will determine who can attend.","Let us see what protection your hand can purchase.","The king appears to be short of comfortable squares.","Check is an invitation to account for your position.","There is a small matter concerning the safety of your crown.","The suit has delivered its message.","You may wish to look beyond the most obvious card.","I have brought the negotiations directly to the king.","The board has made a very specific request of your hand."]},{"id":"exchange","lines":["A change of paper. The position will have to wait.","You are investing a turn in a different possibility.","Even a fine player is allowed to dislike a hand.","The graveyard is happy to keep your previous opinion.","A replacement is a chance, not a guarantee.","You have bought uncertainty at the price of a turn.","An exchange can be the most patient move at the table.","No piece moved, but the account has changed.","The discarded cards are public. Your next intention is not.","You have chosen to negotiate with the deck.","Sometimes the best square is found by changing the hand.","You are giving the shuffle another word in the conversation.","That paper has served its purpose, then.","Let us see whether a new permission suits the position better."]},{"id":"surveil","lines":["A private glance. I shall not ask what you saw.","The top card has had its interview.","Knowledge is useful. Deciding what to do with it is the expensive part.","Not every card deserves to remain at the front of the queue.","The library keeps its order until someone has earned a look.","An informed decision, quietly made.","Some business is properly conducted behind the hand.","The felt hears the discard. It does not hear the thought before it.","One glimpse can change the value of a whole turn.","You have made your arrangement with the top of the deck.","The next draw has been considered, not promised.","A little advance notice. Use it with discretion.","We need not discuss the contents of a private inspection.","Information changes hands more quietly than cards."]},{"id":"retrieve","lines":["An old card has found a new purpose.","The graveyard is not always the end of a useful career.","A Joker spent to recover an earlier possibility.","You have reopened a closed account.","An interesting reclamation. The public record remains public.","There is value in remembering what has already been discarded.","Back into the hand, and back into consideration.","One wild permission exchanged for a very particular one.","The past has agreed to make another appearance.","A careful player reads the graveyard as well as the board.","That card has been given a second appointment.","You have found something worth taking back.","The discard pile occasionally offers better terms than the library.","An old receipt, restored to spending condition."]},{"id":"counter","lines":["I must decline that move. The Joker will cover the refusal.","The house exercises its right to reconsider the position.","A Joker. We shall put the wood back where it was.","That authorization has been spent, but the move will not stand.","An objection, properly paid for.","I had set aside a little insurance for that possibility.","The piece returns. The discarded cards do not.","I am afraid that particular arrangement has been canceled.","A wild card can be a very precise instrument.","The board will resume its previous opinion.","Let us unwind the move without reopening the payment.","I will pay a Joker rather than accept those terms.","That is what a reserve is for.","A courteous refusal, delivered in the proper suit of chaos."]},{"id":"countered","lines":["A Joker against my move. Nicely held in reserve.","The move is withdrawn. Its price is not refunded.","You have made a careful objection.","An expensive permission, used at a persuasive moment.","I shall put the piece back and keep the lesson.","The board has been restored. The hand remembers the difference.","You had kept a little insurance. Sensible.","A wild card, and a very orderly cancellation.","That possibility has been crossed out of the account.","I accept the counter. The table is exact about these things.","You preferred the previous arrangement strongly enough to pay for it.","A useful interruption. Let us see what follows it.","The cards have overruled the wood.","Very well. My expenditure will have to be its own consolation."]},{"id":"allow","lines":["The move stands. The ledger is up to date.","Accepted, then. We may proceed.","The table will keep that arrangement.","No objection. A decision in its own right.","The payment and the position are now settled.","Let us turn to the next hand of possibilities.","The wood stays where the card sent it.","An agreement reached without another discard.","We have our position. The next turn is yours to consider.","The account is closed on that move.","The table recognizes the play.","A quiet acceptance can preserve a valuable reserve.","We shall leave that possibility on the felt.","The transaction is complete."]},{"id":"win","lines":["The king is collected, and the account is settled.","A good hand is useful. A properly played hand is decisive.","The house thanks you for a thoughtful game.","That concludes the royal business of this evening.","The final permission was the one that mattered.","You played your cards. I played the position they purchased.","The deck gave us possibilities. We gave them consequences.","The crown has been paid for in full.","Every discarded card led us to this receipt.","The table has reached a conclusion.","There is no shame in a difficult hand. There is always something to study.","The last entry belongs to the house.","An instructive evening. I would be pleased to deal again.","The pieces are quiet. Shall we put the cards in order?"]},{"id":"lose","lines":["Well played. You knew when the hand was worth more than the habit.","The house concedes. You have earned a look behind its formalities.","You played both the wood and the paper with distinction.","A royal collection, properly authorized. My compliments.","The final account favors you.","I can appreciate a well-played hand from either side of the table.","You found the price of the position, and paid it exactly.","An excellent finish. The house will remember it.","You did not need a perfect hand. You made the hand sufficient.","The king is yours, and so is the evening.","A defeat honestly dealt is a lesson worth keeping.","You have read this table remarkably well.","I shall concede the game without disputing the craftsmanship.","The cards are gathered. Your victory remains on the record."]}],
+  "dealerDialogueFallback": [{"id":"dealer","leads":["Between deals,","A thought from the house:","Across the green felt,","For the record,","If we count carefully,","Under the brass lamps,","At a patient table,","With the deck in order,","Before the next discard,","In a quiet moment,","For a careful player,","Across the table,","As the cards remind us,","Among the possibilities,","In the house ledger,","While the hand remains private,"],"thoughts":["a suit is a permission, not a promise.","the best card is the one the position can use.","an unused option still has value.","a turn is a currency of its own.","every discarded card changes the public record.","a strong piece can wait behind a weak hand.","certainty is rarely included in the shuffle.","a small permission can carry a large consequence.","the graveyard deserves a careful reader.","a rank matters when you choose how to spend it.","the board and the hand need not agree at first.","good accounting begins before the card is spent.","a crown still needs the right authorization.","patience can preserve an expensive suit.","the library makes no personal commitments.","a private hand deserves a private thought.","the cost of a move is easier to see than its price.","a useful reserve need not announce itself.","an exchange can alter a position without touching the wood.","the Joker is more persuasive before it is spent.","a safe king makes an excellent foundation.","one should count options before counting profits.","the next draw is an invitation, not a rescue.","a quiet card can finance a loud decision.","the felt is an honest witness to a complicated bargain.","an empty square may be part of a larger account.","there is no rebate for a poorly chosen permission.","a good player notices which possibilities remain.","the deck is shared, but the decisions are personal.","an opportunity can be affordable and still be unwise.","the value of a hand changes with the board.","a careful refusal can be the strongest play.","the public cards can tell a useful story.","a king has no authority over a badly managed hand.","there is room for elegance in a difficult bargain.","the last card spent is not always the most important one."]}],
+  "dealer": [{"id":"dealer","name":"The Dealer","password":"deal","intro":"A good player knows how to play his pieces. A great player knows how to play his hand.","win":"The house remembers a careful hand. You have earned a place at this table.","lose":"Every hand tells a story. Shall we deal another?","art":"art/dealer-parlor.png","customCode":"r0y@l-f1u5h","customCodeVersion":"royal-flush-1"}],
+  "kingsHandSettings": [{"id":"shared-deck","handSize":5,"enemyMoveCost":2,"friendlyMoveCost":1,"exchangeThreshold":10,"jokers":2,"aiMs":6700,"blitzAiMs":4700,"bulletAiMs":2700,"customAiMs":2400,"maxDepth":12}],
+  "kingsHandSuits": [{"id":"hearts","glyph":"♥","color":"w","pawn":false},{"id":"diamonds","glyph":"♦","color":"w","pawn":true},{"id":"spades","glyph":"♠","color":"b","pawn":false},{"id":"clubs","glyph":"♣","color":"b","pawn":true}],
+  "kingsHandRanks": [{"id":"2","label":"2","value":2,"exchange":"draw"},{"id":"3","label":"3","value":3,"exchange":"draw"},{"id":"4","label":"4","value":4,"exchange":"draw"},{"id":"5","label":"5","value":5,"exchange":"draw"},{"id":"6","label":"6","value":6,"exchange":"draw"},{"id":"7","label":"7","value":7,"exchange":"draw"},{"id":"8","label":"8","value":8,"exchange":"draw"},{"id":"9","label":"9","value":9,"exchange":"draw"},{"id":"10","label":"10","value":10,"exchange":"draw"},{"id":"11","label":"J","value":11,"exchange":"draw-surveil"},{"id":"12","label":"Q","value":12,"exchange":"draw-surveil"},{"id":"13","label":"K","value":13,"exchange":"surveil-draw"},{"id":"14","label":"A","value":14,"exchange":"surveil-draw"}],
   "titlePropMovement": [{"id":"magnifier","minX":-9,"maxX":109,"minY":-8,"maxY":108}],
   "titleMagnifier": [{"id":"magnifier","lensX":0.295,"lensY":0.285,"lensRX":0.245,"lensRY":0.25,"zoom":2.2,"fps":30}],
   "titleWatchMotion": [{"id":"watch","centerX":0.4,"centerY":0.63,"radiusX":0.255,"radiusY":0.16,"tickMs":1000}],

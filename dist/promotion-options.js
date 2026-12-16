@@ -1,5 +1,5 @@
 import {filterPromotionTypes,initialPromotions} from './custom-rules.js';
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 export function cleanPromotionOptions(input,sheets){return Array.isArray(input)?filterPromotionTypes([...new Set(input)].filter(id=>id!=='v'&&sheets.pieces.some(p=>p.id===id)),sheets.pieces):null;}
 export function setupPromotions(setup,board,sheets){return cleanPromotionOptions(setup.promotionTypes,sheets)??initialPromotions(board,sheets.pieces);}
 export function mountPromotionOptions(parent,sheets,setup,board,onChange){

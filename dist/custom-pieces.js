@@ -1,5 +1,5 @@
 import {BASE_TYPES} from './piece-traits.js';
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 export const CUSTOM_KEY='chesshire-custom-pieces-v1';
 export function cleanCustomPieces(rows){return Array.from({length:3},(_,slot)=>{const row=rows?.[slot];if(!row)return null;const offsets=[...new Map((Array.isArray(row.offsets)?row.offsets:[]).filter(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isInteger)&&v.some(Boolean)&&v.every(n=>Math.abs(n)<=7)).map(v=>[v.join(','),[...v]])).values()];return {id:'custom-'+(slot+1),name:String(row.name||'Custom '+(slot+1)).trim().slice(0,24)||'Custom '+(slot+1),parts:Array.isArray(row.parts)&&row.parts.length===2&&row.parts.every(t=>BASE_TYPES.includes(t))?[...row.parts]:null,visual:['dragon','werewolf','mermaid'].includes(row.visual)?row.visual:'dragon',offsets};});}
 export function customDefinitions(rows){return cleanCustomPieces(rows).filter(Boolean).map(p=>({...p,symbol:'◆',value:p.parts?p.parts.reduce((v,t)=>v+({p:100,n:320,b:330,r:500,q:900,k:20000,g:160,a:180,s:220,c:130,h:450,d:150,j:300}[t]||100),0):Math.max(100,p.offsets.length*45),unlock:99,movement:p.parts?'fusion':'custom',ability:p.parts?'combined':'none'}));}

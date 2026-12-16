@@ -1,11 +1,11 @@
-import {mountPromotionOptions} from './promotion-options.js?v=signature-promotions-2';
+import {mountPromotionOptions} from './promotion-options.js?v=dealer-kings-hand-1';
 import {customPalette,pieceColorPicker} from './piece-colors.js';
 import {withVoidPiece,isVoid} from './void-piece.js';
 import {mountBoardColors,paintBoardColors} from './board-colors.js';
-import {loadCustomPieces,withCustomPieces,mountCustomPieceLibrary} from './custom-pieces.js';
+import {loadCustomPieces,withCustomPieces,mountCustomPieceLibrary} from './custom-pieces.js?v=dealer-kings-hand-1';
 import {customCharacters} from './match-sides.js?v=signature-promotions-2';
-import {sandboxPreset,normalizeSandbox,signaturePreset} from './sandbox.js?v=signature-promotions-2';
-import {pieceMarkup} from './piece-art.js';
+import {sandboxPreset,normalizeSandbox,signaturePreset} from './sandbox.js?v=dealer-kings-hand-1';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 export function mountSandboxEditor({body,sheets,setup,state,onDifficulty,onTimeMode,onStart,onCancel,onSave,onPlayerCount}){
  sheets=withVoidPiece(withCustomPieces(sheets,loadCustomPieces()));setup={...setup,customPieces:loadCustomPieces()};let model=normalizeSandbox(setup,sheets),brush='p',color='w',plane=0;if(!state?.voidUnlocked)for(const board of [model.board,model.mirror])board.forEach((p,i)=>{if(isVoid(p))board[i]=null;});const paletteFor=c=>model.customPieceColors[c]?customPalette(model.customPieceColors[c]):sheets.customPiecePalettes.find(p=>p.id===model.pieceColors[c]);const defs=Object.fromEntries(sheets.pieces.map(d=>[d.id,d]));const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e;},button=(text,fn,parent,cls='')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;parent.append(b);return b;},select=(label,rows,value,fn,parent)=>{const l=el('label','',label),s=el('select');s.setAttribute('aria-label',label);for(const [v,name]of rows){const o=el('option','',name);o.value=v;s.append(o);}s.value=value;s.onchange=()=>{fn(s.value);onSave(model);};l.append(s);parent.append(l);};
  function render(){body.replaceChildren();const shell=el('div','sandbox-editor'),tools=el('div','sandbox-tools'),boardArea=el('section','sandbox-board-area');body.append(shell);shell.append(boardArea,tools);boardArea.append(el('p','','Choose a piece, then click any square to place it. Use Erase to clear squares.'));

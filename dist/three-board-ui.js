@@ -2,7 +2,7 @@ import {isHillSquare} from './custom-rules.js';
 import {seatPalette} from './piece-colors.js';
 import {normalizeBoardColors} from './board-colors.js';
 import {threePolygon,threeCenter,threeCell,threePieceFrame} from './three-board.js';
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 let serial=0;
 const ns='http://www.w3.org/2000/svg',svg=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
 export function paintThreeBoard(parent,game,sheets,{orientation=game.turn,plane=0,selected=-1,moves=[],onSquare=()=>{},editor=false,reveal=false}={}){

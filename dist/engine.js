@@ -2,7 +2,7 @@ import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeplo
 import {promoteTo,hillSquares,filterPromotionTypes} from './custom-rules.js';
 import {isVoid,voidMoves,applyVoid} from './void-piece.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
-import {customOffsets} from './custom-pieces.js';
+import {customOffsets} from './custom-pieces.js?v=dealer-kings-hand-1';
 import {checkersBoard,checkersKey} from './delver-ai.js';
 import {orthodoxKey,orthodoxDraw} from './orthodox-draws.js';
 import {checkerPiece,checkerThreat,checkerMoves,mandatoryCheckers} from './checker-rules.js';

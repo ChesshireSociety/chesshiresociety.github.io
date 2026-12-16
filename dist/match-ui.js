@@ -1,8 +1,8 @@
 import {checkersBoard,evaluateCheckers} from './delver-ai.js';
 import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=signature-promotions-2';
-import {drawResident} from './hd-lodge-art.js?v=signature-promotions-2';
+import {drawResident} from './hd-lodge-art.js?v=dealer-kings-hand-1';
 import {evaluatePosition} from './hatter-ai.js?v=signature-promotions-2';
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 export function positionEstimate(game){
   const terminal=game.result;const cp=terminal?(terminal.winner===playerSide(game)?100000:-100000):game.checkersOnly?evaluateCheckers(checkersBoard(game),{manValue:100,kingValue:185,centerWeight:3,advanceWeight:4,backRankWeight:9,kingCenterWeight:4})*(playerSide(game)==='w'?1:-1):Math.round(evaluatePosition(game,playerSide(game))*1000)/1000;
   const value=Math.max(-10,Math.min(10,cp/100));const text=terminal?(terminal.winner==='w'?'1–0':'0–1'):Math.abs(cp)<5?'0.0':(cp>0?'+':'−')+Math.abs(cp/100).toFixed(1);

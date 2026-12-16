@@ -1,11 +1,11 @@
 import {matchResultNotice,mountResultNotice} from './match-result-notice.js?v=portrait-results-1';
 import {mountLiveMoves} from './live-moves.js';
-import {sandboxRules} from './sandbox.js?v=signature-promotions-2';
+import {sandboxRules} from './sandbox.js?v=dealer-kings-hand-1';
 import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
 import {currentCommentary} from './match-commentary.js?v=signature-promotions-2';
-import {drawResident} from './hd-lodge-art.js?v=signature-promotions-2';
+import {drawResident} from './hd-lodge-art.js?v=dealer-kings-hand-1';
 import {playerSide,opponentSide,sidePalette} from './match-sides.js?v=signature-promotions-2';
-import {pieceMarkup} from './piece-art.js';
+import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const button=(text,action,parent,cls='')=>{const el=element('button',cls,text);el.onclick=action;parent.append(el);return el;};
 const squareName=i=>'abcdefgh'[i%8]+(8-(i>>3));

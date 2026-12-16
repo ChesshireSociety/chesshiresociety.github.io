@@ -1,0 +1,1 @@
+export function showsStun(game,piece){if(!piece)return false;const due=game.hasVariant?.('dice')?piece.stunTurn:piece.stun,current=game.hasVariant?.('dice')?game.turnNumber:game.ply;return Number.isFinite(due)&&due>=0&&due>=current;}
