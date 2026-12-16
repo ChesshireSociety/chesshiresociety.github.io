@@ -9,3 +9,5 @@
 .sandbox-editor>.dealer-code,.multi-editor>.dealer-code{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid #987d4c;padding:16px}.dealer-code label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.dealer-code input{max-width:260px}.dealer-code [role="status"]:empty{display:none}
 
 .sandbox-variants .locked-mode>span,.multi-variants .locked-mode>span{text-decoration:line-through;opacity:.6}.locked-mode{cursor:not-allowed}
+
+.dealer-dice{margin:10px 0 4px;text-align:center}.dealer-turn-actions{margin:4px 0 10px;text-align:center;font-size:13px}

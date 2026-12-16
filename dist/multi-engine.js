@@ -1,4 +1,4 @@
-import {initMultiHand,multiHandMoves,multiHandPlay} from './multi-hand.js?v=kings-hand-combined-2';
+import {initMultiHand,multiHandMoves,multiHandPlay} from './multi-hand.js?v=dice-control-safety-1';
 import {setupPromotions,cleanPromotionOptions} from './promotion-options.js?v=dealer-kings-hand-1';
 import {validHex} from './piece-colors.js';
 import {initialPromotions,promoteTo,filterPromotionTypes} from './custom-rules.js';

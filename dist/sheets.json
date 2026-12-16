@@ -68200,7 +68200,7 @@
   ],
   "clientRelease": [
     {
-      "id": "kings-hand-combined-2",
+      "id": "dice-control-safety-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68774,6 +68774,17 @@
       "actionOrder": "either",
       "counterConsumesAttempt": true,
       "skipUnavailableActions": true
+    }
+  ],
+  "kingsHandControlRules": [
+    {
+      "id": "controlled-opponent",
+      "respectMovementRules": true,
+      "protectControlledKing": true,
+      "protectActingKing": "normal-mode-rules",
+      "protectCastleTransit": true,
+      "appliesWithDice": true,
+      "appliesWithFog": true
     }
   ]
 }
