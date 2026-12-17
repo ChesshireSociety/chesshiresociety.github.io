@@ -1596,6 +1596,18 @@
       "credit": "User-provided recording",
       "phase": "pavlov",
       "gain": 0.7
+    },
+    {
+      "id": "dealer-dusty-saloon",
+      "title": "Dusty Saloon Night",
+      "file": "audio/dusty-saloon-night.mp3",
+      "defaultVolume": 0.12,
+      "loop": true,
+      "room": "match-only",
+      "match": "dealer",
+      "credit": "User-provided recording",
+      "phase": "dealer",
+      "gain": 0.7
     }
   ],
   "challengeRules": [
@@ -2323,6 +2335,12 @@
       "col": 0,
       "row": 0,
       "frames": 3
+    },
+    {
+      "id": "dealer",
+      "col": 0,
+      "row": 0,
+      "frames": 1
     }
   ],
   "spriteMotion": [
@@ -4880,6 +4898,17 @@
       "row": 0,
       "frames": 3,
       "design": "Schrödinger, a boy black kitten with a white chest and green eyes, sitting still with a three-frame gently wagging tail. Original chunky pixel art.",
+      "fixedCell": true
+    },
+    {
+      "id": "dealer",
+      "file": "art/dealer-cowboy-v1.png",
+      "cols": 1,
+      "rows": 1,
+      "col": 0,
+      "row": 0,
+      "frames": 1,
+      "design": "The Dealer as a moustached cowboy in the original chunky pixel-art portrait style.",
       "fixedCell": true
     }
   ],
@@ -67083,7 +67112,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": 0
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "hatter",
@@ -67100,7 +67133,11 @@
       "blinkMs": 2800,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": -1
+      "mouthOffsetX": -1,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "cinder",
@@ -67117,7 +67154,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": 0
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "vesper",
@@ -67134,7 +67175,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": -2
+      "mouthOffsetX": -2,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "orrin",
@@ -67151,7 +67196,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": 4
+      "mouthOffsetX": 4,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "aurelia",
@@ -67168,7 +67217,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": -2
+      "mouthOffsetX": -2,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "bastion",
@@ -67185,7 +67238,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": 0
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "nix",
@@ -67202,7 +67259,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": -1
+      "mouthOffsetX": -1,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "oriel",
@@ -67219,7 +67280,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": 0
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "ravel",
@@ -67236,7 +67301,11 @@
       "blinkMs": 3400,
       "talkMs": 110,
       "cropY": 0,
-      "mouthOffsetX": -1
+      "mouthOffsetX": -1,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "mittens",
@@ -67253,7 +67322,11 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 5,
-      "mouthOffsetX": -3
+      "mouthOffsetX": -3,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
     },
     {
       "id": "delver",
@@ -67270,7 +67343,32 @@
       "blinkMs": 4200,
       "talkMs": 110,
       "cropY": 10,
-      "mouthOffsetX": 0
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 0,
+      "eyeOffsetYRight": 0
+    },
+    {
+      "id": "dealer",
+      "cropHeight": 49,
+      "faceX": 0.47,
+      "mouthY": 36,
+      "eyeY": 28,
+      "expression": "talk",
+      "mouthColor": "#3a211b",
+      "cropX": 0,
+      "cropWidth": 48,
+      "mouthWidth": 3,
+      "eyeSpan": 8,
+      "blinkMs": 4200,
+      "talkMs": 110,
+      "cropY": 4,
+      "mouthOffsetX": 0,
+      "eyeOffsetXLeft": 0,
+      "eyeOffsetXRight": 0,
+      "eyeOffsetYLeft": 2,
+      "eyeOffsetYRight": 0
     }
   ],
   "maverickDialogue": [
@@ -67439,6 +67537,32 @@
       "win": "What a lovely game! You gave me so much to think about.",
       "lose": "You did it! That was brilliant. I am so proud of you!",
       "rematch": "Another game with you? This is the best day!",
+      "alwaysLegendary": true
+    },
+    {
+      "id": "dealer",
+      "name": "The Dealer",
+      "stage": 0,
+      "reward": "none",
+      "room": "The Dealer’s table",
+      "epithet": "The house plays its hand",
+      "color": "#987343",
+      "light": "#e1bd7b",
+      "dark": "#463020",
+      "appearance": "dealer",
+      "style": "confident frontier card-sharp and patient calculation",
+      "kingPressure": 1.5,
+      "development": 1.3,
+      "pawnAdvance": 1,
+      "safety": 1.6,
+      "mobility": 1.3,
+      "exchange": 1.1,
+      "specialty": "q",
+      "opening": "A good player knows how to play his pieces. A great player knows how to play his hand.",
+      "thinking": "Let me see what this hand is holding.",
+      "win": "The house remembers a careful hand. You have earned a place at this table.",
+      "lose": "Every hand tells a story. Shall we deal another?",
+      "rematch": "Another hand, partner?",
       "alwaysLegendary": true
     }
   ],
@@ -68200,7 +68324,7 @@
   ],
   "clientRelease": [
     {
-      "id": "kings-hand-visit-code-1",
+      "id": "dealer-cowboy-sidebar-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],

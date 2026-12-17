@@ -1,8 +1,8 @@
 export const MUSIC_VOLUME_KEY='chesshire-music-volume';
 export function musicContextAllowed({room,atTable,opponent,transforming=false,saveSuspended=false}){
-  return !transforming&&!saveSuspended&&((room==='hall'&&(!atTable||['meridian','hatter','mittens','delver'].includes(opponent)))||(['cinder','vesper','aurelia','orrin','ravel','oriel','nix','bastion'].includes(room)&&(!atTable||opponent===room)));
+  return !transforming&&!saveSuspended&&((atTable&&opponent==='dealer')||(room==='hall'&&(!atTable||['meridian','hatter','mittens','delver'].includes(opponent)))||(['cinder','vesper','aurelia','orrin','ravel','oriel','nix','bastion'].includes(room)&&(!atTable||opponent===room)));
 }
-export function musicTrackForContext(rows,context){return rows.find(row=>row.phase===(context.atTable&&context.opponent==='delver'&&context.matchActive!==false?'pavlov':context.atTable&&context.opponent==='mittens'&&context.matchActive!==false?'maverick':context.room==='cinder'?'knight':context.room==='vesper'?'bishop':context.room==='aurelia'?'queen':context.room==='orrin'?'rook':context.room==='ravel'?'bard':context.room==='oriel'?'sorcerer':context.room==='nix'?'assassin':context.room==='bastion'?'guard':context.meridianDefeated?'hatter':'meridian'))||rows[0];}
+export function musicTrackForContext(rows,context){return rows.find(row=>row.phase===(context.atTable&&context.opponent==='dealer'?'dealer':context.atTable&&context.opponent==='delver'&&context.matchActive!==false?'pavlov':context.atTable&&context.opponent==='mittens'&&context.matchActive!==false?'maverick':context.room==='cinder'?'knight':context.room==='vesper'?'bishop':context.room==='aurelia'?'queen':context.room==='orrin'?'rook':context.room==='ravel'?'bard':context.room==='oriel'?'sorcerer':context.room==='nix'?'assassin':context.room==='bastion'?'guard':context.meridianDefeated?'hatter':'meridian'))||rows[0];}
 export class LobbyMusic {
   constructor(rows,storage=localStorage){
     this.rows=Array.isArray(rows)?rows:[rows];const row=this.rows[0];this.track=row;this.generation=0;this.ducked=false;this.duckTimer=null;

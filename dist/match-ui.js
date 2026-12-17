@@ -1,6 +1,6 @@
 import {checkersBoard,evaluateCheckers} from './delver-ai.js';
 import {playerSide,opponentSide,sidePalette,sideName} from './match-sides.js?v=signature-promotions-2';
-import {drawResident} from './hd-lodge-art.js?v=dealer-kings-hand-1';
+import {drawResident} from './hd-lodge-art.js?v=dealer-cowboy-sidebar-1';
 import {evaluatePosition} from './hatter-ai.js?v=signature-promotions-2';
 import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 export function positionEstimate(game){

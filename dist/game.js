@@ -1,4 +1,4 @@
-import {mountKingsHand} from './kings-hand-ui.js?v=kings-hand-visit-code-1';
+import {mountKingsHand} from './kings-hand-ui.js?v=dealer-cowboy-sidebar-1';
 import {hasKingsHandAccess} from './kings-hand.js?v=kings-hand-visit-code-1';
 import {showsStun} from './stun-visual.js?v=dealer-kings-hand-1';
 import {takeRoomIntroduction} from './room-introductions.js?v=room-introductions-1';
@@ -17,7 +17,7 @@ import {rollCatVisit} from './great-old-one.js';
 import {createDelverChallenge} from './delver-challenge.js?v=dealer-kings-hand-1';
 import {createMittensChallenge} from './mittens-challenge.js?v=dealer-kings-hand-1';
 import {MultiGame} from './multi-engine.js?v=dice-control-safety-1';
-import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=kings-hand-visit-code-1';
+import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=dealer-cowboy-sidebar-1';
 import {rememberOpponentMove,prepareOpponentTrail,opponentTrailClass} from './opponent-move-trail.js?v=signature-promotions-2';
 import {chooseCharacterOpening} from './character-openings.js?v=signature-promotions-2';
 import {nextResidentConversation} from './resident-conversations.js';
@@ -31,27 +31,27 @@ import {gameGrades} from './review-grades.js';
 import {mountChessInteractions} from './chess-interactions.js';
 import {ensureHistory,recordMove,recordPass,reviewRecord} from './match-history.js?v=dealer-kings-hand-1';
 import {ReviewService,reviewReady} from './review-service.js?v=dealer-kings-hand-1';
-import {mountGameReview} from './game-review-ui.js?v=dealer-kings-hand-1';
+import {mountGameReview} from './game-review-ui.js?v=dealer-cowboy-sidebar-1';
 import {StockfishBridge,stockfishCompatible,stockfishProjection} from './stockfish-bridge.js?v=campaign-reserves-1';
 import {moveCommentary,maverickDialogue,catLine} from './match-commentary.js?v=dealer-kings-hand-1';
 import {mountSpeechBubble} from './speech-bubble.js?v=cat-dialogue-dismiss-1';
 import {timeControl,startRun,changeDifficulty,changeTimeControl,addRunTime,completeRun,formatRunTime,Leaderboard} from './playthrough.js';
-import {mountMatchWorkspace} from './match-workspace.js?v=dice-control-safety-1';
+import {mountMatchWorkspace} from './match-workspace.js?v=dealer-cowboy-sidebar-1';
 import {DialogueTyper} from './dialogue.js';
 import {playerSide,opponentSide,boardIndices,sidePalette,sideName,characterById,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-2';
 import {tickClock,pauseClock,resumeClock,formatClock,computerThinkTime,chargeComputerThink,awardClockIncrement} from './match-clock.js?v=dealer-kings-hand-1';
 import {animateComputerMove} from './move-animation.js?v=dealer-kings-hand-1';
 import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
-import {LobbyMusic} from './music.js';
+import {LobbyMusic} from './music.js?v=dealer-cowboy-sidebar-1';
 import {SaveSlots,snapshotMatch,restoreMatch} from './save-slots.js?v=dealer-kings-hand-1';
 import {normalizeProgress,freshProgress,resident,createEncounter,resolveEncounter,hostMissingPieces,lossDoor,exitLostChamber,opponentProfile,encounterProfile,runtimeSearchProfile,challengeDifficulty,worldObjects,worldBlocked,visibleDoors,canOpenDoor,PIECE_ORDER} from './campaign.js?v=dealer-kings-hand-1';
-import {drawLodge,drawResident,preloadLodgeArt} from './hd-lodge-art.js?v=dealer-kings-hand-1';
-import {evaluationElement,playerStrip} from './match-ui.js?v=dealer-kings-hand-1';
+import {drawLodge,drawResident,preloadLodgeArt} from './hd-lodge-art.js?v=dealer-cowboy-sidebar-1';
+import {evaluationElement,playerStrip} from './match-ui.js?v=dealer-cowboy-sidebar-1';
 import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 import {Chesshire} from './engine.js?v=dealer-kings-hand-1';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=kings-hand-visit-code-1').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=dealer-cowboy-sidebar-1').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
@@ -73,7 +73,7 @@ try{sound=localStorage.getItem('chesshire-sound')!=='off';}catch{}
 const sfx=new CabinAudio(sound);
 const music=new LobbyMusic(sheets.music);music.setMuted(!sound);
 const playSound=sfx.play.bind(sfx);sfx.play=kind=>{if(sound)music.duck();playSound(kind);};
-function syncMusic(){music.setContext({room:state.room,atTable:tableSession,opponent:match?.opponent.id,matchActive:!match?.result,meridianDefeated:state.meridianDefeated&&!state.hatterDefeated,transforming,saveSuspended});}
+function syncMusic(){const dealerActive=dealerTable?.isDealer;music.setContext({room:state.room,atTable:!!dealerActive||tableSession,opponent:dealerActive?'dealer':match?.opponent.id,matchActive:dealerActive?!dealerTable.game.result:!match?.result,meridianDefeated:state.meridianDefeated&&!state.hatterDefeated,transforming,saveSuspended});}
 let motion;let runAnchor=performance.now();
 function accountRunTime(){const now=performance.now();if(!saveSuspended&&!document.hidden)addRunTime(state,now-runAnchor);runAnchor=now;}
 function setDifficulty(value){accountRunTime();changeDifficulty(state,value);}
@@ -89,8 +89,8 @@ const speeches=Object.fromEntries(sheets.pieceDescriptions.map(row=>[row.id,row.
 function save(){voidAccess.apply(state);accountRunTime();if(saveSuspended){$('saved').textContent='CHOOSE A SAVE SLOT';return false;}try{slotStore.saveCurrent(state,snapshotMatch(match));$('saved').textContent='SAVED · '+slotStore.current.name.toUpperCase();return true;}catch{$('saved').textContent='SAVE UNAVAILABLE';return false;}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3600);}
 function tone(f=330,d=.12){sfx.note(f,d);}
-function open(title,type='LODGE MYSTERY'){if(dealerTable){dealerTable.dispose();dealerTable=null;}document.querySelector('.modal-card').classList.remove('dealer-window');workspaceUI?.disconnect();workspaceUI=null;document.querySelector('.modal-card').classList.remove('match-workspace','information-open','compact-workspace','sandbox-window','multi-window','schrodinger-table');document.body.classList.remove('match-open');if(type!=='THE CHESS TABLE')pauseMatchClock();cancelHatter();if(!dialogOpen)lastFocus=document.activeElement;motion?.clear();dialogOpen=true;document.querySelector('.modal-card').classList.toggle('chess-table',type==='THE CHESS TABLE');if(type!=='THE CHESS TABLE')document.querySelector('.modal-card').classList.remove('alice-table');$('modalTitle').textContent=title;$('modalType').textContent=type;$('modalBody').replaceChildren();$('modal').classList.remove('hidden');document.querySelector('.modal-card').scrollTop=0;$('closeModal').focus();}
-function close(){if(dealerTable){dealerTable.dispose();dealerTable=null;}document.querySelector('.modal-card').classList.remove('dealer-window');if(saveSuspended||!state.difficulty)return;reviews.pause(false);pauseMatchClock();workspaceUI?.disconnect();workspaceUI=null;const rejected=exitLostChamber(sheets,state,match);if(rejected){match=null;selected=-1;motion.reset(state.pos);update();narrate(resident(sheets,state).rematch);toast(rejected.doorName+' trial lost. Solve its door puzzle to try again.');}document.body.classList.remove('match-open');save();sfx.play('ui');dialogOpen=false;tableSession=false;syncMusic();clearTimeout(aiTimer);cancelHatter();$('modal').classList.add('hidden');if(lastFocus?.isConnected)lastFocus.focus();else canvas.focus();}
+function open(title,type='LODGE MYSTERY'){if(dealerTable){dealerTable.dispose();dealerTable=null;syncMusic();}document.querySelector('.modal-card').classList.remove('dealer-window');workspaceUI?.disconnect();workspaceUI=null;document.querySelector('.modal-card').classList.remove('match-workspace','information-open','compact-workspace','sandbox-window','multi-window','schrodinger-table');document.body.classList.remove('match-open');if(type!=='THE CHESS TABLE')pauseMatchClock();cancelHatter();if(!dialogOpen)lastFocus=document.activeElement;motion?.clear();dialogOpen=true;document.querySelector('.modal-card').classList.toggle('chess-table',type==='THE CHESS TABLE');if(type!=='THE CHESS TABLE')document.querySelector('.modal-card').classList.remove('alice-table');$('modalTitle').textContent=title;$('modalType').textContent=type;$('modalBody').replaceChildren();$('modal').classList.remove('hidden');document.querySelector('.modal-card').scrollTop=0;$('closeModal').focus();}
+function close(){if(dealerTable){dealerTable.dispose();dealerTable=null;syncMusic();}document.querySelector('.modal-card').classList.remove('dealer-window');if(saveSuspended||!state.difficulty)return;reviews.pause(false);pauseMatchClock();workspaceUI?.disconnect();workspaceUI=null;const rejected=exitLostChamber(sheets,state,match);if(rejected){match=null;selected=-1;motion.reset(state.pos);update();narrate(resident(sheets,state).rematch);toast(rejected.doorName+' trial lost. Solve its door puzzle to try again.');}document.body.classList.remove('match-open');save();sfx.play('ui');dialogOpen=false;tableSession=false;syncMusic();clearTimeout(aiTimer);cancelHatter();$('modal').classList.add('hidden');if(lastFocus?.isConnected)lastFocus.focus();else canvas.focus();}
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close();};
 function p(text,parent=$('modalBody'),cls=''){const e=document.createElement('p');e.textContent=text;e.className=cls;parent.append(e);return e;}
 function button(text,fn,parent=$('modalBody'),cls=''){const e=document.createElement('button');e.textContent=text;e.className=cls;e.onclick=()=>{sfx.play('ui');fn();};parent.append(e);return e;}
@@ -338,5 +338,5 @@ export function enterFreePlay(){const existing=slotStore.bank.slots.find(s=>s.da
 
 export function enterHatterBattle(){const cfg=sheets.hatterShortcut[0],existing=slotStore.bank.slots.find(s=>s.data?.progress.hatterBattleShortcut);if(existing){slotStore.activate(existing.id);applyLoadedSlot({progress:hatterShortcutProgress(sheets,existing.data.progress),match:null});}else{const allocation=slotStore.createNew(undefined,hatterShortcutProgress(sheets));slotStore.renameCurrent(cfg.saveName);applyLoadedSlot(slotStore.current.data);if(allocation.replaced)toast('Replaced '+allocation.replaced+', the least recently reopened save.');}newMatch();board();}
 
-function openKingsHand(setup=null){if(setup&&!hasKingsHandAccess(state,sheets.dealer[0])){toast('This table is locked.');return;}cancelHatter();tableSession=false;open(setup?'King’s Hand':'The Dealer','KING’S HAND');document.querySelector('.modal-card').classList.add('dealer-window');dealerTable=mountKingsHand({body:$('modalBody'),sheets,progress:state,setup,session:setup?null:state.dealerSession?.result?null:state.dealerSession,stockfish,sound:sfx,typer,onChange:session=>{if(!setup)state.dealerSession=session;save();},onWin:()=>{state.dealerDefeated=true;save();},onExit:()=>{dealerTable=null;close();}});}
+function openKingsHand(setup=null){if(setup&&!hasKingsHandAccess(state,sheets.dealer[0])){toast('This table is locked.');return;}cancelHatter();tableSession=false;open(setup?'Custom match':'The Dealer',setup?'THE CHESS TABLE':'THE DEALER');document.querySelector('.modal-card').classList.add('dealer-window');dealerTable=mountKingsHand({body:$('modalBody'),sheets,progress:state,setup,session:setup?null:state.dealerSession?.result?null:state.dealerSession,stockfish,sound:sfx,typer,onChange:session=>{if(!setup)state.dealerSession=session;save();},onWin:()=>{state.dealerDefeated=true;save();},onExit:()=>{dealerTable=null;close();}});syncMusic();}
 export function enterDealerChallenge(){const data=slotStore.current.data;if(data?.progress)applyLoadedSlot(data);else{const progress=normalizeProgress({...freshProgress(sheets),difficulty:'adept',timeMode:'untimed'},sheets);slotStore.createNew(undefined,progress);applyLoadedSlot(slotStore.current.data);}openKingsHand();}

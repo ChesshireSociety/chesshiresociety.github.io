@@ -13,7 +13,7 @@ import {paintThreeBoard} from './three-board-ui.js?v=dealer-kings-hand-1';
 import {MultiGame,makeMultiSetup,normalizeMultiSetup,boardMask,displayOrder} from './multi-engine.js?v=dice-control-safety-1';
 import {customCharacters,characterById} from './match-sides.js?v=signature-promotions-2';
 import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
-import {drawResident} from './hd-lodge-art.js?v=dealer-kings-hand-1';
+import {drawResident} from './hd-lodge-art.js?v=dealer-cowboy-sidebar-1';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const button=(name,fn,parent,cls='')=>{const b=el('button',cls,name);b.type='button';b.onclick=fn;parent.append(b);return b;};
