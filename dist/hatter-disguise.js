@@ -1,5 +1,5 @@
 import {isHatterBoss,hatterIllusionActive} from './hatter-reveals.js?v=signature-promotions-2';
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=territory-trapdoor-1';
 import {playerSide,opponentSide} from './match-sides.js?v=signature-promotions-2';
 const slot=(g,p)=>p.plane?g.mirror[p.index]:g.board[p.index];
 const active=(g,cfg)=>!!cfg&&(!isHatterBoss(g)||hatterIllusionActive(g,'disguise'))&&(g.sandbox?hasVariant(g,'hatter'):g.opponent?.id===cfg.opponent)&&!g.result&&(!cfg.playerTurnOnly||g.turn===playerSide(g));

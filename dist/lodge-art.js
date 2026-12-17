@@ -1,4 +1,4 @@
-import {resident,visibleDoors,canOpenDoor} from './campaign.js?v=dealer-kings-hand-1';
+import {resident,visibleDoors,canOpenDoor} from './campaign.js?v=territory-trapdoor-1';
 import {drawHatter} from './hatter-art.js';
 export function drawResident(ctx,c,x,y,scale=1){
   if(c.appearance==='hatter'){drawHatter(ctx,x,y,scale);return;}

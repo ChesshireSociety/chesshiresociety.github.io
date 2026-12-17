@@ -1,7 +1,7 @@
 import {hatterTableSprite} from './hatter-board.js?v=signature-promotions-2';
-import {sceneDepthLayers} from './scene-depth.js?v=dealer-kings-hand-1';
+import {sceneDepthLayers} from './scene-depth.js?v=territory-trapdoor-1';
 import {lightingForState,sampleLights,shadowFromLights,paintRoomLighting,paintFlames} from './room-lighting.js';
-import {resident} from './campaign.js?v=dealer-kings-hand-1';
+import {resident} from './campaign.js?v=territory-trapdoor-1';
 import {idlePose,groundPosition} from './sprite-motion.js';
 const objectSilhouettes=new WeakMap();
 let art=null,loading=null,lastFacing='south',portraitFrame=null;const portraits=new Map();

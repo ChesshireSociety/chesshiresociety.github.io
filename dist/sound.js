@@ -13,6 +13,7 @@ export function scheduleEffect(ctx,out,kind,time=ctx.currentTime){
     case 'place':noise(ctx,out,time,.065,.07,700);note(ctx,out,time,145,.08,.025,'triangle',80);break;
     case 'boot':[262,330,392,523,659].forEach((f,i)=>note(ctx,out,time+i*.12,f,.28,.035,'sine'));note(ctx,out,time+.55,784,.4,.03,'sine');noise(ctx,out,time,.15,.025,1200);break;
     case 'step':noise(ctx,out,time,.065,.12,460);note(ctx,out,time,95,.065,.035,'sine',58);break;
+    case 'trapdoor':noise(ctx,out,time,.5,.14,420);note(ctx,out,time,105,.42,.075,'sawtooth',32);for(let i=0;i<4;i++){noise(ctx,out,time+.06+i*.08,.14,.13,900);note(ctx,out,time+.07+i*.08,150-i*24,.17,.04,'triangle',35);}break;
     case 'dice':for(let i=0;i<7;i++){const at=time+i*.048;noise(ctx,out,at,.035,.12-i*.009,1700);note(ctx,out,at,560-i*42,.035,.035,'triangle',150);}break;
     case 'review-up':note(ctx,out,time,660,.12,.03,'sine');note(ctx,out,time+.08,880,.15,.026,'sine');break;
     case 'review-down':note(ctx,out,time,220,.12,.03,'triangle',185);note(ctx,out,time+.07,155,.15,.025,'triangle',120);break;

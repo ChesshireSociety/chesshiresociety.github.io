@@ -1,5 +1,5 @@
 import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=territory-trapdoor-1';
 import {playerSide,sidePalette} from './match-sides.js?v=signature-promotions-2';
 export async function animateComputerMove(game,move,definitions,palette,config,signal){
   const preview=game.copy();preview.play(move);const sourcePlane=move.plane??0,position=sourcePlane?game.mirror:game.board,piece=position[move.from];if(!piece)return;

@@ -131,7 +131,6 @@
       "visual": "checker-king"
     }
   ],
-
   "puzzles": [
     {
       "id": "music",
@@ -824,7 +823,6 @@
       "requires": "j"
     }
   ],
-
   "sounds": [
     {
       "id": "step",
@@ -898,6 +896,11 @@
     },
     {
       "id": "ui",
+      "source": "procedural-web-audio",
+      "volume": "master-controlled"
+    },
+    {
+      "id": "trapdoor",
       "source": "procedural-web-audio",
       "volume": "master-controlled"
     }
@@ -1209,11 +1212,11 @@
       "mobility": 1.3,
       "exchange": 1,
       "specialty": "c",
-      "opening": "The Society hides its secrets in measures and rests. Borrow my Bards. Let three dice set the rhythm, and keep your chorus alive.",
+      "opening": "Listen to the lodge count twelve measures. Then the outer floor falls silent. Keep your king in the chorus.",
       "thinking": "A pause, a breath—then the unexpected note.",
       "win": "You rushed the refrain. Listen again.",
       "lose": "The last note belongs to you. Take the Bards.",
-      "rematch": "Another verse? The dice never sing it twice."
+      "rematch": "Another verse? The floor remembers every measure."
     }
   ],
   "boardPresentation": [
@@ -1715,7 +1718,7 @@
     },
     {
       "id": "atomic",
-      "opponent": "bastion",
+      "opponent": "custom",
       "name": "Atomic Chess",
       "goal": "Explode the opposing king, checkmate, or a Chesshire special victory.",
       "rules": "Each capture removes the capturer and all adjacent non-pawns of either color. Ordinary and militia pawns beside the blast survive; the captured piece and capturer never do. You cannot explode your own king. Kings cannot capture and may stand adjacent. Sorcerer collapse happens first, with the blast centered on the capture square. A capturing pawn dies before promotion.",
@@ -1724,10 +1727,28 @@
     },
     {
       "id": "dice",
-      "opponent": "ravel",
+      "opponent": "custom",
       "name": "Three-dice Chess",
       "goal": "Capture the king; no check or checkmate.",
       "rules": "Roll three piece-type dice. Use as many dice as possible through normal moves in any order, up to three moves. Each die is spent once. Every piece without its own normal dice face uses the Pawn face, including militia, Hatters and both checker types. Castling spends king and rook dice. Capturing the king ends the game immediately. Check-based powers and Usurpation do not apply. If none of the remaining dice can move, the turn passes. Castling still requires the king to avoid attacked squares.",
+      "boards": 1,
+      "enPassant": true
+    },
+    {
+      "id": "trapdoor",
+      "opponent": "ravel",
+      "name": "Trap Door Chess",
+      "goal": "Protect your king as the board shrinks; checkmate or destroy the opposing king.",
+      "rules": "Every 12 full turns, the outer ring disappears and every piece on it is destroyed. Both players must make a play to complete a full turn. Further rings fall at turns 24, 36 and 48. Protect your king; a king lost to the collapse loses the game. Promotion moves inward with the new back rank, including pawns exposed by a collapse. Usurpation targets move inward along their original files.",
+      "boards": 1,
+      "enPassant": true
+    },
+    {
+      "id": "territory",
+      "opponent": "bastion",
+      "name": "Territory Chess",
+      "goal": "Checkmate the king; territory provides fortification, not points.",
+      "rules": "Starting squares belong to their armies. Landing on neutral ground claims it permanently; enemy territory remains enemy territory. On friendly territory, Knights resist Pawn captures, Bishops resist Pawns and Knights, and Rooks resist Pawns, Knights and Bishops. Queens and Kings have no fortification protection. Standard movement and king safety apply.",
       "boards": 1,
       "enPassant": true
     }
@@ -1842,7 +1863,6 @@
       "body": "Moves diagonally forward or backward. Jumps are mandatory when a checker can capture, and the same checker continues jumping until the chain ends. A crowned checker remains a checker king."
     }
   ],
-
   "aliceSkill": [
     {
       "id": "beginners",
@@ -1936,7 +1956,6 @@
       "incrementMs": 3000
     }
   ],
-
   "lodgeExits": [
     {
       "id": "cycle-exit",
@@ -2454,7 +2473,6 @@
       "incrementMs": 3000
     }
   ],
-
   "runTracking": [
     {
       "id": "active",
@@ -3753,7 +3771,6 @@
       ]
     }
   ],
-
   "commentarySystem": [
     {
       "id": "match",
@@ -4210,7 +4227,6 @@
       ]
     }
   ],
-
   "reviewVoices": [
     {
       "id": "meridian",
@@ -4309,7 +4325,6 @@
       "negative": "Here is a chance to learn a new idea. I know you can build on this."
     }
   ],
-
   "stockfish": [
     {
       "id": "legendary",
@@ -4770,6 +4785,16 @@
       "id": "hill",
       "name": "King of the Hill",
       "description": "Win by bringing a king to the central hill. Normal king safety still applies on a standard two-player board."
+    },
+    {
+      "id": "trapdoor",
+      "name": "Trap Door Chess",
+      "description": "Every 12 full turns, the outer ring disappears and every piece on it is destroyed. Both players must make a play to complete a full turn. Further rings fall at turns 24, 36 and 48. Protect your king; a king lost to the collapse loses the game. Promotion moves inward with the new back rank, including pawns exposed by a collapse. Usurpation targets move inward along their original files."
+    },
+    {
+      "id": "territory",
+      "name": "Territory Chess",
+      "description": "Starting squares belong to their armies. Landing on neutral ground claims it permanently; enemy territory remains enemy territory. On friendly territory, Knights resist Pawn captures, Bishops resist Pawns and Knights, and Rooks resist Pawns, Knights and Bishops. Queens and Kings have no fortification protection. Standard movement and king safety apply."
     }
   ],
   "checkerRules": [
@@ -50841,7 +50866,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -50921,7 +50946,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51001,7 +51026,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51081,7 +51106,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51161,7 +51186,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51241,7 +51266,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51321,7 +51346,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51401,7 +51426,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51481,7 +51506,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51561,7 +51586,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51641,7 +51666,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51721,7 +51746,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51801,7 +51826,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -51881,7 +51906,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -51961,7 +51986,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52041,7 +52066,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52121,7 +52146,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -52201,7 +52226,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52281,7 +52306,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52361,7 +52386,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -52441,7 +52466,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52521,7 +52546,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52601,7 +52626,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -52681,7 +52706,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52761,7 +52786,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -52841,7 +52866,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -52921,7 +52946,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53001,7 +53026,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53081,7 +53106,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -53161,7 +53186,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53241,7 +53266,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53321,7 +53346,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -53401,7 +53426,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53481,7 +53506,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53561,7 +53586,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "p",
@@ -53641,7 +53666,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53721,7 +53746,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53801,7 +53826,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -53881,7 +53906,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -53961,7 +53986,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -54041,7 +54066,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -54121,7 +54146,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -54201,7 +54226,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -54281,7 +54306,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -54361,7 +54386,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -54441,7 +54466,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -54521,7 +54546,7 @@
       "opponent": "bastion",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "s",
@@ -54601,7 +54626,7 @@
       "opponent": "bastion",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "atomic",
+      "variant": "territory",
       "moves": [
         {
           "piece": "c",
@@ -62361,7 +62386,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -62441,7 +62466,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -62521,7 +62546,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -62601,7 +62626,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -62681,7 +62706,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -62761,7 +62786,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -62841,7 +62866,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -62921,7 +62946,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -63001,7 +63026,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63081,7 +63106,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63161,7 +63186,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63241,7 +63266,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63321,7 +63346,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -63401,7 +63426,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -63481,7 +63506,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -63561,7 +63586,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -63641,7 +63666,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63721,7 +63746,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -63801,7 +63826,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -63881,7 +63906,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -63961,7 +63986,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -64041,7 +64066,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -64121,7 +64146,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -64201,7 +64226,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknpqr",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -64281,7 +64306,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -64361,7 +64386,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -64441,7 +64466,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -64521,7 +64546,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -64601,7 +64626,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -64681,7 +64706,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -64761,7 +64786,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -64841,7 +64866,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -64921,7 +64946,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -65001,7 +65026,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "p",
@@ -65081,7 +65106,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -65161,7 +65186,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "bcgknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -65241,7 +65266,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -65321,7 +65346,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -65401,7 +65426,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -65481,7 +65506,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -65561,7 +65586,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -65641,7 +65666,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcknpqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -65721,7 +65746,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -65801,7 +65826,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "c",
@@ -65881,7 +65906,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -65961,7 +65986,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "a",
@@ -66041,7 +66066,7 @@
       "opponent": "ravel",
       "color": "w",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -66121,7 +66146,7 @@
       "opponent": "ravel",
       "color": "b",
       "army": "abcgknqrs",
-      "variant": "dice",
+      "variant": "trapdoor",
       "moves": [
         {
           "piece": "s",
@@ -66593,6 +66618,16 @@
       "id": "hill",
       "name": "King of the Hill",
       "description": "Win by bringing a king to the central hill. Normal king safety still applies on a standard two-player board."
+    },
+    {
+      "id": "trapdoor",
+      "name": "Trap Door Chess",
+      "description": "Every 12 full turns, the outer ring disappears and every piece on it is destroyed. Both players must make a play to complete a full turn. Further rings fall at turns 24, 36 and 48. Protect your king; a king lost to the collapse loses the game. Promotion moves inward with the new back rank, including pawns exposed by a collapse. Usurpation targets move inward along their original files."
+    },
+    {
+      "id": "territory",
+      "name": "Territory Chess",
+      "description": "Starting squares belong to their armies. Landing on neutral ground claims it permanently; enemy territory remains enemy territory. On friendly territory, Knights resist Pawn captures, Bishops resist Pawns and Knights, and Rooks resist Pawns, Knights and Bishops. Queens and Kings have no fortification protection. Standard movement and king safety apply."
     }
   ],
   "customCharacters": [
@@ -66623,7 +66658,6 @@
       "alwaysLegendary": true
     }
   ],
-
   "mittensEngine": [
     {
       "id": "mittens-os",
@@ -67502,7 +67536,6 @@
       ]
     }
   ],
-
   "threeBoardRendering": [
     {
       "id": "projected-pieces",
@@ -67688,7 +67721,6 @@
       "completedChance": 0.5
     }
   ],
-
   "checkersCredits": [
     {
       "id": "checkers-arena",
@@ -68324,7 +68356,7 @@
   ],
   "clientRelease": [
     {
-      "id": "kings-hand-pass-1",
+      "id": "territory-trapdoor-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68556,12 +68588,15 @@
       "id": "bastion",
       "name": "Warden Bastion",
       "variants": [
-        "atomic"
+        "territory"
       ],
       "army": "chesshire",
       "reward": "g",
       "promotionTypes": [
-        "h"
+        "q",
+        "r",
+        "b",
+        "n"
       ]
     },
     {
@@ -68592,7 +68627,7 @@
       "id": "ravel",
       "name": "Cantor Ravel",
       "variants": [
-        "dice"
+        "trapdoor"
       ],
       "army": "chesshire",
       "reward": "c",
@@ -68929,6 +68964,43 @@
       "endsFullTurn": true,
       "skipUnusedDice": true,
       "emptyHandLoses": false
+    }
+  ],
+  "trapDoorRules": [
+    {
+      "id": "trapdoor",
+      "interval": 12,
+      "repeat": true,
+      "destroy": "all pieces on the falling ring, on both Alice boards",
+      "round": "one completed playing turn per living army",
+      "royal": "last surviving army wins; simultaneous royal destruction is a draw",
+      "countdown": true,
+      "promotion": "new active back rank; exposed pawns promote immediately using the match promotion options",
+      "usurpation": "shift each original king square inward one rank per collapse",
+      "animationMs": 650,
+      "sound": "trapdoor"
+    }
+  ],
+  "territoryRules": [
+    {
+      "id": "territory",
+      "whiteLight": "#FFDF32",
+      "whiteDark": "#ED861E",
+      "blackLight": "#80CEFF",
+      "blackDark": "#7838B1",
+      "hierarchy": [
+        "p",
+        "n",
+        "b",
+        "r"
+      ],
+      "exceptions": [
+        "q",
+        "k"
+      ],
+      "claim": "neutral destinations only; castling claims both destinations",
+      "starting": "claim all occupied squares",
+      "victory": "standard chess wins and draws"
     }
   ]
 }

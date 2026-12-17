@@ -1,4 +1,4 @@
-import {Chesshire} from './engine.js?v=dealer-kings-hand-1';
+import {Chesshire} from './engine.js?v=territory-trapdoor-1';
 import {characterById,assignPlayerSide,withOpponentPalette} from './match-sides.js?v=signature-promotions-2';
 import {createClock} from './match-clock.js?v=dealer-kings-hand-1';import {timeControl} from './playthrough.js';
 import {checkersBoard,checkersKey} from './delver-ai.js';

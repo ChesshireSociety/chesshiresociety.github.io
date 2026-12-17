@@ -1,4 +1,4 @@
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=territory-trapdoor-1';
 
 const square=text=>'abcdefgh'.indexOf(text[0])+(8-Number(text[1]))*8;
 const planMove=notation=>{const [piece,text]=notation.split(':');return text==='OO'?{piece,castle:'king'}:{piece,from:square(text.slice(0,2)),to:square(text.slice(2))};};
@@ -68,6 +68,7 @@ export function chooseCharacterOpening(game,sheets){
   const state=game.characterOpening,rule=sheets.characterOpeningRules[0];
   if(!state||state.closed||game.result)return null;
   const close=()=>{state.closed=true;return null;};
+  if(game.trapDoor&&game.trapDoor.interval-game.trapDoor.rounds%game.trapDoor.interval<=6)return close();
   const row=sheets.characterOpenings.find(r=>r.id===state.id&&r.opponent===game.opponent.id);
   if(!row||state.moves>=rule.maxMoves||game.sandboxWild||game.ply>=rule.maxMoves*2)return close();
   const color=game.turn,deadline=performance.now()+rule.safetyMs,view=visiblePosition(game,color);

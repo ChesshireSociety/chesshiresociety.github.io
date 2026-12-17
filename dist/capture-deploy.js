@@ -1,4 +1,5 @@
-import {hasVariant,fogVisibility} from './trial-rules.js?v=signature-promotions-2';
+import {trapDoorActive} from './trap-door.js?v=territory-trapdoor-1';
+import {hasVariant,fogVisibility} from './trial-rules.js?v=territory-trapdoor-1';
 import {hasType} from './piece-traits.js';
 
 export function initDeployment(game,sheets,progress,allowSandbox=false){
@@ -23,7 +24,7 @@ function available(game,id){const d=game.deployment;return d&&!d.closed&&!game.r
 export function deploymentMove(game,id,placements){const entry=available(game,id);if(!entry||!Array.isArray(placements)||placements.length!==entry.count||![1,2].includes(entry.count))return null;
  if(entry.count===2&&(!hasVariant(game,'alice')||new Set(placements.map(p=>p.plane)).size!==2))return null;
  const visible=hasVariant(game,'fog')?fogVisibility(game,game.turn,0):null;
- for(const p of placements){if(!p||!half(game,p.to)||!Number.isInteger(p.plane)||!(hasVariant(game,'alice')?[0,1]:[0]).includes(p.plane))return null;
+ for(const p of placements){if(!p||!trapDoorActive(game,p.to)||!half(game,p.to)||!Number.isInteger(p.plane)||!(hasVariant(game,'alice')?[0,1]:[0]).includes(p.plane))return null;
   if(visible&&!visible.has(p.to))return null; // Do not inspect hidden occupancy before visibility.
   if((p.plane?game.mirror:game.board)[p.to]||entry.type==='b'&&(p.to%8+(p.to>>3))%2!==entry.bishopParity||entry.type==='g'&&isRadioactive(game,p.to,p.plane))return null;
  }

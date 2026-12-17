@@ -1,9 +1,9 @@
-import {mountCharacterPanel} from './match-character-panel.js?v=dealer-cowboy-sidebar-1';
+import {mountCharacterPanel} from './match-character-panel.js?v=territory-trapdoor-1';
 import {matchResultNotice} from './match-result-notice.js?v=portrait-results-1';
 import {mountLiveMoves} from './live-moves.js';
-import {sandboxRules} from './sandbox.js?v=kings-hand-combined-2';
-import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
-import {currentCommentary} from './match-commentary.js?v=signature-promotions-2';
+import {sandboxRules} from './sandbox.js?v=territory-trapdoor-1';
+import {hasVariant} from './trial-rules.js?v=territory-trapdoor-1';
+import {currentCommentary} from './match-commentary.js?v=territory-trapdoor-1';
 import {playerSide,opponentSide,sidePalette} from './match-sides.js?v=signature-promotions-2';
 import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
@@ -18,7 +18,7 @@ export function mountMatchWorkspace(options){
   main.setAttribute('aria-label','Chessboard and live match information');info.setAttribute('aria-label','Match reference window');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Match information');content.id='matchInfoContent';content.setAttribute('role','tabpanel');
   heading.append(status);main.append(heading,shell);if(reserve)main.append(reserve);const footer=element('div','match-controls');
   for(const el of [...actions.querySelectorAll('button')]){if(['Rules','Settings'].includes(el.textContent))el.remove();if(el.classList.contains('castle-choice')){el.setAttribute('aria-label',el.textContent);el.textContent=el.textContent.includes('queenside')?'Castle O-O-O':'Castle O-O';}}
-  if(returnButton)actions.append(returnButton);if(dice)footer.append(dice);footer.append(actions);main.append(footer);
+  if(returnButton)actions.append(returnButton);const collapse=body.querySelector('.trap-door-countdown');if(collapse)footer.append(collapse);if(dice)footer.append(dice);footer.append(actions);main.append(footer);
   for(const color of [opponentSide(match),playerSide(match)]){const strip=shell.querySelector(color===playerSide(match)?'.your-strip':'.opponent-strip'),clock=body.querySelector('#clock-'+color);strip.classList.toggle('active-turn',!match.result&&match.turn===color);if(clock)strip.append(clock);if(color===opponentSide(match))strip.querySelector('.player-meta').textContent=(match.mittensChallenge?(color===opponentSide(match)?'White':'Black'):color==='w'?(match.checkersOnly?'Red':'White'):'Black')+' side';}
   const infoToggle=button('Information',()=>showInfo(true),actions,'info-toggle');button('Back to board',()=>showInfo(false),infoHeader,'info-back');infoHeader.append(tabs);info.append(infoHeader,content);workspace.append(main,info);body.replaceChildren(workspace);
   for(const {id,name}of sheets.matchWorkspaceTabs){const tab=button(name,()=>setTab(id),tabs);tab.setAttribute('role','tab');tab.dataset.tab=id;tab.setAttribute('aria-controls',content.id);}

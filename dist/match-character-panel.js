@@ -1,4 +1,4 @@
-import {drawResident,preloadLodgeArt} from './hd-lodge-art.js?v=dealer-cowboy-sidebar-1';
+import {drawResident,preloadLodgeArt} from './hd-lodge-art.js?v=territory-trapdoor-1';
 import {mountResultNotice} from './match-result-notice.js?v=portrait-results-1';
 
 // Every match uses the same canvas, portrait framing and dialogue markup.

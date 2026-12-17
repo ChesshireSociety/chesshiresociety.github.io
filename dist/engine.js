@@ -1,14 +1,16 @@
-import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=signature-promotions-2';
+import {initTerritory,claimTerritory,territoryCanCapture} from './territory.js?v=territory-trapdoor-1';
+import {trapDoorBackRank,initTrapDoor,trapDoorActive,trapDoorMoveAllowed,finishTrapDoorTurn} from './trap-door.js?v=territory-trapdoor-1';
+import {copyDeployment,closeDeployment,movePiece,captureForDeployment,applyDeployment,legalDeployment,deploymentMoves} from './capture-deploy.js?v=territory-trapdoor-1';
 import {promoteTo,hillSquares,filterPromotionTypes} from './custom-rules.js';
 import {isVoid,voidMoves,applyVoid} from './void-piece.js';
 import {hasType,hasAnyType,fusionParts,upgradePart,canPromoteFusion} from './piece-traits.js';
 import {customOffsets} from './custom-pieces.js?v=dealer-kings-hand-1';
 import {checkersBoard,checkersKey} from './delver-ai.js';
-import {orthodoxKey,orthodoxDraw} from './orthodox-draws.js';
+import {orthodoxKey,orthodoxDraw} from './orthodox-draws.js?v=territory-trapdoor-1';
 import {checkerPiece,checkerThreat,checkerMoves,mandatoryCheckers} from './checker-rules.js';
-import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=signature-promotions-2';
-import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=signature-promotions-2';
-import {chooseHatterMove} from './hatter-ai.js?v=signature-promotions-2';
+import {hasVariant,captureKingMode,atomicChecked,atomicExplosion,diceType,rollDice} from './trial-rules.js?v=territory-trapdoor-1';
+import {STANDARD_BACK_RANK,castleMoves} from './chess960.js?v=territory-trapdoor-1';
+import {chooseHatterMove} from './hatter-ai.js?v=territory-trapdoor-1';
 // Data rows become the piece definitions used by the engine and presentation.
 export class Chesshire {
   constructor(definitions, stage=0, formation=['g','a','s','c'],sideStages={w:stage,b:stage},setup={}) {
@@ -20,9 +22,9 @@ export class Chesshire {
       this.backRank.forEach((t,x)=>{if(this.allowed[color].includes(t)||t==='k')this.board[rank*8+x]={t,c:color,moved:false,marked:false,stun:-1};});
       for(let x=0;x<8;x++){let t=formation[Math.min(x,7-x)]; if(!this.allowed[color].includes(t))t='p';this.board[pawns*8+x]={t,c:color,moved:false,marked:false,stun:-1};}
     }
-    if(this.hasVariant('dice'))rollDice(this);
+    if(this.hasVariant('dice'))rollDice(this);initTrapDoor(this,setup.trapDoorRule);initTerritory(this,setup.territoryRule);
   }
-  copy(){const n=Object.create(Chesshire.prototype);Object.assign(n,this);n.deployment=copyDeployment(this.deployment);if(this.royalTargets)n.royalTargets={...this.royalTargets};if(this.fogReserve)n.fogReserve=Object.fromEntries(Object.entries(this.fogReserve).map(([c,r])=>[c,{...r}]));n.board=this.board.map(p=>p?{...p}:null);n.mirror=this.mirror.map(p=>p?{...p}:null);n.dice=[...this.dice];n.diceRoll=[...this.diceRoll];n.captures={w:this.captures.w.map(p=>({...p})),b:this.captures.b.map(p=>({...p}))};return n;}
+  copy(){const n=Object.create(Chesshire.prototype);Object.assign(n,this);n.kingStarts={...this.kingStarts};if(this.territory)n.territory=this.territory.map(b=>[...b]);if(this.trapDoor)n.trapDoor=structuredClone(this.trapDoor);n.deployment=copyDeployment(this.deployment);if(this.royalTargets)n.royalTargets={...this.royalTargets};if(this.fogReserve)n.fogReserve=Object.fromEntries(Object.entries(this.fogReserve).map(([c,r])=>[c,{...r}]));n.board=this.board.map(p=>p?{...p}:null);n.mirror=this.mirror.map(p=>p?{...p}:null);n.dice=[...this.dice];n.diceRoll=[...this.diceRoll];n.captures={w:this.captures.w.map(p=>({...p})),b:this.captures.b.map(p=>({...p}))};return n;}
   hasVariant(id){return hasVariant(this,id);}
   objectiveDefeated(c){const pieces=[...this.board,...this.mirror].filter(p=>p?.c===c&&!isVoid(p));return this.royalTargets?.[c]?!pieces.some(p=>hasType(p,'k'))&&!this.fogReserve?.[c]?.kings:pieces.length===0&&!this.fogReserve?.[c]?.pieces;}
   customOutcome(){if(!this.sandbox&&!this.checkersOnly)return;const w=this.objectiveDefeated('w'),b=this.objectiveDefeated('b');if(w||b)this.result={winner:w&&b?null:w?'b':'w',kind:w&&b?'Draw':'Custom army defeated'};else if(this.hasVariant('hill')){const winners=['w','b'].filter(c=>[this.board,this.mirror].some(board=>hillSquares.some(i=>board[i]?.c===c&&hasType(board[i],'k'))));if(winners.length)this.result={winner:winners.length===1?winners[0]:null,kind:'King of the Hill'};}}
@@ -30,19 +32,20 @@ export class Chesshire {
   pawnMover(p){return p&&(p.movementPart?['p','g','a','s','c'].includes(p.t):hasAnyType(p,['p','g','a','s','c']));}
   militia(p){return hasAnyType(p,['p','g','a','s','c']);}
   promotable(p){return (this.militia(p)||this.sandbox&&hasType(p,'d'))&&canPromoteFusion(p)&&!p.fusionPromoted;}
-  promotionChoices(color,type='p'){if(!this.sandbox&&this.campaignPromotions?.mode==='h')return ['h'];if(!this.sandbox&&this.campaignPromotions?.mode==='challenge-piece')return [this.campaignPromotions.reward];if(this.sandbox&&Array.isArray(this.customPromotionTypes))return filterPromotionTypes(this.customPromotionTypes,Object.values(this.defs));return ['q','r','b','n'].filter(t=>(this.allowed[color].includes(t)||this.deployment?.owner===color&&this.deployment.reward===t)).concat(this.hatterPromotion[color]?['h']:[]);}
+  promotionChoices(color,type='p'){if(!this.sandbox&&this.hasVariant('territory'))return ['q','r','b','n'];if(!this.sandbox&&this.campaignPromotions?.mode==='h')return ['h'];if(!this.sandbox&&this.campaignPromotions?.mode==='challenge-piece')return [this.campaignPromotions.reward];if(this.sandbox&&Array.isArray(this.customPromotionTypes))return filterPromotionTypes(this.customPromotionTypes,Object.values(this.defs));return ['q','r','b','n'].filter(t=>(this.allowed[color].includes(t)||this.deployment?.owner===color&&this.deployment.reward===t)).concat(this.hatterPromotion[color]?['h']:[]);}
   captureSquare(m){if(m.drop)return -1;if(m.castle!=null)return -1;const step=m.checkerPath?.[0]||m.pursuit||m;return step.checkerOver??step.ep??step.to;}
   landingSquare(m){if(m.pursuit)return m.to;const target=this.board[this.captureSquare(m)];if(hasType(target,'s')){const other=this.board.findIndex((v,i)=>i!==this.captureSquare(m)&&v?.c===target.c&&hasType(v,'s'));if(other>=0)return other;}return m.to;}
-  promotes(m){if(m.drop)return false;if(this.hasVariant('atomic')&&this.board[this.captureSquare(m)])return false;if(this.hasVariant('alice')&&m.plane!=null&&m.plane!==this.plane){const view=this.copy();view.swapPlanes();return view.promotes(m);}const p=this.board[m.from];return !!p&&this.promotable(p)&&this.promotionChoices(p.c,p.t).length>0&&(this.landingSquare(m)>>3)===(p.c==='w'?0:7);}
+  promotes(m){if(m.drop)return false;if(this.hasVariant('atomic')&&this.board[this.captureSquare(m)])return false;if(this.hasVariant('alice')&&m.plane!=null&&m.plane!==this.plane){const view=this.copy();view.swapPlanes();return view.promotes(m);}const p=this.board[m.from];return !!p&&this.promotable(p)&&this.promotionChoices(p.c,p.t).length>0&&(this.landingSquare(m)>>3)===trapDoorBackRank(this,p.c);}
   canCapture(attacker,target){
-    if(isVoid(target)&&!isVoid(attacker))return true;if(!target||attacker.c===target.c)return false;
+    if(isVoid(target)&&!isVoid(attacker))return true;if(!target||attacker.c===target.c||!territoryCanCapture(this,attacker,target))return false;
     if(!hasType(target,'g'))return true;
     const guards=this.board.flatMap((p,i)=>hasType(p,'g')&&p.c===target.c?[i]:[]);
     const phalanx=guards.length===2&&(guards[0]>>3)===(guards[1]>>3);
     const types=attacker.movementPart?[attacker.t]:attacker.parts||[attacker.t];return types.some(t=>phalanx?!['r','b','n'].includes(t):!['p','g','a','s','c'].includes(t));
   }
   attacks(from,to){
-    const p=this.board[from];if(!p||isVoid(p)||from===to)return false;
+    const p=this.board[from];if(!p||isVoid(p)||from===to||!trapDoorActive(this,from)||!trapDoorActive(this,to))return false;
+    if(this.board[to]?.c!==p.c&&!territoryCanCapture(this,p,this.board[to]))return false;
     const dx=to%8-from%8,dy=(to>>3)-(from>>3), ax=Math.abs(dx),ay=Math.abs(dy);
     if(fusionParts(p))return fusionParts(p).some(t=>{const view=this.copy();view.board[from]={...p,t,movementPart:true};return view.attacks(from,to);});
     if(customOffsets(this,p))return customOffsets(this,p).some(([x,y])=>dx===x*(p.c==='w'?1:-1)&&dy===y*(p.c==='w'?1:-1));
@@ -59,7 +62,7 @@ export class Chesshire {
   checked(c){if(this.captureKingMode())return false;if(this.hasVariant('alice')){for(const plane of [0,1]){const view=this.copy();if(view.plane!==plane)view.swapPlanes();const kings=view.board.flatMap((p,i)=>p?.c===c&&hasType(p,'k')?[i]:[]);if(kings.some(k=>view.hasVariant('atomic')?atomicChecked(view,c):!view.mirror[k]&&view.board.some((p,i)=>p&&p.c!==c&&view.attacks(i,k))))return true;}return ![...this.board,...this.mirror].some(p=>p?.c===c&&hasType(p,'k'));}if(this.hasVariant('atomic'))return atomicChecked(this,c);const k=this.board.findIndex(p=>p?.c===c&&hasType(p,'k'));return k<0||this.board.some((p,i)=>p&&p.c!==c&&this.attacks(i,k));}
   pseudo(from,attackOnly=false){
     const p=this.board[from];if(!p||isVoid(p))return [];const out=[],x=from%8,y=from>>3;
-    const add=(a,b,extra={})=>{if(a<0||a>7||b<0||b>7)return false;const to=b*8+a,t=this.board[to];if(!t)out.push({from,to,...extra});else if((t.c!==p.c||isVoid(t))&&(!hasType(t,'k')||this.captureKingMode())&&this.canCapture(p,t))out.push({from,to,...extra});return !t;};
+    const add=(a,b,extra={})=>{if(a<0||a>7||b<0||b>7)return false;const to=b*8+a;if(!trapDoorActive(this,to))return false;const t=this.board[to];if(!t)out.push({from,to,...extra});else if((t.c!==p.c||isVoid(t))&&(!hasType(t,'k')||this.captureKingMode())&&this.canCapture(p,t))out.push({from,to,...extra});return !t;};
     if(fusionParts(p)){const moves=fusionParts(p).flatMap(t=>{const view=this.copy();view.board[from]={...p,t,movementPart:true};return view.pseudo(from,attackOnly).map(m=>({...m,fusionMovePart:t}));});return moves.filter((m,i,a)=>a.findIndex(v=>JSON.stringify({...v,fusionMovePart:null})===JSON.stringify({...m,fusionMovePart:null}))===i);}
     if(customOffsets(this,p)){const facing=p.c==='w'?1:-1;for(const [dx,dy]of customOffsets(this,p))add(x+dx*facing,y+dy*facing);return out;}
     if(checkerPiece(p)){out.push(...checkerMoves(this,from));}
@@ -88,12 +91,13 @@ export class Chesshire {
   baseMoves(c=this.turn){
     if(this.result)return [];const king=this.board.findIndex(p=>hasType(p,'k')&&p.c===c);
     const fear=!this.captureKingMode()&&this.board.some((p,i)=>p?.c===this.enemy(c)&&hasType(p,'h')&&this.attacks(i,king));
-    const result=[];this.board.forEach((p,i)=>{if(!p||p.c!==c&&!isVoid(p)||(this.hasVariant('dice')?p.stunTurn===this.turnNumber:p.stun===this.ply)||(fear&&!hasType(p,'k')))return;for(const m of isVoid(p)?voidMoves(this,i,this.plane,c):this.pseudo(i)){const choices=this.promotes(m)&&this.promotionChoices(c,p.t).length?(this.forceHatterPromotion&&c===(this.opponentColor||'b')&&this.hatterPromotion[c]?['h']:this.promotionChoices(c,p.t)):[null];for(const promotion of choices){const move=promotion?{...m,promotion}:m;const n=this.copy();n.apply(move);if(move.voidSacrifice&&n.result){result.push(move);continue;}if(this.checkersOnly||(this.sandbox&&!this.royalTargets?.[c])||[...n.board,...n.mirror].some(v=>v?.c===c&&hasType(v,'k'))){if(!n.aliceBlocked&&!n.aliceSourceUnsafe&&!n.checked(c))result.push(move);}}}});return result;
+    const result=[];this.board.forEach((p,i)=>{if(!p||p.c!==c&&!isVoid(p)||(this.hasVariant('dice')?p.stunTurn===this.turnNumber:p.stun===this.ply)||(fear&&!hasType(p,'k')))return;for(const m of (isVoid(p)?voidMoves(this,i,this.plane,c):this.pseudo(i)).filter(m=>trapDoorMoveAllowed(this,m))){const choices=this.promotes(m)&&this.promotionChoices(c,p.t).length?(this.forceHatterPromotion&&c===(this.opponentColor||'b')&&this.hatterPromotion[c]?['h']:this.promotionChoices(c,p.t)):[null];for(const promotion of choices){const move=promotion?{...m,promotion}:m;const n=this.copy();n.apply(move);if(move.voidSacrifice&&n.result){result.push(move);continue;}if(this.checkersOnly||(this.sandbox&&!this.royalTargets?.[c])||[...n.board,...n.mirror].some(v=>v?.c===c&&hasType(v,'k'))){if(!n.aliceBlocked&&!n.aliceSourceUnsafe&&!n.checked(c))result.push(move);}}}});return result;
   }
 
   apply(m,promotion){
-    if(m.drop){applyDeployment(this,m);return;}
-    if(m.voidSacrifice){applyVoid(this,m);if(this.hasVariant('dice')){this.dice=[];this.turn=this.enemy(this.turn);}return;}
+    if(this.trapDoor&&!this.trapDoorExternalTurns)this.trapDoor.turnPlayed=true;
+    if(m.drop){const actor=this.turn;applyDeployment(this,m);claimTerritory(this,m,actor);this.finishTrapDoorMove(actor);return;}
+    if(m.voidSacrifice){const actor=this.turn;applyVoid(this,m);claimTerritory(this,m,actor);this.finishTrapDoorMove(actor);if(this.hasVariant('dice')){this.dice=[];this.turn=this.enemy(this.turn);}return;}
     const color=this.turn,sourcePlane=m.plane??this.plane;if(this.hasVariant('alice')&&sourcePlane!==this.plane)this.swapPlanes();
     captureForDeployment(this,m);
     const directCapture=m.checkerPath?m.checkerPath.some(h=>!!this.board[h.checkerOver]):!!this.board[this.captureSquare(m)],mover=this.board[m.from],originalType=mover.t,wasBard=m.checkerPath?m.checkerPath.some(hop=>hasType(this.board[hop.checkerOver],'c')):hasType(this.board[this.captureSquare(m)],'c'),royal=hasAnyType(mover,['k','q']);
@@ -109,7 +113,18 @@ export class Chesshire {
       if(hasType(mover,'a')){mover.pursuit=-1;mover.pursuitTurn=-1;}
       this.dice=this.dice.filter((_,i)=>!(m.dieIndices||[]).includes(i));this.turn=color;
     }
+    claimTerritory(this,m,color);this.finishTrapDoorMove(color);
     if(this.hasVariant('andernach')){const arrival=(this.last.plane?this.mirror:this.board)[this.last.to];if(directCapture&&arrival?.c===color&&!hasType(arrival,'k')){arrival.c=this.enemy(color);arrival.moved=true;}this.customOutcome();}
+  }
+  finishTrapDoorMove(actor){if(!this.trapDoor||this.trapDoorExternalTurns||this.hasVariant('dice'))return;finishTrapDoorTurn(this,actor);this.trapDoor.turnPlayed=false;}
+  promoteOnSquare(dest,promotion,m={}){const p=this.board[dest];if(!p)return dest;
+    if(this.board[dest]===p&&this.promotable(p)&&(dest>>3)===trapDoorBackRank(this,p.c)&&this.promotionChoices(p.c,p.t).length){
+      const choices=this.promotionChoices(p.c,p.t);let chosen=this.forceHatterPromotion&&p.c===(this.opponentColor||'b')&&this.hatterPromotion[p.c]?'h':promotion??m.promotion??choices[0];if(!choices.includes(chosen))chosen=choices[0];
+      if(hasType(p,'s')){const other=this.board.findIndex((v,i)=>i!==dest&&v?.c===p.c&&hasType(v,'s'));if(other>=0){this.board[dest]=null;this.board[other]=null;dest=other;this.board[dest]=p;}}
+      promoteTo(p,chosen,Object.values(this.defs));if(this.sandbox&&hasType(p,'k')){this.royalTargets[p.c]=true;this.sandboxWild=true;this.sandboxUsurpation=false;}
+      if(chosen==='h'){const x=dest%8,y=dest>>3;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=x+dx,b=y+dy;if(a<0||a>7||b<0||b>7)continue;const v=this.board[b*8+a];if(v&&v.c!==p.c){this.captures[p.c].push({t:v.t,c:v.c,ply:this.ply,reason:'hatter-explosion'});if(hasType(v,'k')&&!this.sandbox)this.result={winner:p.c,kind:'Fatality'};this.board[b*8+a]=null;}}}
+    }
+    return dest;
   }
   applyCore(m,promotion){
     if(m.castle!=null){const king=this.board[m.from],rook=this.board[m.castle],rookTo=m.rookTo??((m.to>>3)*8+(m.to%8===6?5:3));this.board[m.from]=null;this.board[m.castle]=null;this.board[m.to]=king;this.board[rookTo]=rook;king.moved=true;rook.moved=true;this.ep=null;for(const v of this.board)if(hasType(v,'a')&&v.c!==king.c)v.pursuit=this.ply+1;this.last={from:m.from,to:m.to,rookFrom:m.castle,rookTo};this.ply++;this.turn=this.enemy(king.c);return;}
@@ -124,13 +139,8 @@ export class Chesshire {
     this.ep=m.double&&!m.pursuit?{to:(m.from+m.to)/2,victim:m.to,c:p.c}:null;
     if(isVoid(captured)){this.captures[this.enemy(p.c)].push({t:p.t,c:p.c,ply:this.ply,reason:'void-retaliation'});this.board[dest]=null;}
     if(this.hasVariant('atomic')&&captured&&!isVoid(captured))atomicExplosion(this,this.captureSquare(m),dest,p.c);
-    if(this.board[dest]===p&&this.promotable(p)&&(dest>>3)===(p.c==='w'?0:7)&&this.promotionChoices(p.c,p.t).length){
-      const choices=this.promotionChoices(p.c,p.t);let chosen=this.forceHatterPromotion&&p.c===(this.opponentColor||'b')&&this.hatterPromotion[p.c]?'h':promotion??m.promotion??choices[0];if(!choices.includes(chosen))chosen=choices[0];
-      if(hasType(p,'s')){const other=this.board.findIndex((v,i)=>i!==dest&&v?.c===p.c&&hasType(v,'s'));if(other>=0){this.board[dest]=null;this.board[other]=null;dest=other;this.board[dest]=p;}}
-      promoteTo(p,chosen,Object.values(this.defs));if(this.sandbox&&hasType(p,'k')){this.royalTargets[p.c]=true;this.sandboxWild=true;this.sandboxUsurpation=false;}
-      if(chosen==='h'){const x=dest%8,y=dest>>3;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=x+dx,b=y+dy;if(a<0||a>7||b<0||b>7)continue;const v=this.board[b*8+a];if(v&&v.c!==p.c){this.captures[p.c].push({t:v.t,c:v.c,ply:this.ply,reason:'hatter-explosion'});if(hasType(v,'k')&&!this.sandbox)this.result={winner:p.c,kind:'Fatality'};this.board[b*8+a]=null;}}}
-    }
-    if(!this.sandbox&&hasType(p,'d')&&canPromoteFusion(p)&&(dest>>3)===(p.c==='w'?0:7))upgradePart(p,'d','j');
+    if(this.board[dest]===p)dest=this.promoteOnSquare(dest,promotion,m);
+    if(!this.sandbox&&hasType(p,'d')&&canPromoteFusion(p)&&(dest>>3)===trapDoorBackRank(this,p.c))upgradePart(p,'d','j');
     if(!this.hasVariant('andernach'))this.customOutcome();
     if(royalMove)for(const v of this.board)if(hasType(v,'a')&&v.c!==p.c)v.pursuit=this.ply+1;
     this.last={from:m.from,to:dest};this.ply++;this.turn=this.enemy(p.c);
@@ -154,7 +164,7 @@ export class Chesshire {
   diceCanWin(){if(this.result)return true;if(!this.dice.length)return false;const key=this.dicePlanKey('win');if(this.dicePlanCache.has(key))return this.dicePlanCache.get(key);const candidates=this.diceCandidates().sort((a,b)=>(this.board[this.captureSquare(b)]?.t==='k'?1:0)-(this.board[this.captureSquare(a)]?.t==='k'?1:0));let win=false;for(const move of candidates){const next=this.copy();next.apply(move);if(next.result||next.diceCanWin()){win=true;break;}}if(this.dicePlanCache.size>5000)this.dicePlanCache.clear();this.dicePlanCache.set(key,win);return win;}
   dicePlan(){return {max:this.diceUsage(),win:this.diceCanWin()};}
   diceMoves(c=this.turn){if(this.result)return [];const plans=this.diceCandidates(c).map(move=>{const next=this.copy();next.apply(move);return {move,next,max:move.dieIndices.length+next.diceUsage()};}),max=Math.max(0,...plans.map(p=>p.max));return plans.filter(p=>p.max===max||p.next.result||p.next.diceCanWin()).map(p=>p.move);}
-  passVariantTurn(blocked=true){if(this.sandbox&&blocked&&!this.unrestrictedMoves('w').length&&!this.unrestrictedMoves('b').length){this.result={winner:null,kind:'Blocked armies'};return;}this.turn=this.enemy(this.turn);if(this.hasVariant('dice')){this.turnNumber++;rollDice(this);}else this.ply++;}
+  passVariantTurn(blocked=true){if(this.trapDoor&&!this.trapDoorExternalTurns){finishTrapDoorTurn(this,this.turn,this.trapDoor.turnPlayed);this.trapDoor.turnPlayed=false;if(this.result)return;}if(this.sandbox&&blocked&&!this.unrestrictedMoves('w').length&&!this.unrestrictedMoves('b').length){this.result={winner:null,kind:'Blocked armies'};return;}this.turn=this.enemy(this.turn);if(this.hasVariant('dice')){this.turnNumber++;rollDice(this);}else this.ply++;}
   choose(profile={}){return chooseHatterMove(this,profile).move;}
 }
 

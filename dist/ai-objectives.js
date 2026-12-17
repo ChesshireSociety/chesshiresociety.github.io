@@ -1,6 +1,8 @@
+import {trapDoorPolicy} from './trap-door.js?v=territory-trapdoor-1';
 import {hasType} from './piece-traits.js';
 // Protect the variant objective before adding any difficulty-specific mistakes.
 export function usurpationPolicy(game,legal){
+ legal=trapDoorPolicy(game,legal);
   if(game.captureKingMode()||game.sandbox&&game.sandboxUsurpation===false)return {moves:legal,win:null};const root=game.turn;
   const isKingMove=(g,m)=>hasType((m.plane?g.mirror:g.board)[m.from],'k');
   for(const m of legal)if(isKingMove(game,m)&&m.to===game.kingStarts[game.enemy(root)]){const child=game.copy();child.play(m);if(child.result?.winner===root&&child.result.kind==='Usurpation')return {moves:[m],win:m};}
@@ -13,6 +15,7 @@ export function usurpationEvaluation(game,perspective,policy={proximityWeight:8,
 
 // Prove short royal-square threats with the actual rules before consulting a standard engine.
 export function royalThreatPolicy(game,legal){
+ legal=trapDoorPolicy(game,legal);
  if(game.sandbox&&game.sandboxUsurpation===false)return {moves:legal,win:null};const immediate=usurpationPolicy(game,legal);if(immediate.win||game.captureKingMode())return immediate;
  const root=game.turn,enemy=game.enemy(root);if([...game.board,...game.mirror].filter(Boolean).length<=12||immediate.moves.some(m=>m.promotion))for(const move of immediate.moves){const child=game.copy();child.play(move);if(child.result?.winner===root)return {...immediate,moves:[move],win:move,terminalKind:child.result.kind};}const target=game.kingStarts[root],distance=i=>Math.max(Math.abs(i%8-target%8),Math.abs((i>>3)-(target>>3))),king=game.board.findIndex(p=>p?.c===enemy&&hasType(p,'k'));
  if(king<0||distance(king)>2||game.trialVariant!=='none')return immediate;

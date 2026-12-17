@@ -1,9 +1,11 @@
-import {movePiece,reserveValue} from './capture-deploy.js?v=signature-promotions-2';
+import {territoryEvaluation} from './territory.js?v=territory-trapdoor-1';
+import {trapDoorEvaluation} from './trap-door.js?v=territory-trapdoor-1';
+import {movePiece,reserveValue} from './capture-deploy.js?v=territory-trapdoor-1';
 import {hasType} from './piece-traits.js';
-import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
-import {usurpationPolicy,usurpationEvaluation} from './ai-objectives.js';
-import {chooseLegendaryMove} from './legendary-ai.js?v=signature-promotions-2';
-export function evaluatePosition(game,perspective,aggression=1.12,style={}){let total=evaluateSingleBoard(game,perspective,aggression,style);if(hasVariant(game,'alice')&&!game.result){const other=game.copy();other.swapPlanes();total+=evaluateSingleBoard(other,perspective,aggression,style);}return total+reserveValue(game,perspective)+usurpationEvaluation(game,perspective,style.usurpation);}
+import {hasVariant} from './trial-rules.js?v=territory-trapdoor-1';
+import {usurpationPolicy,usurpationEvaluation} from './ai-objectives.js?v=territory-trapdoor-1';
+import {chooseLegendaryMove} from './legendary-ai.js?v=territory-trapdoor-1';
+export function evaluatePosition(game,perspective,aggression=1.12,style={}){let total=evaluateSingleBoard(game,perspective,aggression,style);if(hasVariant(game,'alice')&&!game.result){const other=game.copy();other.swapPlanes();total+=evaluateSingleBoard(other,perspective,aggression,style);}return territoryEvaluation(game,perspective)+trapDoorEvaluation(game,perspective)+total+reserveValue(game,perspective)+usurpationEvaluation(game,perspective,style.usurpation);}
 const DEFAULT={id:'adept',maxDepth:3,nodeBudget:2600,timeMs:950,noise:12,aggression:1.12};
 const WIN=1000000;
 // Geometric pressure is an inexpensive safety estimate, not a second legal-move search.

@@ -1,13 +1,13 @@
-import {initDeployment,closeDeployment} from './capture-deploy.js?v=signature-promotions-2';
+import {initDeployment,closeDeployment} from './capture-deploy.js?v=territory-trapdoor-1';
 import {initHatterReveals} from './hatter-reveals.js?v=signature-promotions-2';
 import {catVisitChance} from './great-old-one.js';
-import {assignCharacterOpening} from './character-openings.js?v=signature-promotions-2';
-import {hasVariant} from './trial-rules.js?v=signature-promotions-2';
+import {assignCharacterOpening} from './character-openings.js?v=territory-trapdoor-1';
+import {hasVariant} from './trial-rules.js?v=territory-trapdoor-1';
 import {timeControl,normalizeRun} from './playthrough.js';
 import {playerSide,opponentSide,assignPlayerSide,withOpponentPalette,applyHatterPiecePalette} from './match-sides.js?v=signature-promotions-2';
 import {createClock} from './match-clock.js?v=dealer-kings-hand-1';
-import {nextHostSetup} from './chess960.js?v=signature-promotions-2';
-import {Chesshire} from './engine.js?v=dealer-kings-hand-1';
+import {nextHostSetup} from './chess960.js?v=territory-trapdoor-1';
+import {Chesshire} from './engine.js?v=territory-trapdoor-1';
 export const PIECE_ORDER=['n','b','r','q','g','a','s','c'];
 const traditional=['n','b','r','q'];
 export function freshProgress(sheets,random=Math.random){return normalizeProgress({difficultyScale:2,progressVersion:4,stage:0,earned:[],wins:0,room:'hall',pos:{x:14,y:15},solvedDoors:[],defeated:[],meridianDefeated:false,transformationSeen:true,hatterDefeated:false,hatterPromotionUnlocked:false},sheets,random);}
@@ -34,7 +34,7 @@ export function createEncounter(sheets,state,opponentId,formation=['g','a','s','
   if(opponent.id==='hatter'&&!state.meridianDefeated)throw new Error('Meridian has not transformed');
   const yours=[...state.earned];const theirs=opponent.id==='meridian'?traditional:opponent.id==='hatter'?PIECE_ORDER:[...new Set([...state.earned,opponent.reward])];
   const human=assignPlayerSide(sheets.sideAssignment[0],random),computer=human==='w'?'b':'w';
-  const game=new Chesshire(sheets.pieces,yours.length,formation,{[human]:yours,[computer]:theirs},host?nextHostSetup(state,opponent.id):{trialVariant:sheets.trialVariants.find(r=>r.opponent===opponent.id)?.id||'none'});game.playerColor=human;game.opponentColor=computer;game.clock=createClock(timeControl(sheets,state));game.opponent=opponent;initDeployment(game,sheets,state);initHatterReveals(game,sheets.hatterRevealRules?.[0]);applyHatterPiecePalette(sheets,game);game.challenge=challengeDifficulty(sheets,state,opponent);game.rewardHandled=false;game.rulesVersion=4;game.campaignPromotions={mode:state.meridianDefeated?sheets.campaignPromotionRules[0].afterMeridian:host?sheets.campaignPromotionRules[0].meridian:sheets.campaignPromotionRules[0].beforeMeridian,reward:opponent.reward};game.hatterPromotion={w:state.meridianDefeated||state.hatterPromotionUnlocked||opponent.id==='hatter',b:state.meridianDefeated||opponent.id==='hatter'||state.hatterPromotionUnlocked};game.forceHatterPromotion=opponent.id==='hatter';assignCharacterOpening(sheets,state,game);return game;
+  const game=new Chesshire(sheets.pieces,yours.length,formation,{[human]:yours,[computer]:theirs},host?nextHostSetup(state,opponent.id):{territoryRule:sheets.territoryRules[0],trapDoorRule:sheets.trapDoorRules[0],trialVariant:sheets.trialVariants.find(r=>r.opponent===opponent.id)?.id||'none'});game.playerColor=human;game.opponentColor=computer;game.clock=createClock(timeControl(sheets,state));game.opponent=opponent;initDeployment(game,sheets,state);initHatterReveals(game,sheets.hatterRevealRules?.[0]);applyHatterPiecePalette(sheets,game);game.challenge=challengeDifficulty(sheets,state,opponent);game.rewardHandled=false;game.rulesVersion=4;game.campaignPromotions={mode:state.meridianDefeated?sheets.campaignPromotionRules[0].afterMeridian:host?sheets.campaignPromotionRules[0].meridian:sheets.campaignPromotionRules[0].beforeMeridian,reward:opponent.reward};game.hatterPromotion={w:state.meridianDefeated||state.hatterPromotionUnlocked||opponent.id==='hatter',b:state.meridianDefeated||opponent.id==='hatter'||state.hatterPromotionUnlocked};game.forceHatterPromotion=opponent.id==='hatter';if(game.hasVariant('territory')){game.orthodox=true;game.hatterPromotion={w:false,b:false};}assignCharacterOpening(sheets,state,game);return game;
 }
 export function resolveEncounter(state,game){
   if(!game.result||game.rewardHandled)return null;game.rewardHandled=true;closeDeployment(game);if(game.mittensChallenge){state.catHasPlayed=true;state.catPresent=false;if(game.result.winner===playerSide(game)){state.catDefeated=true;state.voidUnlocked=true;state.greatOldOneTokens=0;return {kind:'void-unlocked',piece:'v'};}return {kind:'loss',opponent:'mittens'};}if(game.delverChallenge)return {kind:'replay',opponent:'delver'};if(game.sandbox)return {kind:'sandbox',opponent:game.opponent.id,won:game.result.winner===playerSide(game)};if(game.result.winner!==playerSide(game))return {kind:'loss',opponent:game.opponent.id};state.wins++;
