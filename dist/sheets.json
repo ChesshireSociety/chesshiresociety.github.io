@@ -68324,7 +68324,7 @@
   ],
   "clientRelease": [
     {
-      "id": "dealer-cowboy-sidebar-1",
+      "id": "kings-hand-pass-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68918,6 +68918,17 @@
       "persistent": false,
       "quackBypass": false,
       "savedMatchRequiresCode": true
+    }
+  ],
+  "kingsHandPassRules": [
+    {
+      "id": "voluntary-pass",
+      "allowed": true,
+      "phase": "action",
+      "spendsCards": false,
+      "endsFullTurn": true,
+      "skipUnusedDice": true,
+      "emptyHandLoses": false
     }
   ]
 }
