@@ -1,5 +1,5 @@
-import {mountKingsHand} from './kings-hand-ui.js?v=dice-control-safety-1';
-import {hasKingsHandAccess} from './kings-hand.js?v=dice-control-safety-1';
+import {mountKingsHand} from './kings-hand-ui.js?v=kings-hand-visit-code-1';
+import {hasKingsHandAccess} from './kings-hand.js?v=kings-hand-visit-code-1';
 import {showsStun} from './stun-visual.js?v=dealer-kings-hand-1';
 import {takeRoomIntroduction} from './room-introductions.js?v=room-introductions-1';
 import {hasType} from './piece-traits.js';
@@ -17,13 +17,13 @@ import {rollCatVisit} from './great-old-one.js';
 import {createDelverChallenge} from './delver-challenge.js?v=dealer-kings-hand-1';
 import {createMittensChallenge} from './mittens-challenge.js?v=dealer-kings-hand-1';
 import {MultiGame} from './multi-engine.js?v=dice-control-safety-1';
-import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=dice-control-safety-1';
+import {mountMultiEditor,mountMultiMatch,MultiArchive} from './multi-ui.js?v=kings-hand-visit-code-1';
 import {rememberOpponentMove,prepareOpponentTrail,opponentTrailClass} from './opponent-move-trail.js?v=signature-promotions-2';
 import {chooseCharacterOpening} from './character-openings.js?v=signature-promotions-2';
 import {nextResidentConversation} from './resident-conversations.js';
 import {customReserve,sameCustomMove} from './custom-ai.js';
 import {sandboxPreset,createSandboxEncounter,activateSandboxAi} from './sandbox.js?v=kings-hand-combined-2';
-import {mountSandboxEditor} from './sandbox-editor.js?v=kings-hand-combined-2';
+import {mountSandboxEditor} from './sandbox-editor.js?v=kings-hand-visit-code-1';
 import {syncHatterDisguise,apparentPieceType} from './hatter-disguise.js?v=signature-promotions-2';
 import {mountDoorTrial} from './door-trials.js';
 import {roomDirection} from './door-trial-rules.js';
@@ -51,7 +51,7 @@ import {pieceMarkup} from './piece-art.js?v=dealer-kings-hand-1';
 import {Chesshire} from './engine.js?v=dealer-kings-hand-1';
 import {CabinMotion} from './movement.js';
 import {CabinAudio} from './sound.js';
-const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=dice-control-safety-1').then(r=>r.json());
+const $=id=>document.getElementById(id), sheets=await fetch('sheets.json?v=kings-hand-visit-code-1').then(r=>r.json());
 document.documentElement.style.setProperty('--menu-piece-background',sheets.menuPieceStyle[0].background);
 const typer=new DialogueTyper(sheets.dialogueSystem[0],{instant:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});let dialogueSerial=0;
 const stockfish=new StockfishBridge(sheets.stockfish[0]);stockfish.warm().catch(()=>{});
@@ -195,7 +195,7 @@ function rules(){sfx.play('page');open('The lodge rulebook','EARNED AND BORROWED
 function newMatch(){if(hostMissingPieces(sheets,state,resident(sheets,state).id).length)return;if(state.room==='hall'&&state.hatterDefeated){startCustomMatch(state.sandboxSetup);return;}boardInteractionState.marks=[];matchView.tab='match';matchView.pages={};matchView.showInfo=false;typer.clear('banter');typer.clear('result');cancelHatter();const f=['g','a','s','c'];for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]];}match=createEncounter(sheets,state,resident(sheets,state).id,f);ensureHistory(match);reviews.pause(true);selected=-1;if(hasVariant(match,'dice'))sfx.play('dice');save();}
 function atTable(){const table=objects().find(o=>o.id==='board');if(!table)return false;let d=100;for(let x=table.x;x<table.x+table.w;x++)for(let y=table.y;y<table.y+table.h;y++)d=Math.min(d,distance(state.pos,{x,y}));return d===1;}
 function customGame(count=2){if(!state.hatterDefeated)return;if(count===3||count===4){showMultiSetup(count);return;}tableSession=false;syncMusic();open('Arrange your next challenge','MERIDIAN’S CUSTOM TABLE');document.querySelector('.modal-card').classList.add('sandbox-window');mountSandboxEditor({body:$('modalBody'),sheets,state,onDifficulty:value=>{setDifficulty(value);save();},onTimeMode:setTimeMode,onPlayerCount:customGame,setup:state.sandboxSetup,onSave:setup=>{state.sandboxSetup=setup;save();},onStart:setup=>{if(setup.kingsHand){openKingsHand(setup);return;}startCustomMatch(setup);board();},onCancel:close});}
-function showMultiSetup(players=3){if(!state.hatterDefeated)return;open('Arrange a '+players+'-player table','MERIDIAN’S CUSTOM TABLE');document.querySelector('.modal-card').classList.add('multi-window');workspaceUI=mountMultiEditor({body:$('modalBody'),sheets,state,players,setup:state.multiSetup,resumable:state.multiGame,onPlayerCount:customGame,onSave:setup=>{state.multiSetup=setup;save();},onStart:setup=>{if(setup.kingsHand&&!hasKingsHandAccess(state,sheets.dealer[0])){toast('This table is locked.');return;}state.multiSetup=setup;showMultiGame(new MultiGame(sheets,setup));},onResume:()=>{try{showMultiGame(MultiGame.restore(sheets,state.multiGame));}catch(error){toast('Could not restore this table: '+error.message);}},onCancel:close});}
+function showMultiSetup(players=3){if(!state.hatterDefeated)return;open('Arrange a '+players+'-player table','MERIDIAN’S CUSTOM TABLE');document.querySelector('.modal-card').classList.add('multi-window');workspaceUI=mountMultiEditor({body:$('modalBody'),sheets,state,players,setup:state.multiSetup,resumable:state.multiGame,onPlayerCount:customGame,onSave:setup=>{state.multiSetup=setup;save();},onStart:setup=>{if(setup.kingsHand&&!hasKingsHandAccess(state,sheets.dealer[0])){toast('This table is locked.');return;}state.multiSetup=setup;showMultiGame(new MultiGame(sheets,setup));},onResume:()=>{if(state.multiGame?.setup?.kingsHand&&!hasKingsHandAccess(state,sheets.dealer[0])){toast('Enter the game-mode password to resume King’s Hand.');return;}try{showMultiGame(MultiGame.restore(sheets,state.multiGame));}catch(error){toast('Could not restore this table: '+error.message);}},onCancel:close});}
 function showMultiGame(game,review=false){open((review?'Game review · ':'')+game.seats.length+'-player '+game.layout.name,'THE MULTI-ARMY TABLE');workspaceUI=mountMultiMatch({body:$('modalBody'),sheets,game,review,onSound:kind=>sfx.play(kind),onSave:data=>{if(review)return;state.multiGame=data;save();if(data.result)multiArchive.save(game,slotStore.current.name).catch(()=>toast('The current game is saved; its archive could not be written.'));},onSetup:()=>showMultiSetup(game.seats.length),onClose:close,onArchive:async finished=>{await multiArchive.save(finished,slotStore.current.name);showMultiGame(MultiGame.restore(sheets,finished.snapshot()),true);}});if(!review){state.multiGame=game.snapshot();save();}}
 function startCustomMatch(setup){cancelHatter();clearTimeout(aiTimer);boardInteractionState.marks=[];matchView.tab='match';matchView.pages={};matchView.showInfo=false;selected=-1;typer.clear('banter');typer.clear('result');state.sandboxSetup=setup;match=createSandboxEncounter(sheets,state,setup);ensureHistory(match);if(match.result){match.reward=resolveEncounter(state,match);archiveFinishedMatch();}save();}
 function board(){if(!atTable()){toast('Walk beside the table, then press E or Sit and play.');return;}if(!state.difficulty){chooseDifficulty(true);return;}const missing=hostMissingPieces(sheets,state,resident(sheets,state).id);if(missing.length){open('Complete your army first','A SEALED CHALLENGE');p('Earn '+missing.map(id=>defs[id].name).join(', ')+' before challenging '+resident(sheets,state).name+'.');return;}if(state.room==='hall'&&state.hatterDefeated&&!match?.sandbox){customGame();return;}if(!match||!match.sandbox&&match.opponent.id!==resident(sheets,state).id)newMatch();if(match.result&&!match.history)archiveFinishedMatch();reviews.pause(!match.result);tableSession=true;syncMusic();open(match.opponent.name+' · '+(state.room==='hall'?'Freestyle':'Trial'),'THE CHESS TABLE');resumeClock(match);renderBoard();}

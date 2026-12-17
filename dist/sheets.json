@@ -68200,7 +68200,7 @@
   ],
   "clientRelease": [
     {
-      "id": "dice-control-safety-1",
+      "id": "kings-hand-visit-code-1",
       "scope": "title-classified-void-and-top-hat-photo"
     }
   ],
@@ -68785,6 +68785,15 @@
       "protectCastleTransit": true,
       "appliesWithDice": true,
       "appliesWithFog": true
+    }
+  ],
+  "kingsHandAccessRules": [
+    {
+      "id": "custom-code",
+      "scope": "setup-visit",
+      "persistent": false,
+      "quackBypass": false,
+      "savedMatchRequiresCode": true
     }
   ]
 }
